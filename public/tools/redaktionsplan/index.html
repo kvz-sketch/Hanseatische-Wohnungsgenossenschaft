@@ -549,6 +549,16 @@ const isWk=d=>d.getDay()>0&&d.getDay()<6;
 const isWkKey=k=>/^\d{4}-\d{2}-\d{2}$/.test(k)&&isWk(pk(k));
 const nextWd=k=>{const d=pk(k);do{d.setDate(d.getDate()+1)}while(!isWk(d));return kd(d)};
 const planned=k=>PLAN[pk(k).getDay()]||'feed';
+/* No posting on public holidays in Hamburg, nor on 24.12. and 31.12. */
+const holidayCache={};
+function holidays(y){
+  if(holidayCache[y])return holidayCache[y];
+  const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451);
+  const em=Math.floor((h+l-7*m+114)/31),ed=((h+l-7*m+114)%31)+1;
+  const easter=off=>kd(new Date(y,em-1,ed+off));
+  return holidayCache[y]=new Set([`${y}-01-01`,easter(-2),easter(1),`${y}-05-01`,easter(39),easter(50),`${y}-10-03`,`${y}-10-31`,`${y}-12-24`,`${y}-12-25`,`${y}-12-26`,`${y}-12-31`]);
+}
+const isHoliday=k=>holidays(+k.slice(0,4)).has(k);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const src=a=>a?(String(a.id).startsWith('local:')?localUrls[a.id]:window.RP_FILE(a.id)):'';
@@ -676,14 +686,14 @@ function cellHTML(k,p,short){
 <div class="date-label">${label}${short?`${WD[d.getDay()]} ${p2(d.getDate())}.${p2(d.getMonth()+1)}.`:fmt(k)}${short&&k===kd(new Date())?'<span class="today-tag">Heute</span>':''}</div>
 <div class="tile${c?' has-media':''}${type==='video'?' vsafe':''}" tabindex="0" role="button" aria-label="${esc(aria)}">${inner}${GUIDES}${badge}${warn}</div></div>`;
 }
-/* Feed: one month as the Instagram grid, 3 per row. Every weekday of the month is a slot (plus
+/* Feed: one month as the Instagram grid, 3 per row. Every weekday of the month that is not a holiday is a slot (plus
    any post on another day). Oldest date bottom right, rising right-to-left and bottom-to-top;
    the top row is padded so the bottom row is always full. */
 function renderGrid(){
   const map=byDate();
   const [y,m]=S.month.split('-').map(Number),days=new Date(y,m,0).getDate();
   const ks=new Set();
-  for(let d=1;d<=days;d++){const dt=new Date(y,m-1,d);if(isWk(dt))ks.add(kd(dt))}
+  for(let d=1;d<=days;d++){const dt=new Date(y,m-1,d);if(isWk(dt)&&!isHoliday(kd(dt)))ks.add(kd(dt))}
   Object.values(S.posts).forEach(p=>{if(p.date&&p.date.slice(0,7)===S.month)ks.add(p.date)});
   const list=[...ks].sort().reverse(),pad=(3-list.length%3)%3;
   grid.innerHTML='<div class="pad"></div>'.repeat(pad)+list.map(k=>cellHTML(k,map[k],true)).join('');
