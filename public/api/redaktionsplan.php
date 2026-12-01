@@ -32,6 +32,8 @@
 // overwritten. Every applied change is logged; the name is recorded so it never runs twice.
 // A change { "col", "id", "create": {...} } adds a document only if that id is free;
 // its images are uploaded alongside in api/redaktionsplan-migrate-files/<id>.
+// A change { "col", "id", "delete": true, "expect": {...} } removes a document only if
+// it still has the expected values; the full document is kept in the log.
 
 declare(strict_types=1);
 
@@ -302,6 +304,21 @@ function applyMigration(): void
             if ($get->fetchColumn() !== false) { $skipped++; continue; }
             $ins->execute([$c['col'], $c['id'], json_encode($c['create'], JSON_UNESCAPED_UNICODE), now()]);
             logWrite('migrate', $c['col'], $c['id'], null, $c['create']);
+            $applied++;
+            continue;
+        }
+        // {col, id, delete: true, expect: {...}} removes a doc only if it still has the expected values.
+        // The whole doc goes into the log, so it can be restored; its uploaded files are kept.
+        if (is_array($c) && ($c['delete'] ?? null) === true && in_array($c['col'] ?? null, COLLECTIONS, true)
+            && is_string($c['id'] ?? null) && is_array($c['expect'] ?? null) && $c['expect']) {
+            $get->execute([$c['col'], $c['id']]);
+            $raw = $get->fetchColumn();
+            $doc = $raw === false ? null : json_decode($raw, true);
+            $ok = is_array($doc);
+            foreach ($c['expect'] as $f => $v) if (!$ok || ($doc[$f] ?? null) !== $v) $ok = false;
+            if (!$ok) { $skipped++; continue; }
+            $pdo->prepare('DELETE FROM docs WHERE col = ? AND id = ?')->execute([$c['col'], $c['id']]);
+            logWrite('migrate-delete', $c['col'], $c['id'], $doc, null);
             $applied++;
             continue;
         }
