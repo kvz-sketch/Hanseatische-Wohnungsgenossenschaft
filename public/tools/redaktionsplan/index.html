@@ -304,6 +304,9 @@ dialog::backdrop{background:rgba(20,20,20,.5)}
 .seg button+button{border-left:1px solid var(--line)}
 .seg button.on{background:var(--canvas);color:var(--ink);font-weight:600}
 .p-actions.dl{border-top:1px solid var(--line);padding-top:12px;width:100%;justify-content:center}
+.linkrow{display:flex;gap:6px;align-items:stretch}
+.linkrow input{flex:1;min-width:0}
+.linkrow .btn{white-space:nowrap;display:inline-flex;align-items:center;text-decoration:none}
 .m-actions{margin-top:auto;padding-top:6px;display:flex;justify-content:space-between;gap:8px}
 
 .frame{position:relative;background:var(--artboard);overflow:hidden;width:100%}
@@ -903,6 +906,7 @@ function renderModal(full){
 <label class="f">Format <select data-field="type">${Object.keys(TYPES).map(t=>`<option value="${t}" ${p.type===t?'selected':''}>${TYPES[t]}</option>`).join('')}</select></label>
 <label class="f">Datum <input type="date" data-field="date" value="${p.date}"></label>
 <label class="f">Arbeitstitel <input data-field="title" value="${esc(p.title)}" placeholder="z. B. Denkmal-AfA einfach erklärt"></label>
+${p.type==='video'?driveField(postDrive(p),'data-field="driveUrl"'):''}
 <label class="f">Caption <textarea data-field="caption" rows="10" placeholder="Caption, Call-to-Action und Hashtags">${esc(p.caption)}</textarea><span class="count" id="capCount"></span></label>
 <label class="f">Notizen <textarea data-field="notes" rows="3" placeholder="Interne Hinweise, Quellen, Freigaben">${esc(p.notes)}</textarea></label>
 <div class="m-actions">${S.posts[p.id]?'<button class="btn danger" data-act="del-post">Post löschen</button>':'<span></span>'}<button class="btn primary" data-act="close">Fertig</button></div></div></div>`;
@@ -918,12 +922,13 @@ function setField(f,v){
   else q[f]=v;
   if(!S.posts[q.id]&&S.modal.draft){S.modal.id=q.id;S.modal.draft=null}
   savePost(q);
+  if(f==='driveUrl')syncDriveToVideo(q);
 }
 function flushFields(){Object.keys(timers).filter(k=>k.startsWith('f:')).forEach(k=>{clearTimeout(timers[k]);timers[k+':run']&&timers[k+':run']();delete timers[k];delete timers[k+':run']})}
 dlg.addEventListener('input',e=>{
   const f=e.target.dataset.field,sf=e.target.dataset.sfield;
   if(f==='caption')updCount();
-  if(f==='caption'||f==='title'||f==='notes'){const key='f:'+f,el=e.target;timers[key+':run']=()=>{if(S.modal&&S.modal.kind==='post')setField(f,el.value)};clearTimeout(timers[key]);timers[key]=setTimeout(()=>{timers[key+':run']();delete timers[key];delete timers[key+':run']},700)}
+  if(f==='caption'||f==='title'||f==='notes'||f==='driveUrl'){const key='f:'+f,el=e.target;timers[key+':run']=()=>{if(S.modal&&S.modal.kind==='post')setField(f,el.value)};clearTimeout(timers[key]);timers[key]=setTimeout(()=>{timers[key+':run']();delete timers[key];delete timers[key+':run']},700)}
   if(sf==='notes'){const key='f:s',el=e.target,id=S.modal.id;timers[key+':run']=()=>{const s=S.stories[id];if(s){const q=clone(s);q.notes=el.value;saveStory(q)}};clearTimeout(timers[key]);timers[key]=setTimeout(()=>{timers[key+':run']();delete timers[key];delete timers[key+':run']},700)}
 });
 dlg.addEventListener('change',e=>{
@@ -1246,6 +1251,7 @@ function renderVEditor(){
 <div class="ve-ctrl">
 <label class="f">Arbeitstitel<input data-vf="title" value="${esc(v.title)}" placeholder="z. B. Restnutzungsdauer-Gutachten erklärt"></label>
 <div class="row2"><label class="f">Nr.<input type="number" min="1" data-vf="nr" value="${v.nr||''}"></label><label class="f">Post im Redaktionsplan<select data-vf="postId">${opts}</select></label></div>
+${driveField(videoDrive(v),'data-vf="driveUrl"')}
 <div class="f">Thumbnail-Status ${vSeg(v.status||'offen')}</div>
 <label class="f">Caption<textarea data-vf="caption" rows="5" placeholder="Caption des Videos einfügen. Daraus entsteht die Headline.">${esc(v.caption)}</textarea></label>
 <div class="divider"></div>
@@ -1294,6 +1300,8 @@ function assignPost(vid,val){
     const p=S.posts[pid];
     if(p){const pp=clone(p);let ch=false;
       if(!pp.title&&q.title){pp.title=q.title;ch=true}
+      if(q.driveUrl&&!pp.driveUrl){pp.driveUrl=q.driveUrl;ch=true}
+      else if(pp.driveUrl&&!q.driveUrl)q.driveUrl=pp.driveUrl;
       if(q.thumb&&!pp.thumb){pp.thumb=q.thumb;ch=true}
       else if(q.thumb&&pp.thumb&&pp.thumb.id!==q.thumb.id)toast('Der Post hat schon ein Thumbnail. Mit „Als Thumbnail übernehmen“ ersetzen.');
       if(ch)savePost(pp)}
@@ -1339,7 +1347,8 @@ ved.addEventListener('input',e=>{
   if(t.dataset.wrapc)return;
   if(t.dataset.vd){const q=clone(v);q.design={...DEF,...(q.design||{})};q.design[t.dataset.vd]=t.type==='checkbox'?t.checked:t.type==='range'?+t.value:t.value;S.videos[q.id]=q;queueV(q.id);if(t.dataset.vd==='tpl'){renderVEditor();return}drawEditor();return}
   if(t.dataset.vf&&t.tagName!=='SELECT'){const f=t.dataset.vf,q=clone(v);q[f]=f==='nr'?(parseInt(t.value,10)||null):t.value;S.videos[q.id]=q;queueV(q.id);
-    if(f==='title'){$('#vHead').textContent=t.value||'Ohne Titel';renderVList()}if(f==='nr')renderVList()}
+    if(f==='title'){$('#vHead').textContent=t.value||'Ohne Titel';renderVList()}if(f==='nr')renderVList()
+    if(f==='driveUrl'){clearTimeout(timers.vdrive);timers.vdrive=setTimeout(()=>{const cur=S.videos[q.id];if(cur)syncDriveToPost(cur)},700)}}
 });
 ved.addEventListener('change',e=>{
   const t=e.target;
@@ -1513,6 +1522,16 @@ function vpDates(){
   while(kd(d)<=last&&g++<500){const w=d.getDay();if(w===2||w===4)out.push(kd(d));d.setDate(d.getDate()+1)}
   return out;
 }
+/* Google-Drive link to the original video: kept on the post AND on its entry in the video list
+   (linked by postId), so it is the same wherever it is entered. */
+const okUrl=u=>/^https?:\/\/\S+$/i.test(String(u||'').trim());
+function postDrive(p){const v=p&&vOf(p.id);return (p&&p.driveUrl)||(v&&v.driveUrl)||''}
+function videoDrive(v){const p=v&&v.postId&&S.posts[v.postId];return (v&&v.driveUrl)||(p&&p.driveUrl)||''}
+function driveField(val,attr){return `<label class="f">Originalvideo (Google-Drive-Link)<span class="linkrow"><input type="url" ${attr} value="${esc(val)}" placeholder="https://drive.google.com/…" inputmode="url" autocomplete="off">${okUrl(val)?`<a class="btn" href="${esc(val.trim())}" target="_blank" rel="noopener noreferrer">Öffnen ↗</a>`:''}</span><span class="count">Gilt auch für das Thumbnail und den Post desselben Videos.</span></label>`}
+document.addEventListener('input',e=>{const i=e.target.closest('.linkrow input');if(!i)return;const row=i.parentNode;let a=row.querySelector('a');const u=i.value.trim();
+  if(!okUrl(u)){a&&a.remove();return}if(!a){a=document.createElement('a');a.className='btn';a.target='_blank';a.rel='noopener noreferrer';a.textContent='Öffnen ↗';row.appendChild(a)}a.href=u});
+function syncDriveToVideo(p){const v=vOf(p.id);if(v&&(v.driveUrl||'')!==(p.driveUrl||'')){const q=clone(v);q.driveUrl=p.driveUrl||'';saveVideo(q,true)}}
+function syncDriveToPost(v){const p=v.postId&&S.posts[v.postId];if(p&&(p.driveUrl||'')!==(v.driveUrl||'')){const q=clone(p);q.driveUrl=v.driveUrl||'';savePost(q)}}
 function vOf(pid){return pid?Object.values(S.videos).find(v=>v.postId===pid)||null:null}
 function vLabel(v){return `#${p2(v.nr||0)} ${v.title||'Ohne Titel'}`}
 function flagOf(v){const n=String(v.notes||'');const m=n.match(/⚠️[^\n]*|OFFEN:[^\n]*|Transkript fehlt|wartet auf Freigabe/);return m?m[0].replace(/^⚠️\s*/,''):''}
