@@ -679,7 +679,7 @@ function cover(p){
 function cellHTML(k,p,short){
   const d=pk(k),type=p?p.type:planned(k);
   const c=p?cover(p):'';
-  const inner=c||`<div class="hint"><span>${p?({feed:'Feed-Post',video:'Video',carousel:'Karussell'}[p.type]||TYPES[p.type]):(SLOT_LABEL[d.getDay()]||TYPES[type])}</span></div>`;
+  const inner=c||`<div class="hint"><span>${SLOT_LABEL[d.getDay()]||TYPES[type]}</span></div>`;
   const warn='';
   const badge=p&&ICON[type]?ICON[type]:'';
   const label=p?`<i class="dot st-${p.status}" title="${STATUS[p.status]}"></i>`:'';
