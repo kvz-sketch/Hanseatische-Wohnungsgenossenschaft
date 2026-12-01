@@ -227,7 +227,7 @@ button{cursor:pointer}
 .banner.on{display:block}
 
 /* Layout */
-.layout{max-width:1240px;margin:0 auto;padding:0 24px 64px;display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:48px;align-items:start}
+.layout{max-width:1240px;margin:0 auto;padding:0 24px 64px;display:grid;grid-template-columns:minmax(0,1fr);gap:48px;align-items:start}
 @media (max-width:900px){.layout{grid-template-columns:1fr;gap:40px}}
 .sec-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 12px;margin-bottom:12px}
 .sec-head h2{margin:0;font-size:17px;font-weight:600}
@@ -260,6 +260,21 @@ body.guides .has-media .g{display:block;opacity:.75}
 .ghost{position:fixed;left:0;top:0;z-index:1000;pointer-events:none;box-shadow:0 14px 34px rgba(0,0,0,.25);opacity:.95}
 body.is-dragging,body.is-dragging *{cursor:grabbing!important}
 
+/* Month calendar (feed) */
+.cal-nav{display:flex;align-items:center;gap:6px}
+.cal-title{min-width:150px;text-align:center;font-size:15px;font-weight:600}
+.grid.cal,.cal-head{grid-template-columns:repeat(5,minmax(0,1fr));column-gap:8px}
+.grid.cal{row-gap:12px}
+.cal-head{display:grid;margin-bottom:6px;font-size:12px;font-weight:600;color:var(--ink-2)}
+.cal-head span{padding-left:2px}
+.cal .pad{min-width:0}
+.cal .cell.past .tile{opacity:.6}
+.cal .cell.past .tile.has-media{opacity:1}
+.cal .cell.today .date-label{color:var(--select);font-weight:700}
+.cal .cell.today .tile::after{border-color:var(--select)}
+.cal .today-tag{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;background:var(--select);color:#fff;border-radius:3px;padding:1px 5px}
+@media (max-width:640px){.cal .today-tag{display:none}.cal-head span{font-size:0}.cal-head span::first-letter{font-size:12px}.grid.cal,.cal-head{column-gap:4px}.cal .hint{font-size:10px;padding:0 4%}}
+
 /* Stories */
 .story-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));column-gap:8px;row-gap:10px}
 .story .tile{aspect-ratio:9/16}
@@ -289,6 +304,7 @@ dialog::backdrop{background:rgba(20,20,20,.5)}
 .seg button{flex:1;border:0;background:var(--panel);padding:7px 6px;font-size:13px;display:flex;align-items:center;justify-content:center;gap:6px;color:var(--ink-2)}
 .seg button+button{border-left:1px solid var(--line)}
 .seg button.on{background:var(--canvas);color:var(--ink);font-weight:600}
+.p-actions.dl{border-top:1px solid var(--line);padding-top:12px;width:100%;justify-content:center}
 .m-actions{margin-top:auto;padding-top:6px;display:flex;justify-content:space-between;gap:8px}
 
 .frame{position:relative;background:var(--artboard);overflow:hidden;width:100%}
@@ -431,7 +447,6 @@ dialog::backdrop{background:rgba(20,20,20,.5)}
 
 <nav class="tabs" aria-label="Bereiche">
   <a href="#plan" data-tab="plan" aria-current="page"><svg class="ti ig" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>Feed</a>
-  <a href="#videoplan" data-tab="videoplan"><svg class="ti ig" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>Videoplan</a>
   <a href="#thumbnails" data-tab="thumbnails"><svg class="ti ig" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>Thumbnails<span class="n" id="nThumbs"></span></a>
   <a href="#linkedin" data-tab="linkedin"><svg class="ti li" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="3" fill="currentColor"/><path d="M7.2 10v7M7.2 7.1v.1M11 17v-7M11 13.2c0-1.9 1.2-3.2 2.8-3.2 1.7 0 2.7 1.1 2.7 3.1V17" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>LinkedIn<span class="n" id="nLi"></span></a>
   <a href="#tla" data-tab="tla"><svg class="ti li" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="3" fill="currentColor"/><path d="M7.2 10v7M7.2 7.1v.1M11 17v-7M11 13.2c0-1.9 1.2-3.2 2.8-3.2 1.7 0 2.7 1.1 2.7 3.1V17" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>Thought Leader Ads<span class="n" id="nTla"></span></a>
@@ -450,9 +465,16 @@ dialog::backdrop{background:rgba(20,20,20,.5)}
   <section class="feed">
     <div class="sec-head">
       <h2>Feed</h2>
+      <div class="cal-nav">
+        <button class="btn" id="calPrev" type="button" aria-label="Vorheriger Monat">‹</button>
+        <span class="cal-title" id="calTitle" aria-live="polite"></span>
+        <button class="btn" id="calNext" type="button" aria-label="Nächster Monat">›</button>
+        <button class="btn" id="calToday" type="button">Heute</button>
+      </div>
       <span class="note">Klicken öffnet den Post. Ziehen verschiebt ihn auf ein anderes Datum.</span>
     </div>
-    <div class="grid" id="grid"></div>
+    <div class="cal-head" aria-hidden="true"><span>Montag</span><span>Dienstag</span><span>Mittwoch</span><span>Donnerstag</span><span>Freitag</span></div>
+    <div class="grid cal" id="grid"></div>
   </section>
 
   <section class="stories" id="stories">
@@ -467,16 +489,6 @@ dialog::backdrop{background:rgba(20,20,20,.5)}
   </section>
 </main>
 
-<main class="vplayout" data-view="videoplan" hidden>
-  <section>
-    <div class="sec-head"><div><h2>Videoplan</h2><span class="note">Dienstag und Donnerstag. Video pro Termin auswählen, alles andere übernimmt der Redaktionsplan.</span></div><span class="note" id="vpSum"></span></div>
-    <div id="vpBody"></div>
-  </section>
-  <section>
-    <div class="sec-head"><h2>Reserve</h2><span class="note">Noch nicht eingeplant</span></div>
-    <div id="vpReserve"></div>
-  </section>
-</main>
 
 <main class="tlayout" data-view="thumbnails" hidden>
   <section>
@@ -523,7 +535,8 @@ const MON=['Januar','Februar','März','April','Mai','Juni','Juli','August','Sept
 const SIZE={feed:[1080,1350],carousel:[1080,1350],thumb:[1080,1920],story:[1080,1920],linkedin:[1080,1080]};
 const MAXB=20*1024*1024;
 
-const S={posts:{},stories:{},videos:{},linkedin:{},view:'plan',vsel:null,lsel:null,lslide:0,downloads:null,config:{start:'2026-10-14',end:'2026-10-30'},selected:null,modal:null,db:null,assets:null,readOnly:false,pending:0,uploading:0};
+const S={month:(()=>{try{return sessionStorage.getItem('rp-month')}catch(e){return null}})()||kdNow().slice(0,7),posts:{},stories:{},videos:{},linkedin:{},view:'plan',vsel:null,lsel:null,lslide:0,downloads:null,config:{start:'2026-10-14',end:'2026-10-30'},selected:null,modal:null,db:null,assets:null,readOnly:false,pending:0,uploading:0};
+function kdNow(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
 const localUrls={};const chains={};const timers={};
 const $=s=>document.querySelector(s);
 const grid=$('#grid'),dlg=$('#dlg'),fileIn=$('#fileIn');
@@ -653,22 +666,34 @@ function cover(p){
   if(p.type==='video'){if(p.thumb)return `<img src="${src(p.thumb)}" alt="" draggable="false">`;if(p.video)return `<video src="${src(p.video)}#t=0.5" muted playsinline preload="metadata"></video>`;return ''}
   const m=(p.media||[])[0];return m?`<img src="${src(m)}" alt="" draggable="false">`:'';
 }
-function cellHTML(k,p){
+function cellHTML(k,p,short){
   const d=pk(k),type=p?p.type:planned(k);
   const c=p?cover(p):'';
-  const inner=c||`<div class="hint"><b>${WDL[d.getDay()]}</b><span>${p&&p.title?esc(p.title):TYPES[type]}</span></div>`;
-  const warn=p&&p.type!==planned(k)?`<span class="warn">Laut Plan: ${TYPES[planned(k)]}</span>`:'';
+  const inner=c||'<div class="hint"><span>Feed-Post</span></div>';
+  const warn='';
   const badge=p&&ICON[type]?ICON[type]:'';
   const label=p?`<i class="dot st-${p.status}" title="${STATUS[p.status]}"></i>`:'';
   const aria=`${longDate(k)}, ${TYPES[type]}${p?', '+STATUS[p.status]:', noch leer'}`;
-  return `<div class="cell${S.selected===k?' selected':''}" data-date="${k}"${p?` data-id="${p.id}"`:''}>
-<div class="date-label">${label}${fmt(k)}</div>
+  return `<div class="cell${S.selected===k?' selected':''}${short&&k===kd(new Date())?' today':''}${short&&k<kd(new Date())?' past':''}" data-date="${k}"${p?` data-id="${p.id}"`:''}>
+<div class="date-label">${label}${short?`${p2(d.getDate())}.${p2(d.getMonth()+1)}.`:fmt(k)}${short&&k===kd(new Date())?'<span class="today-tag">Heute</span>':''}</div>
 <div class="tile${c?' has-media':''}${type==='video'?' vsafe':''}" tabindex="0" role="button" aria-label="${esc(aria)}">${inner}${GUIDES}${badge}${warn}</div></div>`;
 }
+/* Monthly calendar, Monday to Friday (we only post on weekdays). */
 function renderGrid(){
   const map=byDate();
-  grid.innerHTML=slots().reverse().map(k=>cellHTML(k,map[k])).join('');
+  const [y,m]=S.month.split('-').map(Number);
+  const first=new Date(y,m-1,1),days=new Date(y,m,0).getDate();
+  const out=[];
+  const lead=(first.getDay()+6)%7;
+  if(lead<5)for(let i=0;i<lead;i++)out.push('<div class="pad"></div>');
+  for(let d=1;d<=days;d++){const dt=new Date(y,m-1,d);if(!isWk(dt))continue;const k=kd(dt);out.push(cellHTML(k,map[k],true))}
+  grid.innerHTML=out.join('');
+  $('#calTitle').textContent=`${MON[m-1]} ${y}`;
 }
+function shiftMonth(n){const [y,m]=S.month.split('-').map(Number);const d=new Date(y,m-1+n,1);S.month=kd(d).slice(0,7);try{sessionStorage.setItem('rp-month',S.month)}catch(e){}renderGrid()}
+$('#calPrev').onclick=()=>shiftMonth(-1);
+$('#calNext').onclick=()=>shiftMonth(1);
+$('#calToday').onclick=()=>{S.month=kd(new Date()).slice(0,7);try{sessionStorage.removeItem('rp-month')}catch(e){}renderGrid()};
 function renderMeta(){
   const ds=slots(),map=byDate();const filled=ds.filter(k=>map[k]).length;
   const c={planung:0,geplant:0,veroeffentlicht:0};Object.values(map).forEach(p=>c[p.status]=(c[p.status]||0)+1);
@@ -686,7 +711,7 @@ function renderStories(){
 <div class="date-label"><i class="dot st-${s.status}" title="${STATUS[s.status]}"></i>${fmt(s.date)}</div>
 <div class="tile has-media" tabindex="0" role="button" aria-label="Story ${esc(longDate(s.date))}, ${STATUS[s.status]}">${s.image?`<img src="${src(s.image)}" alt="" draggable="false">`:''}</div></div>`).join('');
 }
-function renderAll(){renderGrid();renderMeta();setSave();refreshModal();if(S.view==='thumbnails')renderThumbs(true);if(S.view==='videoplan')renderVideoplan();if(S.view==='linkedin'||S.view==='tla')renderLinkedIn()}
+function renderAll(){renderGrid();renderMeta();setSave();refreshModal();if(S.view==='thumbnails')renderThumbs(true);if(S.view==='linkedin'||S.view==='tla')renderLinkedIn()}
 
 /* ---------- drag to move ---------- */
 let pd=null,ghost=null,lastTarget=null;
@@ -777,7 +802,8 @@ dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 function refreshModal(){if(dlg.open&&S.modal)renderModal(false)}
 function specLine(a,role){if(!a)return `Vorgabe ${SIZE[role][0]} × ${SIZE[role][1]} px.`;const ok=a.w===SIZE[role][0]&&a.h===SIZE[role][1];return `<span class="${ok?'':'bad'}">${esc(a.name||'Datei')}: ${a.w} × ${a.h} px${ok?'':`. Vorgabe ${SIZE[role][0]} × ${SIZE[role][1]} px`}</span>`}
 
-function previewHTML(p){
+function previewHTML(p){return previewBody(p)+dlBar(p)}
+function previewBody(p){
   if(p.type==='video'){
     const t=p.thumb,v=p.video;
     return `<div class="vid-grid">
@@ -801,6 +827,32 @@ ${a?`<div class="p-actions"><button class="btn" data-act="sl-left" ${i===0?'disa
   return `<div class="frame r45" data-drop="media">${a?`<img src="${src(a)}" alt="">`:`<div class="drop" data-act="up-media"><b>Bild hochladen</b>1080 × 1350 px</div>`}<div class="zone safe100"><span>Safe Zone 100 px</span></div></div>
 <div class="p-actions"><button class="btn" data-act="up-media">${a?'Bild ersetzen':'Bild hochladen'}</button>${a?'<button class="btn danger" data-act="rm-media">Bild entfernen</button>':''}</div>
 <p class="spec">${specLine(a,'feed')} Safe Zone 100 px rundum.</p>`;
+}
+function dlFiles(p){
+  if(p.type==='video')return [[p.video,'Video'],[p.thumb,'Thumbnail']].filter(x=>x[0]);
+  const m=p.media||[];
+  if(p.type==='carousel')return m.map((a,i)=>[a,`Slide_${p2(i+1)}`]);
+  return m[0]?[[m[0],'Bild']]:[];
+}
+function dlBar(p){
+  const n=dlFiles(p).length;
+  return `<div class="p-actions dl"><button class="btn primary" data-act="dl-post" ${n?'':'disabled'}>${n>1?`Alle ${n} Dateien herunterladen`:'Herunterladen'} (Originalgröße)</button>${p.caption?'<button class="btn" data-act="copy-cap">Caption kopieren</button>':''}</div>`;
+}
+const slug=t=>String(t||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/ß/g,'ss').replace(/[^A-Za-z0-9]+/g,'_').replace(/^_+|_+$/g,'').slice(0,60);
+async function dlPost(p){
+  const files=dlFiles(p);if(!files.length)return;
+  if(!S.downloads){toast('Download ist in dieser Ansicht nicht verfügbar.');return}
+  const base=`${p.date}_${WD[pk(p.date).getDay()]}_${slug(p.title)||slug(TYPES[p.type])}`;
+  toast(files.length>1?`${files.length} Dateien werden geladen …`:'Datei wird geladen …');
+  for(const [a,label] of files){
+    try{
+      const r=await fetch(src(a));if(!r.ok)throw {code:'HTTP '+r.status};
+      const blob=await r.blob();
+      const ext=(String(a.name||'').match(/\.([A-Za-z0-9]{2,4})$/)||[])[1]||({'image/png':'png','image/jpeg':'jpg','image/webp':'webp','video/mp4':'mp4','video/quicktime':'mov'}[blob.type]||'bin');
+      await S.downloads.save({filename:`${base}_${label}.${ext.toLowerCase()}`,data:blob});
+      await new Promise(res=>setTimeout(res,400));
+    }catch(e){toast('Download nicht möglich ('+(e&&e.code||'Fehler')+').');return}
+  }
 }
 function statusSeg(st){return `<div class="seg" role="group" aria-label="Status">${Object.keys(STATUS).map(s=>`<button type="button" data-status="${s}" class="${st===s?'on':''}" aria-pressed="${st===s}"><i class="dot st-${s}"></i>${STATUS[s]}</button>`).join('')}</div>`}
 
@@ -840,7 +892,7 @@ function renderModal(full){
 <div class="m-actions">${S.posts[p.id]?'<button class="btn danger" data-act="del-post">Post löschen</button>':'<span></span>'}<button class="btn primary" data-act="close">Fertig</button></div></div></div>`;
   updCount();
 }
-function subLine(p){const pl=planned(p.date);return TYPES[p.type]+(p.type!==pl?`, laut Plan ${TYPES[pl]}`:'')+(S.posts[p.id]?'':', noch nicht angelegt')}
+function subLine(p){return TYPES[p.type]+(S.posts[p.id]?'':', noch nicht angelegt')}
 function updCount(){const t=dlg.querySelector('[data-field="caption"]'),c=$('#capCount');if(!t||!c)return;const v=t.value;const h=(v.match(/#[\p{L}\p{N}_]+/gu)||[]).length;c.textContent=`${v.length.toLocaleString('de-DE')} / 2.200 Zeichen, ${h} Hashtag${h===1?'':'s'}`;c.style.color=v.length>2200||h>30?'var(--amber)':''}
 
 function setField(f,v){
@@ -864,7 +916,7 @@ dlg.addEventListener('change',e=>{
   if(f==='date'){const v=e.target.value,p=mPost();if(!v||!p)return;
     if(!isWkKey(v)){toast('Wir posten nur werktags. Bitte einen Wochentag wählen.');e.target.value=p.date;return}
     if(!S.posts[p.id]){const q=clone(p);q.date=v;q.type=planned(v);S.modal.draft=q;S.selected=v;renderGrid();renderModal(true);return}
-    movePost(p.id,v);S.selected=S.posts[p.id].date;renderGrid();renderModal(true)}
+    movePost(p.id,v);S.selected=S.posts[p.id].date;S.month=S.selected.slice(0,7);renderGrid();renderModal(true)}
   if(sf==='date'){const s=S.stories[S.modal.id];if(s&&e.target.value){const q=clone(s);q.date=e.target.value;saveStory(q);renderModal(true)}}
 });
 dlg.addEventListener('click',e=>{
@@ -881,6 +933,8 @@ dlg.addEventListener('click',e=>{
   if(act==='up-thumb')return pick('image/*',false,f=>addFiles(clone(p),f,'thumb'));
   if(act==='up-video')return pick('video/*',false,f=>addFiles(clone(p),f,'video'));
   if(act==='up-story')return pick('image/*',false,async f=>{const s=S.stories[S.modal.id];const a=await upload(f[0],'story');if(a){const q=clone(s);const old=q.image;q.image=a;saveStory(q);delAsset(old)}});
+  if(act==='dl-post'){dlPost(p);return}
+  if(act==='copy-cap'){navigator.clipboard&&navigator.clipboard.writeText(p.caption||'').then(()=>toast('Caption kopiert.'),()=>toast('Kopieren nicht möglich.'));return}
   if(act==='prev'||act==='next'){S.modal.slide=(S.modal.slide||0)+(act==='next'?1:-1);renderModal(false);return}
   if(act==='rm-media'){const q=clone(p);const old=q.media[0];q.media=[];savePost(q);delAsset(old);return}
   if(act==='rm-thumb'){const q=clone(p);const old=q.thumb;q.thumb=null;savePost(q);delAsset(old);return}
@@ -939,14 +993,13 @@ $('#rStart').onchange=e=>{const v=e.target.value;if(!v)return;if(v>S.config.end)
 $('#rEnd').onchange=e=>{const v=e.target.value;if(!v)return;if(v<S.config.start){toast('Ende liegt vor dem Start.');e.target.value=S.config.end;return}S.config.end=v;saveConfig()};
 
 /* ---------- views ---------- */
-const VIEWS=['plan','videoplan','thumbnails','linkedin','tla'];
+const VIEWS=['plan','thumbnails','linkedin','tla'];
 function showView(v){
   if(!VIEWS.includes(v))v='plan';S.view=v;
   document.querySelectorAll('[data-view]').forEach(el=>{el.hidden=el.dataset.view!==v});
   document.querySelectorAll('.tabs a').forEach(a=>a.setAttribute('aria-current',a.dataset.tab===v?'page':'false'));
   if(v==='thumbnails')renderThumbs(false);
   if(v==='linkedin'||v==='tla')renderLinkedIn();
-  if(v==='videoplan')renderVideoplan();
 }
 window.addEventListener('hashchange',()=>showView(location.hash.slice(1)));
 function renderTabCounts(){
@@ -1447,52 +1500,6 @@ function vpDates(){
 function vOf(pid){return pid?Object.values(S.videos).find(v=>v.postId===pid)||null:null}
 function vLabel(v){return `#${p2(v.nr||0)} ${v.title||'Ohne Titel'}`}
 function flagOf(v){const n=String(v.notes||'');const m=n.match(/⚠️[^\n]*|OFFEN:[^\n]*|Transkript fehlt|wartet auf Freigabe/);return m?m[0].replace(/^⚠️\s*/,''):''}
-function renderVideoplan(){
-  if(S.view!=='videoplan')return;
-  const ae=document.activeElement;if($('#vpBody').contains(ae)&&ae.tagName==='SELECT')return;
-  const map=byDate(),dates=vpDates(),vids=vSorted();
-  const assignedDate={};vids.forEach(v=>{const p=v.postId&&S.posts[v.postId];if(p)assignedDate[v.id]=p.date});
-  let filled=0,inDec=0,decFilled=0;
-  const rows=dates.map(k=>{
-    const p=map[k],isVid=!p||p.type==='video',v=p&&isVid?vOf(p.id):null,d=pk(k);
-    if(k<=VP_END){inDec++;if(p&&isVid)decFilled++}
-    if(p&&isVid)filled++;
-    const over=k>VP_END;
-    if(!isVid)return `<div class="vp-row${over?' over':''}"><div class="vp-date"><b>${WD[d.getDay()]}</b> ${fmt(k)}</div><div class="vp-cell muted">Belegt mit ${TYPES[p.type]}: ${esc(p.title||'Ohne Titel')}</div><div></div></div>`;
-    const own=p&&!v?`<option value="" selected>Eigener Post: ${esc(p.title||'Ohne Titel')}</option>`:`<option value="" ${!p?'selected':''}>Kein Video</option>`;
-    const opts=own+vids.map(x=>{const ad=assignedDate[x.id];const sel=v&&v.id===x.id;return `<option value="${x.id}" ${sel?'selected':''}>${esc(vLabel(x))}${ad&&!sel?` (geplant ${fmt(ad).slice(0,6)})`:''}</option>`}).join('');
-    const fl=v?flagOf(v):(p?'Konzept-Post ohne Eintrag in der Videoliste':'');
-    return `<div class="vp-row${over?' over':''}"><div class="vp-date"><b>${WD[d.getDay()]}</b> ${fmt(k)}${p?`<i class="dot st-${p.status}" title="${STATUS[p.status]}"></i>`:''}</div>
-<div class="vp-cell"><select data-vpdate="${k}" aria-label="Video für ${esc(longDate(k))}">${opts}</select>${fl?`<span class="vp-flag">${esc(fl)}</span>`:''}</div>
-<div class="vp-act">${p?`<button class="btn" data-vpopen="${k}">Post öffnen</button>`:''}</div></div>`;
-  });
-  const firstOver=dates.findIndex(k=>k>VP_END);
-  if(firstOver>0)rows.splice(firstOver,0,'<div class="vp-sep">Nach dem 31.12.: diese Videos sind durch das Nachrücken ins neue Jahr gerutscht</div>');
-  $('#vpBody').innerHTML=rows.join('')||'<div class="empty"><b>Keine Termine</b>Der Plan hat keine Dienstage oder Donnerstage im Zeitraum.</div>';
-  const reserve=vids.filter(v=>!assignedDate[v.id]);
-  $('#vpSum').textContent=`${decFilled} von ${inDec} Video-Terminen bis 31.12. belegt · ${reserve.length} Videos in der Reserve`;
-  $('#vpReserve').innerHTML=reserve.length?reserve.map(v=>{const fl=flagOf(v);return `<div class="vp-res"><span class="nr">${p2(v.nr||0)}</span><span class="vmid"><span class="vt">${esc(v.title||'Ohne Titel')}</span>${fl?`<span class="vs">${esc(fl)}</span>`:''}</span></div>`}).join(''):'<div class="empty"><b>Reserve leer</b>Alle Videos sind eingeplant.</div>';
-}
-function vpAssign(date,vid){
-  if(S.readOnly){toast('Nur Leserechte.');return}
-  const map=byDate();let p=map[date];
-  if(p&&p.type!=='video')return;
-  const cur=p?vOf(p.id):null;
-  if(!vid){if(cur){const q=clone(cur);q.postId=null;saveVideo(q,true);const pp=clone(p);if(pp.title===cur.title){pp.title='';savePost(pp)}toast(`Video #${p2(cur.nr||0)} ist zurück in der Reserve.`)}renderVideoplan();return}
-  const v=S.videos[vid];if(!v)return;
-  if(cur&&cur.id===v.id)return;
-  if(v.postId&&S.posts[v.postId]){const old=clone(S.posts[v.postId]);if(old.title===v.title){old.title='';savePost(old)}}
-  if(cur){const c=clone(cur);c.postId=null;saveVideo(c,true)}
-  if(!p){p=newPost(date);p.type='video';p.title=v.title||'';savePost(p)}
-  else{const pp=clone(p);if(!pp.title||(cur&&pp.title===cur.title)){pp.title=v.title||'';savePost(pp)}else if(!cur&&!confirm(`Am ${fmt(date)} steht schon der Post „${pp.title}“. Video #${p2(v.nr||0)} damit verknüpfen? Caption und Notizen bleiben erhalten.`)){renderVideoplan();return}}
-  const q=clone(v);q.postId=p.id;
-  if(q.thumb){const pp=clone(S.posts[p.id]);if(!pp.thumb){pp.thumb=q.thumb;savePost(pp)}}
-  saveVideo(q,true);
-  toast(`Video #${p2(v.nr||0)} am ${fmt(date)} eingeplant.${cur?` #${p2(cur.nr||0)} ist zurück in der Reserve.`:''}`);
-  renderVideoplan();
-}
-$('#vpBody').addEventListener('change',e=>{const s=e.target.closest('select[data-vpdate]');if(!s)return;const date=s.dataset.vpdate,val=s.value;s.blur();vpAssign(date,val)});
-$('#vpBody').addEventListener('click',e=>{const b=e.target.closest('[data-vpopen]');if(!b)return;openCell(b.dataset.vpopen)});
 /* ---------- einmaliger Import: Videoliste und Video-Termine ---------- */
 const IMPORT={posts:[],videos:[]};
 const PLAN_START='2026-10-30',PLAN_END='2027-01-22';
@@ -1552,7 +1559,7 @@ renderAll();renderStories();renderTabCounts();
   const fail=e=>{if(e&&e.code==='revoked'){S.db=null;banner('Der Zugriff auf diesen Plan wurde beendet.')}};
   db.collection('posts').onSnapshot(snap=>{const o={};snap.docs.forEach(d=>{o[d.id]={id:d.id,...clone(d.data())}});S.posts=o;S.loadedP=true;renderAll();renderImport()},fail);
   db.collection('stories').onSnapshot(snap=>{const o={};snap.docs.forEach(d=>{o[d.id]={id:d.id,...clone(d.data())}});S.stories=o;renderStories();refreshModal()},fail);
-  db.collection('videos').onSnapshot(snap=>{const o={};snap.docs.forEach(d=>{o[d.id]={id:d.id,...clone(d.data())}});Object.keys(timers).filter(k=>k.startsWith('v:')&&!k.includes(':run')).forEach(k=>{const id=k.slice(2);if(S.videos[id])o[id]=S.videos[id]});S.videos=o;if(S.vsel&&!o[S.vsel])S.vsel=null;if(!S.vsel){const f=vSorted()[0];if(f)S.vsel=f.id}S.loadedV=true;renderThumbs(true);renderVideoplan();renderImport()},fail);
+  db.collection('videos').onSnapshot(snap=>{const o={};snap.docs.forEach(d=>{o[d.id]={id:d.id,...clone(d.data())}});Object.keys(timers).filter(k=>k.startsWith('v:')&&!k.includes(':run')).forEach(k=>{const id=k.slice(2);if(S.videos[id])o[id]=S.videos[id]});S.videos=o;if(S.vsel&&!o[S.vsel])S.vsel=null;if(!S.vsel){const f=vSorted()[0];if(f)S.vsel=f.id}S.loadedV=true;renderThumbs(true);renderImport()},fail);
   db.collection('linkedin').onSnapshot(snap=>{const o={};snap.docs.forEach(d=>{o[d.id]={id:d.id,...clone(d.data())}});S.linkedin=o;renderLinkedIn();if(ldlg.open)renderLiModal(false)},fail);
   db.doc('config/plan').onSnapshot(s=>{if(s.exists){S.config={...S.config,...clone(s.data())};renderAll()}},fail);
   setSave();
