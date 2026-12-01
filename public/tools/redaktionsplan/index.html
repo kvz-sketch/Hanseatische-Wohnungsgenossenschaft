@@ -453,7 +453,7 @@ dialog::backdrop{background:rgba(20,20,20,.5)}
 
 <div class="meta" data-view="plan" style="padding-top:16px">
   <div class="rhythm" aria-label="Wochenrhythmus">
-    <span><b>Mo</b>Feed-Post</span><span><b>Di</b>Video</span><span><b>Mi</b>Feed-Post</span><span><b>Do</b>Video</span><span><b>Fr</b>Video</span>
+    <span><b>Mo</b>Feed-Post</span><span><b>Di</b>Video</span><span><b>Mi</b>Feed-Post</span><span><b>Do</b>Video</span><span><b>Fr</b>Video / Karussell</span>
   </div>
   <div class="counts" id="counts"></div>
 </div>
@@ -549,6 +549,8 @@ const isWk=d=>d.getDay()>0&&d.getDay()<6;
 const isWkKey=k=>/^\d{4}-\d{2}-\d{2}$/.test(k)&&isWk(pk(k));
 const nextWd=k=>{const d=pk(k);do{d.setDate(d.getDate()+1)}while(!isWk(d));return kd(d)};
 const planned=k=>PLAN[pk(k).getDay()]||'feed';
+/* What an empty slot says, by weekday. */
+const SLOT_LABEL={1:'Feed-Post',2:'Video',3:'Feed-Post',4:'Video',5:'Video / Karussell'};
 /* No posting on public holidays in Hamburg, nor on 24.12. and 31.12. */
 const holidayCache={};
 function holidays(y){
@@ -677,7 +679,7 @@ function cover(p){
 function cellHTML(k,p,short){
   const d=pk(k),type=p?p.type:planned(k);
   const c=p?cover(p):'';
-  const inner=c||`<div class="hint"><span>${TYPES[type]}</span></div>`;
+  const inner=c||`<div class="hint"><span>${p?({feed:'Feed-Post',video:'Video',carousel:'Karussell'}[p.type]||TYPES[p.type]):(SLOT_LABEL[d.getDay()]||TYPES[type])}</span></div>`;
   const warn='';
   const badge=p&&ICON[type]?ICON[type]:'';
   const label=p?`<i class="dot st-${p.status}" title="${STATUS[p.status]}"></i>`:'';
