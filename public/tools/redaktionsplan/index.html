@@ -227,7 +227,7 @@ button{cursor:pointer}
 .banner.on{display:block}
 
 /* Layout */
-.layout{max-width:1240px;margin:0 auto;padding:0 24px 64px;display:grid;grid-template-columns:minmax(0,1fr);gap:48px;align-items:start}
+.layout{max-width:1240px;margin:0 auto;padding:0 24px 64px;display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:48px;align-items:start}
 @media (max-width:900px){.layout{grid-template-columns:1fr;gap:40px}}
 .sec-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 12px;margin-bottom:12px}
 .sec-head h2{margin:0;font-size:17px;font-weight:600}
@@ -261,25 +261,18 @@ body.guides .has-media .g{display:block;opacity:.75}
 body.is-dragging,body.is-dragging *{cursor:grabbing!important}
 
 /* Month calendar (feed) */
-.feed-mode{width:auto}
-.feed-mode button{flex:none;padding:6px 12px;white-space:nowrap}
-.grid.preview{max-width:620px}
-.cal-head[hidden],.cal-nav[hidden]{display:none}
 .cal-nav{display:flex;align-items:center;gap:6px}
 .cal-title{min-width:150px;text-align:center;font-size:15px;font-weight:600}
-.grid.cal,.cal-head{grid-template-columns:repeat(5,minmax(0,1fr));column-gap:8px}
-.grid.cal{row-gap:12px}
-.cal-head{display:grid;margin-bottom:6px;font-size:12px;font-weight:600;color:var(--ink-2)}
-.cal-head span{padding-left:2px}
-.cal .pad{min-width:0}
-.cal .cell.past .tile{opacity:.6}
-body.can-edit .cal .cell[data-id] .tile{cursor:grab}
+.feed .sec-head{align-items:center}
+.month .pad{min-width:0}
+.month .cell.past .tile{opacity:.6}
+body.can-edit .month .cell[data-id] .tile{cursor:grab}
 .cal-nav .btn.drag-hover{border-color:var(--select);color:var(--select);background:#eef4ff}
-.cal .cell.past .tile.has-media{opacity:1}
-.cal .cell.today .date-label{color:var(--select);font-weight:700}
-.cal .cell.today .tile::after{border-color:var(--select)}
-.cal .today-tag{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;background:var(--select);color:#fff;border-radius:3px;padding:1px 5px}
-@media (max-width:640px){.cal .today-tag{display:none}.cal-head span{font-size:0}.cal-head span::first-letter{font-size:12px}.grid.cal,.cal-head{column-gap:4px}.cal .hint{font-size:10px;padding:0 4%}}
+.month .cell.past .tile.has-media{opacity:1}
+.month .cell.today .date-label{color:var(--select);font-weight:700}
+.month .cell.today .tile::after{border-color:var(--select)}
+.month .today-tag{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;background:var(--select);color:#fff;border-radius:3px;padding:1px 5px}
+@media (max-width:640px){.month .today-tag{display:none}}
 
 /* Stories */
 .story-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));column-gap:8px;row-gap:10px}
@@ -471,17 +464,15 @@ dialog::backdrop{background:rgba(20,20,20,.5)}
   <section class="feed">
     <div class="sec-head">
       <h2>Feed</h2>
-      <div class="seg feed-mode" role="group" aria-label="Ansicht"><button type="button" data-fmode="cal">Kalender</button><button type="button" data-fmode="grid">Feed-Vorschau</button></div>
       <div class="cal-nav">
         <button class="btn" id="calPrev" type="button" aria-label="Vorheriger Monat">‹</button>
         <span class="cal-title" id="calTitle" aria-live="polite"></span>
         <button class="btn" id="calNext" type="button" aria-label="Nächster Monat">›</button>
         <button class="btn" id="calToday" type="button">Heute</button>
       </div>
-      <span class="note">Klicken öffnet den Post. Ziehen verschiebt ihn auf ein anderes Datum, über ‹ › auch in einen anderen Monat.</span>
+      <span class="note">Wie im Instagram-Profil: ältester Post unten rechts. Klicken öffnet den Post, Ziehen verschiebt ihn, über ‹ › auch in einen anderen Monat.</span>
     </div>
-    <div class="cal-head" id="calHead" aria-hidden="true"><span>Montag</span><span>Dienstag</span><span>Mittwoch</span><span>Donnerstag</span><span>Freitag</span></div>
-    <div class="grid cal" id="grid"></div>
+    <div class="grid month" id="grid"></div>
   </section>
 
   <section class="stories" id="stories">
@@ -542,7 +533,7 @@ const MON=['Januar','Februar','März','April','Mai','Juni','Juli','August','Sept
 const SIZE={feed:[1080,1350],carousel:[1080,1350],thumb:[1080,1920],story:[1080,1920],linkedin:[1080,1080]};
 const MAXB=20*1024*1024;
 
-const S={feedMode:(()=>{try{return localStorage.getItem('rp-feed-mode')}catch(e){return null}})()||'cal',month:(()=>{try{return sessionStorage.getItem('rp-month')}catch(e){return null}})()||kdNow().slice(0,7),posts:{},stories:{},videos:{},linkedin:{},view:'plan',vsel:null,lsel:null,lslide:0,downloads:null,config:{start:'2026-10-14',end:'2026-10-30'},selected:null,modal:null,db:null,assets:null,readOnly:false,pending:0,uploading:0};
+const S={month:(()=>{try{return sessionStorage.getItem('rp-month')}catch(e){return null}})()||kdNow().slice(0,7),posts:{},stories:{},videos:{},linkedin:{},view:'plan',vsel:null,lsel:null,lslide:0,downloads:null,config:{start:'2026-10-14',end:'2026-10-30'},selected:null,modal:null,db:null,assets:null,readOnly:false,pending:0,uploading:0};
 function kdNow(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
 const localUrls={};const chains={};const timers={};
 const $=s=>document.querySelector(s);
@@ -682,32 +673,25 @@ function cellHTML(k,p,short){
   const label=p?`<i class="dot st-${p.status}" title="${STATUS[p.status]}"></i>`:'';
   const aria=`${longDate(k)}, ${TYPES[type]}${p?', '+STATUS[p.status]:', noch leer'}`;
   return `<div class="cell${S.selected===k?' selected':''}${short&&k===kd(new Date())?' today':''}${short&&k<kd(new Date())?' past':''}" data-date="${k}"${p?` data-id="${p.id}"`:''}>
-<div class="date-label">${label}${short?`${p2(d.getDate())}.${p2(d.getMonth()+1)}.`:fmt(k)}${short&&k===kd(new Date())?'<span class="today-tag">Heute</span>':''}</div>
+<div class="date-label">${label}${short?`${WD[d.getDay()]} ${p2(d.getDate())}.${p2(d.getMonth()+1)}.`:fmt(k)}${short&&k===kd(new Date())?'<span class="today-tag">Heute</span>':''}</div>
 <div class="tile${c?' has-media':''}${type==='video'?' vsafe':''}" tabindex="0" role="button" aria-label="${esc(aria)}">${inner}${GUIDES}${badge}${warn}</div></div>`;
 }
-/* Feed: monthly calendar (Mon–Fri) or the Instagram-style preview, 3 per row, newest first. */
+/* Feed: one month as the Instagram grid, 3 per row. Every weekday of the month is a slot (plus
+   any post on another day). Oldest date bottom right, rising right-to-left and bottom-to-top;
+   the top row is padded so the bottom row is always full. */
 function renderGrid(){
-  const map=byDate(),cal=S.feedMode!=='grid';
-  document.querySelectorAll('[data-fmode]').forEach(b=>{const on=b.dataset.fmode===(cal?'cal':'grid');b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
-  $('.cal-nav').hidden=!cal;$('#calHead').hidden=!cal;grid.classList.toggle('cal',cal);grid.classList.toggle('preview',!cal);
-  if(!cal){
-    // Oldest date bottom right, rising right-to-left and bottom-to-top: pad the top row, not the bottom one.
-    const t=kd(new Date()),all=slots();if(isWkKey(t)&&t<=S.config.end&&!all.includes(t)){all.push(t);all.sort()}
-    const ks=all.reverse(),pad=(3-ks.length%3)%3;
-    grid.innerHTML='<div class="pad"></div>'.repeat(pad)+ks.map(k=>cellHTML(k,map[k])).join('');return}
-  const [y,m]=S.month.split('-').map(Number);
-  const first=new Date(y,m-1,1),days=new Date(y,m,0).getDate();
-  const out=[];
-  const lead=(first.getDay()+6)%7;
-  if(lead<5)for(let i=0;i<lead;i++)out.push('<div class="pad"></div>');
-  for(let d=1;d<=days;d++){const dt=new Date(y,m-1,d);if(!isWk(dt))continue;const k=kd(dt);out.push(cellHTML(k,map[k],true))}
-  grid.innerHTML=out.join('');
+  const map=byDate();
+  const [y,m]=S.month.split('-').map(Number),days=new Date(y,m,0).getDate();
+  const ks=new Set();
+  for(let d=1;d<=days;d++){const dt=new Date(y,m-1,d);if(isWk(dt))ks.add(kd(dt))}
+  Object.values(S.posts).forEach(p=>{if(p.date&&p.date.slice(0,7)===S.month)ks.add(p.date)});
+  const list=[...ks].sort().reverse(),pad=(3-list.length%3)%3;
+  grid.innerHTML='<div class="pad"></div>'.repeat(pad)+list.map(k=>cellHTML(k,map[k],true)).join('');
   if(pd&&pd.active&&pd.id){const c=grid.querySelector(`.cell[data-id="${pd.id}"]`);if(c){c.classList.add('dragging');pd.cell=c}}
   $('#calTitle').textContent=`${MON[m-1]} ${y}`;
 }
 function shiftMonth(n){const [y,m]=S.month.split('-').map(Number);const d=new Date(y,m-1+n,1);S.month=kd(d).slice(0,7);try{sessionStorage.setItem('rp-month',S.month)}catch(e){}renderGrid()}
 $('#calPrev').onclick=()=>shiftMonth(-1);
-document.querySelector('.feed-mode').addEventListener('click',e=>{const b=e.target.closest('[data-fmode]');if(!b)return;S.feedMode=b.dataset.fmode;try{localStorage.setItem('rp-feed-mode',S.feedMode)}catch(e){}renderGrid()});
 $('#calNext').onclick=()=>shiftMonth(1);
 $('#calToday').onclick=()=>{S.month=kd(new Date()).slice(0,7);try{sessionStorage.removeItem('rp-month')}catch(e){}renderGrid()};
 function renderMeta(){
