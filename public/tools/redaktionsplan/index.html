@@ -156,6 +156,7 @@
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')load(false)});
   window.addEventListener('focus',()=>load(false));
   window.RP_REFRESH=()=>load(false);
+  window.RP_PW=pw;
   window.claude={use:async name=>{
     await first;
     if(name==='db')return db;
@@ -906,7 +907,7 @@ function renderModal(full){
 <label class="f">Format <select data-field="type">${Object.keys(TYPES).map(t=>`<option value="${t}" ${p.type===t?'selected':''}>${TYPES[t]}</option>`).join('')}</select></label>
 <label class="f">Datum <input type="date" data-field="date" value="${p.date}"></label>
 <label class="f">Arbeitstitel <input data-field="title" value="${esc(p.title)}" placeholder="z. B. Denkmal-AfA einfach erklärt"></label>
-${p.type==='video'?driveField(postDrive(p),'data-field="driveUrl"'):''}
+${p.type==='video'?driveField(postDrive(p),'data-field="driveUrl"')+vpField(unitOfPost(p),'data-field="vpItemId"'):''}
 <label class="f">Caption <textarea data-field="caption" rows="10" placeholder="Caption, Call-to-Action und Hashtags">${esc(p.caption)}</textarea><span class="count" id="capCount"></span></label>
 <label class="f">Notizen <textarea data-field="notes" rows="3" placeholder="Interne Hinweise, Quellen, Freigaben">${esc(p.notes)}</textarea></label>
 <div class="m-actions">${S.posts[p.id]?'<button class="btn danger" data-act="del-post">Post löschen</button>':'<span></span>'}<button class="btn primary" data-act="close">Fertig</button></div></div></div>`;
@@ -922,7 +923,7 @@ function setField(f,v){
   else q[f]=v;
   if(!S.posts[q.id]&&S.modal.draft){S.modal.id=q.id;S.modal.draft=null}
   savePost(q);
-  if(f==='driveUrl')syncDriveToVideo(q);
+  if(f==='driveUrl'){const prev={driveUrl:p.driveUrl||'',vpItemId:unitVp(unitOfPost(p)),title:unitTitle(unitOfPost(p))};syncDriveToVideo(q);pushVp(unitOfPost(S.posts[q.id]),prev)}
 }
 function flushFields(){Object.keys(timers).filter(k=>k.startsWith('f:')).forEach(k=>{clearTimeout(timers[k]);timers[k+':run']&&timers[k+':run']();delete timers[k];delete timers[k+':run']})}
 dlg.addEventListener('input',e=>{
@@ -934,6 +935,7 @@ dlg.addEventListener('input',e=>{
 dlg.addEventListener('change',e=>{
   const f=e.target.dataset.field,sf=e.target.dataset.sfield;
   if(f==='type'){setField('type',e.target.value);renderModal(true)}
+  if(f==='vpItemId'){const p=mPost();if(!p||S.readOnly)return;if(!S.posts[p.id]){savePost(clone(p));S.modal.id=p.id;S.modal.draft=null}setUnitVp(unitOfPost(S.posts[p.id]),e.target.value);return}
   if(f==='date'){const v=e.target.value,p=mPost();if(!v||!p)return;
     if(!isWkKey(v)){toast('Wir posten nur werktags. Bitte einen Wochentag wählen.');e.target.value=p.date;return}
     if(!S.posts[p.id]){const q=clone(p);q.date=v;q.type=planned(v);S.modal.draft=q;S.selected=v;renderGrid();renderModal(true);return}
@@ -1252,6 +1254,7 @@ function renderVEditor(){
 <label class="f">Arbeitstitel<input data-vf="title" value="${esc(v.title)}" placeholder="z. B. Restnutzungsdauer-Gutachten erklärt"></label>
 <div class="row2"><label class="f">Nr.<input type="number" min="1" data-vf="nr" value="${v.nr||''}"></label><label class="f">Post im Redaktionsplan<select data-vf="postId">${opts}</select></label></div>
 ${driveField(videoDrive(v),'data-vf="driveUrl"')}
+${vpField(unitOfVideo(v),'data-vf="vpItemId"')}
 <div class="f">Thumbnail-Status ${vSeg(v.status||'offen')}</div>
 <label class="f">Caption<textarea data-vf="caption" rows="5" placeholder="Caption des Videos einfügen. Daraus entsteht die Headline.">${esc(v.caption)}</textarea></label>
 <div class="divider"></div>
@@ -1300,6 +1303,8 @@ function assignPost(vid,val){
     const p=S.posts[pid];
     if(p){const pp=clone(p);let ch=false;
       if(!pp.title&&q.title){pp.title=q.title;ch=true}
+      if(q.vpItemId&&!pp.vpItemId){pp.vpItemId=q.vpItemId;ch=true}
+      else if(pp.vpItemId&&!q.vpItemId)q.vpItemId=pp.vpItemId;
       if(q.driveUrl&&!pp.driveUrl){pp.driveUrl=q.driveUrl;ch=true}
       else if(pp.driveUrl&&!q.driveUrl)q.driveUrl=pp.driveUrl;
       if(q.thumb&&!pp.thumb){pp.thumb=q.thumb;ch=true}
@@ -1348,12 +1353,13 @@ ved.addEventListener('input',e=>{
   if(t.dataset.vd){const q=clone(v);q.design={...DEF,...(q.design||{})};q.design[t.dataset.vd]=t.type==='checkbox'?t.checked:t.type==='range'?+t.value:t.value;S.videos[q.id]=q;queueV(q.id);if(t.dataset.vd==='tpl'){renderVEditor();return}drawEditor();return}
   if(t.dataset.vf&&t.tagName!=='SELECT'){const f=t.dataset.vf,q=clone(v);q[f]=f==='nr'?(parseInt(t.value,10)||null):t.value;S.videos[q.id]=q;queueV(q.id);
     if(f==='title'){$('#vHead').textContent=t.value||'Ohne Titel';renderVList()}if(f==='nr')renderVList()
-    if(f==='driveUrl'){clearTimeout(timers.vdrive);timers.vdrive=setTimeout(()=>{const cur=S.videos[q.id];if(cur)syncDriveToPost(cur)},700)}}
+    if(f==='driveUrl'){clearTimeout(timers.vdrive);const prevDrive=v.driveUrl||'';timers.vdrive=setTimeout(()=>{const cur=S.videos[q.id];if(cur){syncDriveToPost(cur);pushVp(unitOfVideo(cur),{driveUrl:prevDrive,vpItemId:unitVp(unitOfVideo(cur)),title:unitTitle(unitOfVideo(cur))})}},700)}}
 });
 ved.addEventListener('change',e=>{
   const t=e.target;
   if(t.id==='vGuides'){S.vguides=t.checked;$('#vframe').classList.toggle('noguides',!t.checked);return}
   if(t.dataset.vf==='postId'){flushV();assignPost(S.vsel,t.value)}
+  if(t.dataset.vf==='vpItemId'){if(S.readOnly)return;flushV();setUnitVp(unitOfVideo(S.videos[S.vsel]),t.value)}
 });
 ved.addEventListener('change',e=>{const t=e.target;if(t.dataset.wrapc)wrapSel(t.dataset.wrapc,t.value)});
 ved.addEventListener('mousedown',e=>{if(e.target.closest('[data-wrap],[data-unwrap]'))e.preventDefault()});
@@ -1525,11 +1531,71 @@ function vpDates(){
 /* Google-Drive link to the original video: kept on the post AND on its entry in the video list
    (linked by postId), so it is the same wherever it is entered. */
 const okUrl=u=>/^https?:\/\/\S+$/i.test(String(u||'').trim());
-function postDrive(p){const v=p&&vOf(p.id);return (p&&p.driveUrl)||(v&&v.driveUrl)||''}
-function videoDrive(v){const p=v&&v.postId&&S.posts[v.postId];return (v&&v.driveUrl)||(p&&p.driveUrl)||''}
+function postDrive(p){const v=p&&vOf(p.id);const own=(p&&p.driveUrl)||(v&&v.driveUrl)||'';return newerVp(p&&unitOfPost(p),own)}
+function newerVp(u,own){if(!u||!S.vp)return own;const item=vpItem(unitVp(u)),l=vpLinkOf(item,u);return l&&l.url!==own&&Date.parse(item.updatedAt||0)>(u.o.updatedAt||0)?l.url:own}
+function videoDrive(v){const p=v&&v.postId&&S.posts[v.postId];return newerVp(v&&unitOfVideo(v),(v&&v.driveUrl)||(p&&p.driveUrl)||'')}
 function driveField(val,attr){return `<label class="f">Originalvideo (Google-Drive-Link)<span class="linkrow"><input type="url" ${attr} value="${esc(val)}" placeholder="https://drive.google.com/…" inputmode="url" autocomplete="off">${okUrl(val)?`<a class="btn" href="${esc(val.trim())}" target="_blank" rel="noopener noreferrer">Öffnen ↗</a>`:''}</span><span class="count">Gilt auch für das Thumbnail und den Post desselben Videos.</span></label>`}
 document.addEventListener('input',e=>{const i=e.target.closest('.linkrow input');if(!i)return;const row=i.parentNode;let a=row.querySelector('a');const u=i.value.trim();
   if(!okUrl(u)){a&&a.remove();return}if(!a){a=document.createElement('a');a.className='btn';a.target='_blank';a.rel='noopener noreferrer';a.textContent='Öffnen ↗';row.appendChild(a)}a.href=u});
+/* ---------- Videoplan & Freigaben (dashboard) ----------
+   A video (post and its entry in the video list) can belong to a Videoplan project (vpItemId).
+   Its Drive link is mirrored into that project's links as "Originalvideo: <title>"; a newer
+   change of that link on the Videoplan page flows back here. Same team password for both. */
+const VP_API='/api/videoplan.php',VP_PREFIX='Originalvideo: ';
+S.vp=[];
+async function loadVp(){try{const r=await fetch(VP_API,{cache:'no-store'});const j=await r.json();if(r.ok&&Array.isArray(j.items)){S.vp=j.items;reconcileVp();refreshModal();if(S.view==='thumbnails')renderVEditorSoft()}}catch(e){}}
+setInterval(()=>{if(document.visibilityState==='visible')loadVp()},30000);
+const vpItem=id=>id&&S.vp.find(i=>i.id===id)||null;
+/* the video's "unit": its list entry if it has one (primary), else the post itself */
+function unitOfPost(p){const v=p&&vOf(p.id);return v?{kind:'v',o:v,p}:{kind:'p',o:p,p}}
+function unitOfVideo(v){return {kind:'v',o:v,p:v.postId&&S.posts[v.postId]||null}}
+const unitTitle=u=>((u.o.title||'')||(u.p&&u.p.title)||'Ohne Titel').trim();
+const unitVp=u=>u.o.vpItemId||(u.p&&u.p.vpItemId)||'';
+const unitDrive=u=>u.o.driveUrl||(u.p&&u.p.driveUrl)||'';
+function vpLinkOf(item,u){if(!item)return null;const t=VP_PREFIX+unitTitle(u),cur=unitDrive(u);return (item.links||[]).find(l=>l.label===t)||(cur&&(item.links||[]).find(l=>l.url===cur&&String(l.label||'').startsWith(VP_PREFIX)))||null}
+function vpField(u,attr){
+  const cur=unitVp(u),opts=['<option value="">Kein Projekt</option>'].concat(S.vp.map(i=>`<option value="${esc(i.id)}" ${i.id===cur?'selected':''}>${esc(i.title||'Ohne Titel')}</option>`));
+  if(cur&&!vpItem(cur))opts.push(`<option value="${esc(cur)}" selected>Projekt nicht mehr im Videoplan</option>`);
+  return `<label class="f">Projekt im Videoplan<select ${attr}>${opts.join('')}</select><span class="count">Der Drive-Link erscheint dort unter „Links“ als „${VP_PREFIX}…“. <a href="/dashboard/videoplan" target="_blank" rel="noopener">Videoplan öffnen ↗</a></span></label>`;
+}
+async function vpWrite(id,links){
+  const pwd=window.RP_PW&&window.RP_PW();if(!pwd||S.readOnly)return false;
+  try{const r=await fetch(VP_API,{method:'POST',headers:{'Content-Type':'application/json','X-Edit-Password':pwd},body:JSON.stringify({action:'update',id,item:{links,updatedBy:'Redaktionsplan'}})});
+    if(!r.ok){const j=await r.json().catch(()=>({}));toast('Videoplan nicht aktualisiert'+(j.error?': '+j.error:'')+'.');return false}
+    const j=await r.json().catch(()=>null);if(j&&j.item){S.vp=S.vp.map(i=>i.id===id?j.item:i)}else loadVp();return true}
+  catch(e){toast('Videoplan nicht erreichbar.');return false}
+}
+/* Put the unit's Drive link into its project (and take it out of a previous project). */
+async function pushVp(u,prev){
+  const title=VP_PREFIX+unitTitle(u),url=unitDrive(u),pid=unitVp(u);
+  const strip=(item,oldUrl,oldTitle)=>(item.links||[]).filter(l=>!(l.label===title||(oldTitle&&l.label===oldTitle)||(oldUrl&&l.url===oldUrl&&String(l.label||'').startsWith(VP_PREFIX))));
+  if(prev&&prev.vpItemId&&prev.vpItemId!==pid){const old=vpItem(prev.vpItemId);if(old){const l=strip(old,prev.driveUrl,prev.title&&VP_PREFIX+prev.title);if(l.length!==(old.links||[]).length)await vpWrite(old.id,l)}}
+  const item=vpItem(pid);if(!item)return;
+  const base=strip(item,prev&&prev.driveUrl,prev&&prev.title&&VP_PREFIX+prev.title);
+  const next=okUrl(url)?[...base,{url:url.trim(),label:title}]:base;
+  if(JSON.stringify(next)!==JSON.stringify(item.links||[])){if(await vpWrite(item.id,next))toast('Drive-Link auch im Videoplan-Projekt „'+(item.title||'')+'“ gespeichert.')}
+}
+/* A newer change on the Videoplan page wins: adopt it into the video entry and the post. */
+function reconcileVp(){
+  if(S.readOnly)return;
+  const units=Object.values(S.videos).map(unitOfVideo).concat(Object.values(S.posts).filter(p=>p.type==='video'&&!vOf(p.id)).map(unitOfPost));
+  units.forEach(u=>{const item=vpItem(unitVp(u));if(!item)return;
+    const l=vpLinkOf(item,u);const cur=unitDrive(u);
+    if(l&&l.url!==cur&&Date.parse(item.updatedAt||0)>(u.o.updatedAt||0)){setUnitDrive(u,l.url)}
+  });
+}
+function setUnitDrive(u,url){
+  if(u.kind==='v'){const q=clone(S.videos[u.o.id]);q.driveUrl=url;saveVideo(q,true)}
+  const p=u.p&&S.posts[u.p.id];if(p&&(p.driveUrl||'')!==url){const q=clone(p);q.driveUrl=url;savePost(q)}
+  if(u.kind==='p'){const q=clone(S.posts[u.o.id]);if((q.driveUrl||'')!==url){q.driveUrl=url;savePost(q)}}
+}
+function setUnitVp(u,id){
+  const prev={vpItemId:unitVp(u),driveUrl:unitDrive(u),title:unitTitle(u)};
+  if(u.kind==='v'){const q=clone(S.videos[u.o.id]);q.vpItemId=id;saveVideo(q,true)}
+  const p=u.p&&S.posts[u.p.id];if(p&&(p.vpItemId||'')!==id){const q=clone(p);q.vpItemId=id;savePost(q)}
+  const nu=u.kind==='v'?unitOfVideo(S.videos[u.o.id]):unitOfPost(S.posts[u.o.id]);pushVp(nu,prev);
+}
+function renderVEditorSoft(){const a=document.activeElement;if($('#veditor')&&$('#veditor').contains(a)&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;const sel=$('#veditor select[data-vf="vpItemId"]');if(sel&&S.vsel&&S.videos[S.vsel])sel.outerHTML=vpField(unitOfVideo(S.videos[S.vsel]),'data-vf="vpItemId"').match(/<select[\s\S]*?<\/select>/)[0]}
 function syncDriveToVideo(p){const v=vOf(p.id);if(v&&(v.driveUrl||'')!==(p.driveUrl||'')){const q=clone(v);q.driveUrl=p.driveUrl||'';saveVideo(q,true)}}
 function syncDriveToPost(v){const p=v.postId&&S.posts[v.postId];if(p&&(p.driveUrl||'')!==(v.driveUrl||'')){const q=clone(p);q.driveUrl=v.driveUrl||'';savePost(q)}}
 function vOf(pid){return pid?Object.values(S.videos).find(v=>v.postId===pid)||null:null}
@@ -1591,6 +1657,7 @@ renderAll();renderStories();renderTabCounts();
   if(!db){banner('Speichern ist in dieser Ansicht nicht verfügbar. Bitte anmelden, damit Änderungen erhalten bleiben.');return}
   try{if(user&&(await user.can('data.write'))===false){S.readOnly=true;banner('Nur Ansicht. Zum Bearbeiten oben rechts „Bearbeiten freischalten“ wählen.')}}catch(e){}
   document.body.classList.toggle('can-edit',!S.readOnly);
+  loadVp();setTimeout(loadVp,2500);
   if(!assets&&!S.readOnly)banner('Uploads sind in dieser Ansicht nicht verfügbar. Status, Captions und Termine werden trotzdem gespeichert.');
   const fail=e=>{if(e&&e.code==='revoked'){S.db=null;banner('Der Zugriff auf diesen Plan wurde beendet.')}};
   db.collection('posts').onSnapshot(snap=>{const o={};snap.docs.forEach(d=>{o[d.id]={id:d.id,...clone(d.data())}});S.posts=o;S.loadedP=true;renderAll();renderImport()},fail);
