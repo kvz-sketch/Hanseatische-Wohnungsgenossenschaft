@@ -454,7 +454,7 @@ dialog::backdrop{background:rgba(20,20,20,.5)}
 
 <div class="meta" data-view="plan" style="padding-top:16px">
   <div class="rhythm" aria-label="Wochenrhythmus">
-    <span><b>Mo</b>Feed-Post</span><span><b>Di</b>Video</span><span><b>Mi</b>Feed-Post</span><span><b>Do</b>Video</span><span><b>Fr</b>Karussell</span>
+    <span><b>Mo</b>Feed-Post</span><span><b>Di</b>Video</span><span><b>Mi</b>Feed-Post</span><span><b>Do</b>Video</span><span><b>Fr</b>Video</span>
   </div>
   <div class="counts" id="counts"></div>
 </div>
@@ -526,7 +526,7 @@ dialog::backdrop{background:rgba(20,20,20,.5)}
 
 <script>
 (function(){
-const PLAN={1:'feed',2:'video',3:'feed',4:'video',5:'carousel'};
+const PLAN={1:'feed',2:'video',3:'feed',4:'video',5:'video'};
 const TYPES={feed:'Feed-Post',video:'Video / Reel',carousel:'Karussell'};
 const STATUS={planung:'In Planung',geplant:'Geplant',veroeffentlicht:'Veröffentlicht'};
 const WD=['So','Mo','Di','Mi','Do','Fr','Sa'];
@@ -959,7 +959,7 @@ dlg.addEventListener('click',e=>{
 /* ---------- toolbar ---------- */
 $('#tGuides').onchange=e=>document.body.classList.toggle('guides',e.target.checked);
 /* Re-plan: every post not yet published goes, in its current order, onto the next free weekday
-   slot of its type (Mo/Mi Feed-Post, Di/Do Video, Fr Karussell) from tomorrow on, never earlier
+   slot of its type (Mo/Mi Feed-Post and Karussell, Di/Do/Fr Video) from tomorrow on, never earlier
    than its current date, so teasers stay ahead of their main post. Published posts keep their
    date and block their slot. Video assignments follow the post (linked by id). */
 function replanMoves(){
