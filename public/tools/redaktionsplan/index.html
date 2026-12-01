@@ -677,7 +677,7 @@ function cover(p){
 function cellHTML(k,p,short){
   const d=pk(k),type=p?p.type:planned(k);
   const c=p?cover(p):'';
-  const inner=c||'<div class="hint"><span>Feed-Post</span></div>';
+  const inner=c||`<div class="hint"><span>${TYPES[type]}</span></div>`;
   const warn='';
   const badge=p&&ICON[type]?ICON[type]:'';
   const label=p?`<i class="dot st-${p.status}" title="${STATUS[p.status]}"></i>`:'';
