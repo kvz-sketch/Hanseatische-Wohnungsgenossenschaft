@@ -1,7 +1,7 @@
 {
-  "asOf": "16. November 2026",
-  "updatedAt": "2026-11-16",
-  "note": "Kampagnen- und Anzeigendaten live aus dem Meta-Werbekonto GIGxHansea (Stand 9. November 2026). Lead-Zahlen aus Perspective ersetzen die von Meta gemeldeten Website-Leads: echte CRM-Kontakte je Anzeige, über Meta-Anzeigen-ID bzw. UTM-Parameter zugeordnet, Mehrfach-Anfragen derselben Person einmal gezählt. Lead-Formular-Kampagnen erfassen Leads direkt in Meta und haben keine Perspective-Zuordnung.",
+  "asOf": "1. Dezember 2026",
+  "updatedAt": "2026-12-01",
+  "note": "Kampagnen- und Anzeigendaten live aus dem Meta-Werbekonto GIGxHansea (Stand 1. Dezember 2026). Lead-Zahlen aus Perspective (Stand 16. November 2026; alle Perspective-Kampagnen sind seitdem pausiert) ersetzen die von Meta gemeldeten Website-Leads: echte CRM-Kontakte je Anzeige, über Meta-Anzeigen-ID bzw. UTM-Parameter zugeordnet, Mehrfach-Anfragen derselben Person einmal gezählt. Lead-Formular-Kampagnen erfassen Leads direkt in Meta und haben keine Perspective-Zuordnung.",
   "metaAdAccount": {
     "id": "1606528074401845",
     "name": "GIGxHansea"
@@ -431,6 +431,86 @@
       "leadStatusSource": "HubSpot, 18.10.2026 · 15 Deals"
     },
     {
+      "id": "objekt-ads",
+      "name": "231126_Objekt Ads",
+      "meta": {
+        "level": "campaign",
+        "id": "120251685258280344"
+      },
+      "status": "active",
+      "objective": "Leads (Website)",
+      "dailyBudget": 100,
+      "spend": 843.95,
+      "reach": 4404,
+      "impressions": 9071,
+      "delivery": "seit 23. Nov 2026",
+      "recommendations": 0,
+      "metaResults": 3,
+      "metaCostPerResult": 281.32,
+      "perspectiveLeads": 0,
+      "perspectiveFunnel": "Noch nicht zugeordnet (Perspective-Abgleich ausstehend)",
+      "perspectiveFunnelUrl": "",
+      "ads": [
+        {
+          "id": "meta-120251685258270344",
+          "name": "231126_Objekt_1",
+          "metaAdId": "120251685258270344",
+          "metaResults": null,
+          "metaCostPerResult": null,
+          "spend": 44.15,
+          "reach": 320,
+          "impressions": 447,
+          "image": "231126_Objekt_1"
+        },
+        {
+          "id": "meta-120251688304210344",
+          "name": "231126_Objekt_2",
+          "metaAdId": "120251688304210344",
+          "metaResults": null,
+          "metaCostPerResult": null,
+          "spend": 128.58,
+          "reach": 650,
+          "impressions": 1116,
+          "image": "231126_Objekt_2"
+        },
+        {
+          "id": "meta-120251688320480344",
+          "name": "231126_Objekt_3",
+          "metaAdId": "120251688320480344",
+          "metaResults": 1,
+          "metaCostPerResult": 115.53,
+          "spend": 115.53,
+          "reach": 717,
+          "impressions": 1224,
+          "image": "231126_Objekt_3"
+        },
+        {
+          "id": "meta-120251688337670344",
+          "name": "231126_Objekt_4",
+          "metaAdId": "120251688337670344",
+          "metaResults": 1,
+          "metaCostPerResult": 194.62,
+          "spend": 194.62,
+          "reach": 1478,
+          "impressions": 2717,
+          "image": "231126_Objekt_4"
+        },
+        {
+          "id": "meta-120251688415380344",
+          "name": "231126_Objekt_5",
+          "metaAdId": "120251688415380344",
+          "metaResults": 1,
+          "metaCostPerResult": 361.08,
+          "spend": 361.08,
+          "reach": 2114,
+          "impressions": 3568,
+          "image": "231126_Objekt_5"
+        }
+      ],
+      "incomplete": true,
+      "note": "Neue Kampagne seit 23. November 2026 (100 € pro Tag) mit 5 Objekt-Anzeigen. Meta meldet 3 Website-Leads bei 281,32 € je Lead (Stand 1. Dezember 2026). Der Perspective-Funnel ist noch nicht zugeordnet, deshalb stehen hier noch keine bestätigten CRM-Kontakte."
+    },
+    {
       "id": "fullservice-leadform",
       "name": "051026_HSWG_FullService_Leadform",
       "meta": {
@@ -439,20 +519,20 @@
       },
       "status": "active",
       "objective": "Leads (Formular)",
-      "dailyBudget": 50,
-      "spend": 8602.2,
-      "reach": 57281,
-      "impressions": 72779,
+      "dailyBudget": 71,
+      "spend": 9539.12,
+      "reach": 61463,
+      "impressions": 79363,
       "delivery": "seit 9. Okt 2026",
       "recommendations": 0,
-      "metaResults": 384,
-      "metaCostPerResult": 22.4,
+      "metaResults": 439,
+      "metaCostPerResult": 21.73,
       "perspectiveLeads": 0,
       "perspectiveFunnel": "Full-Service-Modell: Meta Lead-Formular (kein Perspective-Funnel)",
       "perspectiveFunnelUrl": "https://kapitalanlagen.hanseatischewohnungsgenossenschaft.de/fullservice/",
       "leadSource": "meta-form",
       "incomplete": false,
-      "note": "Kampagne mit Meta-nativem Lead-Formular statt Website-Funnel. Leads werden direkt in Meta erfasst, nicht auf der Perspective-Funnel-Seite, daher ohne CRM-Zuordnung je Anzeige. Gezeigt werden die von Meta gemeldeten Lead-Formular-Ergebnisse. Lead-Status laut HubSpot (Stand 16.11.2026, 321 Deals aus „Meta forms (051026_HSWG_Full Service)“): alle Leads bearbeitet, keine neuen oder unerreichten mehr offen. 316 Disqualifiziert (312 im Setting, 4 im Closing), 4 Wiedervorlage, 1 Bereit fürs 1. Closing. Gründe im Setting: 131 zu oft nicht erreicht, 47 keine oder falsche Nummer, 134 sonstige. Bei 8.602 € Ausgaben entspricht das rund 8.600 € je Deal im Closing. Meta-Zahlen oben Stand 16. November 2026.",
+      "note": "Kampagne mit Meta-nativem Lead-Formular statt Website-Funnel. Leads werden direkt in Meta erfasst, nicht auf der Perspective-Funnel-Seite, daher ohne CRM-Zuordnung je Anzeige. Gezeigt werden die von Meta gemeldeten Lead-Formular-Ergebnisse. Lead-Status laut HubSpot (Stand 16.11.2026, 321 Deals aus „Meta forms (051026_HSWG_Full Service)“): alle Leads bearbeitet, keine neuen oder unerreichten mehr offen. 316 Disqualifiziert (312 im Setting, 4 im Closing), 4 Wiedervorlage, 1 Bereit fürs 1. Closing. Gründe im Setting: 131 zu oft nicht erreicht, 47 keine oder falsche Nummer, 134 sonstige. Bei 8.602 € Ausgaben entspricht das rund 8.600 € je Deal im Closing. Meta-Zahlen oben Stand 1. Dezember 2026: 439 Formular-Leads bei 9.539,12 € Ausgaben (21,73 € je Lead). Seit 23. November laufen drei neue Testimonial-Videos (Melanie, Tim, Jonas), bisher mit wenigen Euro Ausgaben und noch ohne Leads.",
       "ads": [
         {
           "id": "lf-ad1",
@@ -548,11 +628,11 @@
           "metaAdId": "120250799876540344",
           "image": "081026_Kai_Tanem_Video_1",
           "videoUrl": "https://drive.google.com/file/d/1VA4FFA3rrN_WSlZonV9JvtGIvP648Js4/view?usp=sharing",
-          "metaResults": 64,
-          "metaCostPerResult": 19.52,
-          "spend": 1249.5,
-          "reach": 6790,
-          "impressions": 7121
+          "metaResults": 70,
+          "metaCostPerResult": 19.18,
+          "spend": 1342.63,
+          "reach": 7262,
+          "impressions": 7609
         },
         {
           "id": "lf-ad10",
@@ -561,10 +641,10 @@
           "image": "081026_Kai_Tanem_Video_2",
           "videoUrl": "https://drive.google.com/file/d/1lviaOcHK10y3lPFMsaa1yXS9QDJHmsB8/view?usp=sharing",
           "metaResults": 39,
-          "metaCostPerResult": 19.53,
-          "spend": 761.54,
-          "reach": 5714,
-          "impressions": 5888
+          "metaCostPerResult": 20.08,
+          "spend": 783.12,
+          "reach": 5817,
+          "impressions": 5995
         },
         {
           "id": "lf-ad11",
@@ -572,11 +652,11 @@
           "metaAdId": "120250799876470344",
           "image": "081026_Kai_Tanem_Video_3",
           "videoUrl": "https://drive.google.com/file/d/1IJKysKs-8y_ZJuzxiHDP_WE6Svh7Wb6D/view?usp=sharing",
-          "metaResults": 247,
-          "metaCostPerResult": 23.86,
-          "spend": 5892.42,
-          "reach": 42405,
-          "impressions": 54348
+          "metaResults": 288,
+          "metaCostPerResult": 22.78,
+          "spend": 6560.24,
+          "reach": 46141,
+          "impressions": 59313
         },
         {
           "id": "lf-ad12",
@@ -585,14 +665,47 @@
           "image": "081026_Kai_Tanem_Video_1",
           "videoUrl": "https://drive.google.com/file/d/1VA4FFA3rrN_WSlZonV9JvtGIvP648Js4/view?usp=sharing",
           "badge": "Test ab 09.11.",
-          "metaResults": 28,
-          "metaCostPerResult": 21.65,
-          "spend": 606.29,
-          "reach": 2558,
-          "impressions": 2654
+          "metaResults": 36,
+          "metaCostPerResult": 20.71,
+          "spend": 745.61,
+          "reach": 3334,
+          "impressions": 3488
+        },
+        {
+          "id": "meta-120251692555940344",
+          "name": "231126_Testimonial_Melanie",
+          "metaAdId": "120251692555940344",
+          "metaResults": null,
+          "metaCostPerResult": null,
+          "spend": 7.71,
+          "reach": 96,
+          "impressions": 115,
+          "image": "231126_Testimonial_Melanie"
+        },
+        {
+          "id": "meta-120251692639280344",
+          "name": "231126_Testimonial_Tim",
+          "metaAdId": "120251692639280344",
+          "metaResults": null,
+          "metaCostPerResult": null,
+          "spend": 3.56,
+          "reach": 27,
+          "impressions": 29,
+          "image": "231126_Testimonial_Tim"
+        },
+        {
+          "id": "meta-120251692625260344",
+          "name": "231126_Testimonial_Jonas",
+          "metaAdId": "120251692625260344",
+          "metaResults": null,
+          "metaCostPerResult": null,
+          "spend": 3.8,
+          "reach": 38,
+          "impressions": 46,
+          "image": "231126_Testimonial_Jonas"
         }
       ],
-      "unattributedLeadsCount": 384,
+      "unattributedLeadsCount": 439,
       "leadStatus": {
         "neu": 0,
         "nichtErreicht": 0,
@@ -679,20 +792,20 @@
       "status": "active",
       "objective": "Leads (Formular)",
       "dailyBudget": 100,
-      "spend": 2003.48,
-      "reach": 16682,
-      "impressions": 35432,
+      "spend": 3540.11,
+      "reach": 22005,
+      "impressions": 55213,
       "delivery": "seit 26. Okt 2026",
       "recommendations": 0,
-      "metaResults": 70,
-      "metaCostPerResult": 28.62,
+      "metaResults": 116,
+      "metaCostPerResult": 30.52,
       "perspectiveLeads": 0,
       "perspectiveFunnel": "Hansea Grow: Meta Lead-Formular (kein Perspective-Funnel)",
       "perspectiveFunnelUrl": "",
       "leadSource": "meta-form",
       "incomplete": false,
-      "unattributedLeadsCount": 70,
-      "note": "Neue Kampagne für Hansea Grow (Genossenschaftsanteile ab 100 € monatlich) mit Meta-nativem Lead-Formular, daher ohne Perspective-Zuordnung je Anzeige. Gezeigt werden die von Meta gemeldeten Lead-Formular-Ergebnisse: 70 Leads bei 2.003,34 € Ausgaben, 28,62 € je Lead (Stand 16. November 2026). Bild_01 bringt mit 67 Leads bei 1.855,40 € (27,69 € je Lead) fast alle Leads; Bild_02 hat 1 Lead bei 47,72 €, Bild_03 und Bild_04 liefern kaum aus. Die Videos (Dane, Julia) haben zusammen 2 Leads bei 91,83 €.",
+      "unattributedLeadsCount": 116,
+      "note": "Neue Kampagne für Hansea Grow (Genossenschaftsanteile ab 100 € monatlich) mit Meta-nativem Lead-Formular, daher ohne Perspective-Zuordnung je Anzeige. Gezeigt werden die von Meta gemeldeten Lead-Formular-Ergebnisse: 116 Leads bei 3.540,11 € Ausgaben, 30,52 € je Lead (Stand 1. Dezember 2026). Bild_01 bringt mit 113 Leads bei 3.379,69 € (29,91 € je Lead) fast alle Leads; Bild_02 hat 1 Lead bei 52,56 €, Bild_03 und Bild_04 liefern kaum aus. Die Videos (Dane, Julia) haben zusammen 2 Leads bei 92,40 €.",
       "ads": [
         {
           "id": "grow-dane",
@@ -701,10 +814,10 @@
           "image": "261026_Hansea_Grow_Video_Dane",
           "videoUrl": "/videos/261026_Hansea_Grow_Video_Dane.mp4",
           "metaResults": 2,
-          "metaCostPerResult": 34.47,
-          "spend": 68.94,
-          "reach": 1456,
-          "impressions": 1684
+          "metaCostPerResult": 34.76,
+          "spend": 69.51,
+          "reach": 1460,
+          "impressions": 1687
         },
         {
           "id": "grow-julia",
@@ -723,11 +836,11 @@
           "name": "261026_Hansea Grow_Bild_01",
           "metaAdId": "120251181375210344",
           "image": "261026_Hansea_Grow_Bild_01",
-          "metaResults": 67,
-          "metaCostPerResult": 27.69,
-          "spend": 1855.54,
-          "reach": 14820,
-          "impressions": 32322
+          "metaResults": 113,
+          "metaCostPerResult": 29.91,
+          "spend": 3379.69,
+          "reach": 19896,
+          "impressions": 51906
         },
         {
           "id": "grow-bild-02",
@@ -735,10 +848,10 @@
           "metaAdId": "120251181387710344",
           "image": "261026_Hansea_Grow_Bild_02",
           "metaResults": 1,
-          "metaCostPerResult": 47.72,
-          "spend": 47.72,
-          "reach": 788,
-          "impressions": 1061
+          "metaCostPerResult": 52.56,
+          "spend": 52.56,
+          "reach": 852,
+          "impressions": 1145
         },
         {
           "id": "grow-bild-03",
@@ -747,9 +860,9 @@
           "image": "261026_Hansea_Grow_Bild_03",
           "metaResults": null,
           "metaCostPerResult": null,
-          "spend": 3.0,
-          "reach": 50,
-          "impressions": 52
+          "spend": 5.06,
+          "reach": 77,
+          "impressions": 95
         },
         {
           "id": "grow-bild-04",
@@ -758,9 +871,9 @@
           "image": "261026_Hansea_Grow_Bild_04",
           "metaResults": null,
           "metaCostPerResult": null,
-          "spend": 5.39,
-          "reach": 60,
-          "impressions": 76
+          "spend": 10.4,
+          "reach": 97,
+          "impressions": 144
         }
       ]
     },

@@ -1,6 +1,6 @@
 {
-  "asOf": "16.11.2026",
-  "updatedAt": "2026-11-16",
+  "asOf": "01.12.2026",
+  "updatedAt": "2026-12-01",
   "agency": "ImmoMarketer",
   "account": {
     "name": "GerlachxImmo-Marketer",
@@ -14,11 +14,11 @@
       "status": "active",
       "objective": "Leads (Meta-Formular)",
       "start": "2026-09-07",
-      "spend": 2081.03,
-      "impressions": 55976,
-      "reach": 28331,
-      "clicks": 923,
-      "leads": 38,
+      "spend": 2482.82,
+      "impressions": 59805,
+      "reach": 29704,
+      "clicks": 991,
+      "leads": 40,
       "leadStatus": {
         "closing": 2,
         "closingStages": [
@@ -35,12 +35,33 @@
           "status": "active",
           "start": "2026-10-21",
           "dailyBudget": 16.5,
-          "spend": 433.39,
-          "impressions": 6612,
-          "reach": 3848,
-          "clicks": 107,
-          "leads": 4,
+          "spend": 635.85,
+          "impressions": 8737,
+          "reach": 4733,
+          "clicks": 149,
+          "leads": 5,
           "ads": [
+            {
+              "id": "52547104311975",
+              "name": "Video8_LeadGen_20.11.2026_Kapitalanleger",
+              "image": "IM_Video8_Kapitalanleger",
+              "status": "active",
+              "spend": 54.03,
+              "impressions": 543,
+              "reach": 457,
+              "clicks": 14,
+              "leads": null
+            },
+            {
+              "id": "52543764698775",
+              "name": "Video5_LeadGen_05.11.2026_Kapitalanleger",
+              "status": "active",
+              "spend": 99.97,
+              "impressions": 1138,
+              "reach": 847,
+              "clicks": 24,
+              "leads": 2
+            },
             {
               "id": "52542226370575",
               "name": "Video1_LeadGen_29.10.2026_Kapitalanleger",
@@ -51,7 +72,7 @@
               "impressions": 1552,
               "reach": 1189,
               "clicks": 16,
-              "leads": 0
+              "leads": null
             },
             {
               "id": "52540241438175",
@@ -75,26 +96,16 @@
               "impressions": 1455,
               "reach": 1041,
               "clicks": 19,
-              "leads": 0
-            },
-            {
-              "id": "52543764698775",
-              "name": "Video5_LeadGen_05.11.2026_Kapitalanleger",
-              "status": "active",
-              "spend": 12.08,
-              "impressions": 110,
-              "reach": 103,
-              "clicks": 4,
-              "leads": 1
+              "leads": null
             },
             {
               "id": "52544611089775",
               "name": "Video6_LeadGen_09.11.2026_Kapitalanleger",
-              "status": "active",
-              "spend": 106.66,
-              "impressions": 1771,
-              "reach": 1275,
-              "clicks": 32,
+              "status": "off",
+              "spend": 166.99,
+              "impressions": 2320,
+              "reach": 1578,
+              "clicks": 40,
               "leads": 2
             }
           ]
@@ -105,12 +116,56 @@
           "status": "active",
           "start": "2026-09-29",
           "dailyBudget": 16.5,
-          "spend": 1165.69,
-          "impressions": 33960,
-          "reach": 17139,
-          "clicks": 541,
-          "leads": 20,
+          "spend": 1365.02,
+          "impressions": 35664,
+          "reach": 18106,
+          "clicks": 567,
+          "leads": 21,
           "ads": [
+            {
+              "id": "52547150608975",
+              "name": "Bild5neu_MFH_LeadGen_20.11.2026_Kapitalanleger",
+              "image": "IM_Bild5neu_MFH_Kapitalanleger",
+              "status": "active",
+              "spend": 94.21,
+              "impressions": 657,
+              "reach": 564,
+              "clicks": 3,
+              "leads": null
+            },
+            {
+              "id": "52547150812775",
+              "name": "Bild1neu_MFH_LeadGen_20.11.2026_Kapitalanleger",
+              "image": "IM_Bild1neu_MFH_Kapitalanleger",
+              "status": "active",
+              "spend": 28.97,
+              "impressions": 423,
+              "reach": 348,
+              "clicks": 8,
+              "leads": null
+            },
+            {
+              "id": "52546364746975",
+              "name": "Bild1neu_LeadGen_17.11.2026_Kapitalanleger",
+              "image": "IM_Bild1neu_Kapitalanleger",
+              "status": "off",
+              "spend": 32.22,
+              "impressions": 349,
+              "reach": 285,
+              "clicks": 6,
+              "leads": null
+            },
+            {
+              "id": "52546365297175",
+              "name": "Bild5neu_LeadGen_17.11.2026_Kapitalanleger",
+              "image": "IM_Bild5neu_Kapitalanleger",
+              "status": "off",
+              "spend": 14.64,
+              "impressions": 92,
+              "reach": 82,
+              "clicks": 4,
+              "leads": null
+            },
             {
               "id": "52536050225575",
               "name": "Bild1_LeadGen_29.09.2026_Kapitalanleger",
@@ -147,21 +202,21 @@
             {
               "id": "52543768965375",
               "name": "Bild9_LeadGen_04.11.2026_Kapitalanleger",
-              "status": "active",
-              "spend": 22.73,
-              "impressions": 447,
-              "reach": 340,
-              "clicks": 6,
-              "leads": 0
+              "status": "off",
+              "spend": 33.46,
+              "impressions": 547,
+              "reach": 406,
+              "clicks": 9,
+              "leads": 1
             },
             {
               "id": "52544613292575",
               "name": "Bild7_LeadGen_09.11.2026_Kapitalanleger",
-              "status": "active",
-              "spend": 92.91,
-              "impressions": 868,
-              "reach": 716,
-              "clicks": 29,
+              "status": "off",
+              "spend": 111.46,
+              "impressions": 950,
+              "reach": 767,
+              "clicks": 31,
               "leads": 2
             }
           ],
@@ -200,7 +255,8 @@
               "clicks": 24,
               "leads": 1
             }
-          ]
+          ],
+          "dailyBudget": 0.9
         }
       ]
     },
