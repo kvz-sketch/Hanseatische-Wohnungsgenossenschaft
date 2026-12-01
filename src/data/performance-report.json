@@ -447,8 +447,8 @@
       "recommendations": 0,
       "metaResults": 3,
       "metaCostPerResult": 281.32,
-      "perspectiveLeads": 0,
-      "perspectiveFunnel": "Noch nicht zugeordnet (Perspective-Abgleich ausstehend)",
+      "perspectiveLeads": 6,
+      "perspectiveFunnel": "Objekt Ads (Perspective, Kontaktzahl per Screenshot)",
       "perspectiveFunnelUrl": "",
       "ads": [
         {
@@ -507,8 +507,10 @@
           "image": "231126_Objekt_5"
         }
       ],
-      "incomplete": true,
-      "note": "Neue Kampagne seit 23. November 2026 (100 € pro Tag) mit 5 Objekt-Anzeigen. Meta meldet 3 Website-Leads bei 281,32 € je Lead (Stand 1. Dezember 2026). Der Perspective-Funnel ist noch nicht zugeordnet, deshalb stehen hier noch keine bestätigten CRM-Kontakte."
+      "incomplete": false,
+      "note": "Neue Kampagne seit 23. November 2026 (100 € pro Tag) mit 5 Objekt-Anzeigen. Meta meldet 3 Website-Leads bei 281,32 € je Lead. Perspective zeigt 6 echte Kontakte im Funnel (Screenshot, Stand 1. Dezember 2026; eingegangen zwischen ca. 25. und 30. November), das sind rund 140,66 € je Lead. Die Kontakte sind noch keiner einzelnen Anzeige zugeordnet und haben kein genaues Datum, deshalb zählen sie nur in der Gesamtansicht, nicht in Wochen- oder Monatsansichten.",
+      "unattributedLeadsCount": 6,
+      "manualLeads": true
     },
     {
       "id": "fullservice-leadform",

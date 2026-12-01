@@ -203,6 +203,9 @@ for (const c of report.campaigns) {
   // Leads. A Meta lead-form campaign never reaches Perspective, so Meta's own
   // form-lead count is the real count; it has no per-lead dates, so it goes in
   // as undated leads (counted in "Gesamt", left out of week/month views).
+  // Leads entered by hand (e.g. counted from a Perspective screenshot because
+  // the funnel isn't mapped yet): keep them as they are.
+  if (c.manualLeads) continue;
   if (c.leadSource === "meta-form") {
     c.perspectiveLeads = 0;
     c.unattributedLeadsCount = c.metaResults;

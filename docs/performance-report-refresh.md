@@ -112,6 +112,12 @@ Read the output:
 - `WARN … contact(s) … match no report campaign`: same cause. Map the
   campaign as above.
 
+A campaign with `"manualLeads": true` keeps its lead fields
+(`perspectiveLeads`, `unattributedLeadsCount`, `note`) as entered by hand,
+e.g. a contact count read off a Perspective screenshot before the funnel is
+mapped; only its Meta numbers are refreshed. Remove the flag once the funnel
+has a `perspectiveFunnelId`.
+
 Fields the script never touches are maintained by hand: `leadStatus`,
 `recommendations`, `videoUrl`, `badge`, `image`, `objective`,
 `perspectiveFunnel(Url)`. The lead price is not stored anywhere: the page

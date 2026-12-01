@@ -112,6 +112,8 @@ export type Campaign = {
    * since there's no real date to place them in — never a fabricated one.
    */
   unattributedLeadsCount?: number;
+  /** Leads entered by hand; the daily refresh updates Meta numbers but leaves the lead fields alone. */
+  manualLeads?: boolean;
 };
 
 /**
