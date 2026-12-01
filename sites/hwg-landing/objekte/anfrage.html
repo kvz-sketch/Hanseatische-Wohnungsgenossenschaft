@@ -240,8 +240,14 @@
         { objectTypeId: '0-1', name: 'email', value: f.email.value.trim() },
         { objectTypeId: '0-1', name: 'weitere_telefonnummer', value: phone },
         { objectTypeId: '0-1', name: 'phone', value: phone },
-        { objectTypeId: '0-1', name: 'message', value: message }
-      ],
+        { objectTypeId: '0-1', name: 'message', value: message },
+        // One property per question (hidden fields on the HubSpot form). Several
+        // selections are separated by ";" as HubSpot expects for checkboxes.
+        { objectTypeId: '0-1', name: 'anlageziele', value: checkedValues('ziele[]').join(';') },
+        { objectTypeId: '0-1', name: 'nettoeinkommen', value: f.einkommen.value },
+        { objectTypeId: '0-1', name: 'eigenkapital', value: f.eigenkapital.value },
+        { objectTypeId: '0-1', name: 'erreichbarkeit', value: checkedValues('erreichbarkeit[]').join(';') }
+      ].filter(function (x) { return x.value; }),
       context: { pageUri: location.href.split('#')[0], pageName: document.title },
       legalConsentOptions: { consent: {
         consentToProcess: f.verarbeitung.checked,
