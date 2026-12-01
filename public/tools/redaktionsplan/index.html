@@ -690,7 +690,11 @@ function renderGrid(){
   const map=byDate(),cal=S.feedMode!=='grid';
   document.querySelectorAll('[data-fmode]').forEach(b=>{const on=b.dataset.fmode===(cal?'cal':'grid');b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
   $('.cal-nav').hidden=!cal;$('#calHead').hidden=!cal;grid.classList.toggle('cal',cal);grid.classList.toggle('preview',!cal);
-  if(!cal){grid.innerHTML=slots().reverse().map(k=>cellHTML(k,map[k])).join('');return}
+  if(!cal){
+    // Oldest date bottom right, rising right-to-left and bottom-to-top: pad the top row, not the bottom one.
+    const t=kd(new Date()),all=slots();if(isWkKey(t)&&t<=S.config.end&&!all.includes(t)){all.push(t);all.sort()}
+    const ks=all.reverse(),pad=(3-ks.length%3)%3;
+    grid.innerHTML='<div class="pad"></div>'.repeat(pad)+ks.map(k=>cellHTML(k,map[k])).join('');return}
   const [y,m]=S.month.split('-').map(Number);
   const first=new Date(y,m-1,1),days=new Date(y,m,0).getDate();
   const out=[];
