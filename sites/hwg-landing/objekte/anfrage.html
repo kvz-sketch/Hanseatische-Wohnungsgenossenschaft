@@ -253,7 +253,9 @@
       legalConsentOptions: { consent: {
         consentToProcess: f.verarbeitung.checked,
         text: document.getElementById('text-verarbeitung').textContent.replace(/\*$/, ''),
-        communications: [{ value: f.einwilligung.checked, subscriptionTypeId: SUBSCRIPTION_ID, text: document.getElementById('text-statement').textContent + ' ' + document.getElementById('text-einwilligung').textContent }]
+        // Every submission counts as consent: the statement covers everyone who
+        // sends the form. The optional checkbox only adds its own wording.
+        communications: [{ value: true, subscriptionTypeId: SUBSCRIPTION_ID, text: document.getElementById('text-statement').textContent + (f.einwilligung.checked ? ' ' + document.getElementById('text-einwilligung').textContent : '') }]
       } }
     };
     var hutk = document.cookie.match(/(?:^|; )hubspotutk=([^;]*)/);

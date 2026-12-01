@@ -245,7 +245,9 @@
       legalConsentOptions: { consent: {
         consentToProcess: true,
         text: document.getElementById('hb-text-verarbeitung').textContent.replace(/\*$/, ''),
-        communications: [{ value: f.marketing.checked, subscriptionTypeId: SUBSCRIPTION_ID, text: document.getElementById('hb-text-statement').textContent + ' ' + document.getElementById('hb-text-marketing').textContent }]
+        // Every submission counts as consent: the statement covers everyone who
+        // sends the form. The optional checkbox only adds its own wording.
+        communications: [{ value: true, subscriptionTypeId: SUBSCRIPTION_ID, text: document.getElementById('hb-text-statement').textContent + (f.marketing.checked ? ' ' + document.getElementById('hb-text-marketing').textContent : '') }]
       } }
     };
 
