@@ -107,6 +107,10 @@ h2 { font-size: clamp(28px, 3.4vw, 40px); }
 .field input[aria-invalid="true"] { border-color: #b3261e; }
 .form-card .consent { margin: 4px 0 12px; }
 .consent-note { margin: 0 0 16px; padding-left: 28px; font-size: 12.5px; line-height: 1.5; color: var(--muted); }
+.consent-text { margin: 0 0 12px; font-size: 13px; line-height: 1.5; color: var(--ink-2); }
+.consent-text a { color: var(--ink); }
+.form-card .consent + .consent-text { margin-top: 2px; }
+#hb-form .consent-text:last-of-type { margin-bottom: 16px; color: var(--muted); font-size: 12.5px; }
 .form-done { padding: 6px 0 2px; }
 .form-done:focus { outline: none; }
 .form-done h3 { font-size: 21px; line-height: 1.25; margin-bottom: 12px; }

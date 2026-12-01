@@ -10,7 +10,7 @@
 <meta property="og:image" content="ads/png/a-geschenk-1200x674.png">
 <meta property="og:type" content="website">
 <link rel="preload" href="assets/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/campaign.css?v=8">
+<link rel="stylesheet" href="assets/campaign.css?v=9">
 </head>
 <body>
 
@@ -54,9 +54,11 @@
               <div class="field"><label for="hb-email">E-Mail*</label><input id="hb-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="160"></div>
               <div class="field"><label for="hb-telefon">Telefonnummer*</label><input id="hb-telefon" name="telefon" type="tel" autocomplete="tel" inputmode="tel" placeholder="+49" required maxlength="40"></div>
               <div class="field"><label for="hb-quelle">Wie haben Sie von uns gehört? <span class="optional">(optional)</span></label><input id="hb-quelle" name="gehoert" maxlength="200"></div>
+              <p class="consent-text" id="hb-text-statement">Mit dem Absenden dieses Formulars willige ich ausdrücklich ein, dass mich die Gerlach Verwaltungs- und Beteiligungsgesellschaft mbH zu Werbe- und Beratungszwecken in Bezug auf das angefragte Angebot per E-Mail und telefonisch kontaktieren darf, insbesondere zur persönlichen Beratung und zur Vereinbarung eines Beratungstermins.</p>
+              <label class="consent"><input type="checkbox" name="marketing"><span id="hb-text-marketing">Ich stimme zu, andere Benachrichtigungen von GIG zu erhalten.</span></label>
+              <p class="consent-text">Um Ihre Anfrage bearbeiten zu können, benötigen wir Ihre Zustimmung zur Speicherung und Verarbeitung Ihrer personenbezogenen Daten. Bitte aktivieren Sie das Kontrollkästchen unten, um Ihre Einwilligung zu bestätigen:</p>
               <label class="consent"><input type="checkbox" name="verarbeitung" required><span id="hb-text-verarbeitung">Ich stimme der Speicherung und Verarbeitung meiner personenbezogenen Daten durch GIG zu.*</span></label>
-              <label class="consent"><input type="checkbox" name="marketing"><span id="hb-text-marketing">Ich willige ein, dass die Gerlach Verwaltungs- und Beteiligungsgesellschaft mbH sowie die mit ihr verbundenen Unternehmen (§§ 15 ff. AktG) meine Kontaktdaten nutzen, um mich per E-Mail und Telefon zu kontaktieren.</span></label>
-              <p class="consent-note">Sie können Ihre Einwilligungen jederzeit widerrufen. Mehr in der <a href="https://gerlachgroup.de/datenschutzerklarung/" target="_blank" rel="noopener">Datenschutzerklärung</a>.</p>
+              <p class="consent-text">Ich kann diese Einwilligung jederzeit widerrufen. Weitere Informationen finde ich in der <a href="https://gerlachgroup.de/datenschutzerklarung/" target="_blank" rel="noopener">Datenschutzerklärung</a>.</p>
               <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
               <div class="form-error" id="hb-error" role="alert"></div>
               <button class="btn" type="submit" id="hb-submit">Hörbuch gratis sichern</button>
@@ -243,7 +245,7 @@
       legalConsentOptions: { consent: {
         consentToProcess: true,
         text: document.getElementById('hb-text-verarbeitung').textContent.replace(/\*$/, ''),
-        communications: [{ value: f.marketing.checked, subscriptionTypeId: SUBSCRIPTION_ID, text: document.getElementById('hb-text-marketing').textContent }]
+        communications: [{ value: f.marketing.checked, subscriptionTypeId: SUBSCRIPTION_ID, text: document.getElementById('hb-text-statement').textContent + ' ' + document.getElementById('hb-text-marketing').textContent }]
       } }
     };
 

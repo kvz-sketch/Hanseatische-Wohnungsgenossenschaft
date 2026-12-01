@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#161b47">
 <link rel="preload" href="assets/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=4">
+<link rel="stylesheet" href="assets/style.css?v=5">
 </head>
 <body>
 
@@ -96,6 +96,7 @@
           <label class="slot"><input type="checkbox" name="erreichbarkeit[]" value="Nachmittags (14–17 Uhr)"><b>Nachmittags</b><span>14–17 Uhr</span></label>
           <label class="slot"><input type="checkbox" name="erreichbarkeit[]" value="Abends (17–19 Uhr)"><b>Abends</b><span>17–19 Uhr</span></label>
         </div>
+        <p class="consent-statement" id="text-statement">Mit dem Absenden dieses Formulars willige ich ausdrücklich ein, dass mich die Gerlach Verwaltungs- und Beteiligungsgesellschaft mbH zu Werbe- und Beratungszwecken in Bezug auf das angefragte Angebot per E-Mail und telefonisch kontaktieren darf, insbesondere zur persönlichen Beratung und zur Vereinbarung eines Beratungstermins.</p>
         <label class="consent"><input type="checkbox" name="verarbeitung" value="ja" required><span id="text-verarbeitung">Ich stimme der Speicherung und Verarbeitung meiner personenbezogenen Daten durch GIG zu, damit meine Anfrage bearbeitet werden kann.*</span></label>
         <label class="consent"><input type="checkbox" name="einwilligung" value="ja"><span id="text-einwilligung">Ich willige ein, dass GIG sowie alle mit GIG verbundenen Unternehmen (Tochtergesellschaften) mich künftig per E-Mail zu Marketingzwecken kontaktieren dürfen, insbesondere mit Informationen zu Produkten, Dienstleistungen, Aktionen und Veranstaltungen. Mir ist bekannt, dass ich diese Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen kann, z.&nbsp;B. über den Abmeldelink in jeder E-Mail.</span></label>
         <p class="consent-note">* Pflichtfeld. Du kannst deine Einwilligungen jederzeit widerrufen. Mehr in der <a href="https://gerlachgroup.de/datenschutzerklarung/" target="_blank" rel="noopener">Datenschutzerklärung</a>.</p>
@@ -252,7 +253,7 @@
       legalConsentOptions: { consent: {
         consentToProcess: f.verarbeitung.checked,
         text: document.getElementById('text-verarbeitung').textContent.replace(/\*$/, ''),
-        communications: [{ value: f.einwilligung.checked, subscriptionTypeId: SUBSCRIPTION_ID, text: document.getElementById('text-einwilligung').textContent }]
+        communications: [{ value: f.einwilligung.checked, subscriptionTypeId: SUBSCRIPTION_ID, text: document.getElementById('text-statement').textContent + ' ' + document.getElementById('text-einwilligung').textContent }]
       } }
     };
     var hutk = document.cookie.match(/(?:^|; )hubspotutk=([^;]*)/);
