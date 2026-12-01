@@ -54,7 +54,6 @@
               <div class="field"><label for="hb-email">E-Mail*</label><input id="hb-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="160"></div>
               <div class="field"><label for="hb-telefon">Telefonnummer*</label><input id="hb-telefon" name="telefon" type="tel" autocomplete="tel" inputmode="tel" placeholder="+49" required maxlength="40"></div>
               <p class="consent-text" id="hb-text-statement">Mit dem Absenden dieses Formulars willige ich ausdrücklich ein, dass mich die Gerlach Verwaltungs- und Beteiligungsgesellschaft mbH zu Werbe- und Beratungszwecken in Bezug auf das angefragte Angebot per E-Mail und telefonisch kontaktieren darf, insbesondere zur persönlichen Beratung und zur Vereinbarung eines Beratungstermins.</p>
-              <label class="consent"><input type="checkbox" name="marketing"><span id="hb-text-marketing">Ich stimme zu, andere Benachrichtigungen von GIG zu erhalten.</span></label>
               <p class="consent-text">Um Ihre Anfrage bearbeiten zu können, benötigen wir Ihre Zustimmung zur Speicherung und Verarbeitung Ihrer personenbezogenen Daten. Bitte aktivieren Sie das Kontrollkästchen unten, um Ihre Einwilligung zu bestätigen:</p>
               <label class="consent"><input type="checkbox" name="verarbeitung" required><span id="hb-text-verarbeitung">Ich stimme der Speicherung und Verarbeitung meiner personenbezogenen Daten durch GIG zu.*</span></label>
               <p class="consent-text">Ich kann diese Einwilligung jederzeit widerrufen. Weitere Informationen finde ich in der <a href="https://gerlachgroup.de/datenschutzerklarung/" target="_blank" rel="noopener">Datenschutzerklärung</a>.</p>
@@ -244,8 +243,8 @@
         consentToProcess: true,
         text: document.getElementById('hb-text-verarbeitung').textContent.replace(/\*$/, ''),
         // Every submission counts as consent: the statement covers everyone who
-        // sends the form. The optional checkbox only adds its own wording.
-        communications: [{ value: true, subscriptionTypeId: SUBSCRIPTION_ID, text: document.getElementById('hb-text-statement').textContent + (f.marketing.checked ? ' ' + document.getElementById('hb-text-marketing').textContent : '') }]
+        // sends the form.
+        communications: [{ value: true, subscriptionTypeId: SUBSCRIPTION_ID, text: document.getElementById('hb-text-statement').textContent }]
       } }
     };
 

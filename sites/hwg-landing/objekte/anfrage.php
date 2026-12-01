@@ -65,7 +65,8 @@ $email    = $clean($_POST['email'] ?? '', 160);
 $telefon  = $clean($_POST['telefon'] ?? '', 40);
 $quelle   = $clean($_POST['quelle'] ?? '', 400);
 $verarbeitung = ($_POST['verarbeitung'] ?? '') === 'ja';
-$consent  = ($_POST['einwilligung'] ?? '') === 'ja';
+// Contact consent is given by sending the form (statement above the button).
+$consent  = true;
 
 if ($vorname === '' || $nachname === '') respond(false, 'Bitte gib deinen Vor- und Nachnamen ein.', 422);
 if (!filter_var($email, FILTER_VALIDATE_EMAIL)) respond(false, 'Bitte gib eine gültige E-Mail-Adresse ein.', 422);
@@ -82,7 +83,7 @@ $fh = @fopen(LEADS_CSV, 'a');
 if ($fh) {
     if (flock($fh, LOCK_EX)) {
         if (filesize(LEADS_CSV) === 0) {
-            fputcsv($fh, ['zeit', 'vorname', 'nachname', 'email', 'telefon', 'ziele', 'nettoeinkommen', 'eigenkapital', 'erreichbarkeit', 'einwilligung_verarbeitung', 'einwilligung_marketing', 'quelle', 'ip_gekuerzt'], ',', '"', '');
+            fputcsv($fh, ['zeit', 'vorname', 'nachname', 'email', 'telefon', 'ziele', 'nettoeinkommen', 'eigenkapital', 'erreichbarkeit', 'einwilligung_verarbeitung', 'einwilligung_kontakt_absenden', 'quelle', 'ip_gekuerzt'], ',', '"', '');
         }
         $ip = preg_replace('/\.\d+$/', '.0', $_SERVER['REMOTE_ADDR'] ?? ''); // last octet dropped
         // Leading = + - @ would make spreadsheet apps run formulas.
@@ -115,7 +116,7 @@ $team = "Neue Anfrage über objekte.hanseatische-wohnungsgenossenschaft.de\n\n"
       . "Ziele:           {$zieleText}\n"
       . "Nettoeinkommen:  " . ($einkommen ?: '–') . "\n"
       . "Eigenkapital:    " . ($eigenkapital ?: '–') . "\n\n"
-      . "Einwilligung Marketing-E-Mails: " . ($consent ? 'ja' : 'nein') . "\n"
+      . "Einwilligung Kontakt (beim Absenden erklärt): ja\n"
       . "Quelle:          " . ($quelle ?: '–') . "\n";
 $teamSent = mail(TEAM_EMAIL, $encode("Anfrage Objekte: {$vorname} {$nachname}"), $team, $headers($email), '-f' . FROM_EMAIL);
 

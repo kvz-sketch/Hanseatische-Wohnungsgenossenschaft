@@ -73,10 +73,6 @@
 					<div class="consent-text">
 						<p id="t-communication">Mit dem Absenden dieses Formulars willige ich ausdrücklich ein, dass mich die Gerlach Verwaltungs- und Beteiligungsgesellschaft mbH zu Werbe- und Beratungszwecken in Bezug auf das angefragte Angebot per E-Mail und telefonisch kontaktieren darf, insbesondere zur persönlichen Beratung und zur Vereinbarung eines Beratungstermins.</p>
 					</div>
-					<label class="check">
-						<input type="checkbox" name="communications">
-						<span id="t-communications-label">Ich stimme zu, andere Benachrichtigungen von GIG zu erhalten.</span>
-					</label>
 					<div class="consent-text">
 						<p id="t-processing">Um Ihre Anfrage bearbeiten zu können, benötigen wir Ihre Zustimmung zur Speicherung und Verarbeitung Ihrer personenbezogenen Daten. Bitte aktivieren Sie das Kontrollkästchen unten, um Ihre Einwilligung zu bestätigen:</p>
 					</div>
@@ -238,8 +234,8 @@
 						consentToProcess: true,
 						text: text('t-processing') + ' ' + text('t-processing-label'),
 						// Every submission counts as consent: the statement covers everyone who
-						// sends the form. The optional checkbox only adds its own wording.
-						communications: [{ value: true, subscriptionTypeId: 3213889120, text: text('t-communication') + (form.communications.checked ? ' ' + text('t-communications-label') : '') }]
+						// sends the form.
+						communications: [{ value: true, subscriptionTypeId: 3213889120, text: text('t-communication') }]
 					}
 				}
 			})

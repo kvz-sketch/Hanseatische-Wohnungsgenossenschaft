@@ -98,8 +98,7 @@
         </div>
         <p class="consent-statement" id="text-statement">Mit dem Absenden dieses Formulars willige ich ausdrücklich ein, dass mich die Gerlach Verwaltungs- und Beteiligungsgesellschaft mbH zu Werbe- und Beratungszwecken in Bezug auf das angefragte Angebot per E-Mail und telefonisch kontaktieren darf, insbesondere zur persönlichen Beratung und zur Vereinbarung eines Beratungstermins.</p>
         <label class="consent"><input type="checkbox" name="verarbeitung" value="ja" required><span id="text-verarbeitung">Ich stimme der Speicherung und Verarbeitung meiner personenbezogenen Daten durch GIG zu, damit meine Anfrage bearbeitet werden kann.*</span></label>
-        <label class="consent"><input type="checkbox" name="einwilligung" value="ja"><span id="text-einwilligung">Ich willige ein, dass GIG sowie alle mit GIG verbundenen Unternehmen (Tochtergesellschaften) mich künftig per E-Mail zu Marketingzwecken kontaktieren dürfen, insbesondere mit Informationen zu Produkten, Dienstleistungen, Aktionen und Veranstaltungen. Mir ist bekannt, dass ich diese Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen kann, z.&nbsp;B. über den Abmeldelink in jeder E-Mail.</span></label>
-        <p class="consent-note">* Pflichtfeld. Du kannst deine Einwilligungen jederzeit widerrufen. Mehr in der <a href="https://gerlachgroup.de/datenschutzerklarung/" target="_blank" rel="noopener">Datenschutzerklärung</a>.</p>
+        <p class="consent-note">* Pflichtfeld. Du kannst deine Einwilligung jederzeit widerrufen. Mehr in der <a href="https://gerlachgroup.de/datenschutzerklarung/" target="_blank" rel="noopener">Datenschutzerklärung</a>.</p>
         <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
         <input type="hidden" name="ts" id="ts">
         <input type="hidden" name="quelle" id="quelle">
@@ -254,8 +253,8 @@
         consentToProcess: f.verarbeitung.checked,
         text: document.getElementById('text-verarbeitung').textContent.replace(/\*$/, ''),
         // Every submission counts as consent: the statement covers everyone who
-        // sends the form. The optional checkbox only adds its own wording.
-        communications: [{ value: true, subscriptionTypeId: SUBSCRIPTION_ID, text: document.getElementById('text-statement').textContent + (f.einwilligung.checked ? ' ' + document.getElementById('text-einwilligung').textContent : '') }]
+        // sends the form.
+        communications: [{ value: true, subscriptionTypeId: SUBSCRIPTION_ID, text: document.getElementById('text-statement').textContent }]
       } }
     };
     var hutk = document.cookie.match(/(?:^|; )hubspotutk=([^;]*)/);
