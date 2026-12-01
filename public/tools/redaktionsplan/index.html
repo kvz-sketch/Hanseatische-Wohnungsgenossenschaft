@@ -269,6 +269,8 @@ body.is-dragging,body.is-dragging *{cursor:grabbing!important}
 .cal-head span{padding-left:2px}
 .cal .pad{min-width:0}
 .cal .cell.past .tile{opacity:.6}
+body.can-edit .cal .cell[data-id] .tile{cursor:grab}
+.cal-nav .btn.drag-hover{border-color:var(--select);color:var(--select);background:#eef4ff}
 .cal .cell.past .tile.has-media{opacity:1}
 .cal .cell.today .date-label{color:var(--select);font-weight:700}
 .cal .cell.today .tile::after{border-color:var(--select)}
@@ -471,7 +473,7 @@ dialog::backdrop{background:rgba(20,20,20,.5)}
         <button class="btn" id="calNext" type="button" aria-label="Nächster Monat">›</button>
         <button class="btn" id="calToday" type="button">Heute</button>
       </div>
-      <span class="note">Klicken öffnet den Post. Ziehen verschiebt ihn auf ein anderes Datum.</span>
+      <span class="note">Klicken öffnet den Post. Ziehen verschiebt ihn auf ein anderes Datum, über ‹ › auch in einen anderen Monat.</span>
     </div>
     <div class="cal-head" aria-hidden="true"><span>Montag</span><span>Dienstag</span><span>Mittwoch</span><span>Donnerstag</span><span>Freitag</span></div>
     <div class="grid cal" id="grid"></div>
@@ -688,6 +690,7 @@ function renderGrid(){
   if(lead<5)for(let i=0;i<lead;i++)out.push('<div class="pad"></div>');
   for(let d=1;d<=days;d++){const dt=new Date(y,m-1,d);if(!isWk(dt))continue;const k=kd(dt);out.push(cellHTML(k,map[k],true))}
   grid.innerHTML=out.join('');
+  if(pd&&pd.active&&pd.id){const c=grid.querySelector(`.cell[data-id="${pd.id}"]`);if(c){c.classList.add('dragging');pd.cell=c}}
   $('#calTitle').textContent=`${MON[m-1]} ${y}`;
 }
 function shiftMonth(n){const [y,m]=S.month.split('-').map(Number);const d=new Date(y,m-1+n,1);S.month=kd(d).slice(0,7);try{sessionStorage.setItem('rp-month',S.month)}catch(e){}renderGrid()}
@@ -726,6 +729,7 @@ window.addEventListener('pointermove',e=>{
   if(!pd.active){
     if(Math.hypot(e.clientX-pd.x,e.clientY-pd.y)>6){
       pd.moved=true;clearTimeout(pd.timer);
+      if(pd.kind==='mouse'&&pd.id&&S.readOnly){toast('Zum Verschieben oben rechts „Bearbeiten freischalten“ wählen.');pd=null;return}
       if(pd.kind==='mouse'&&pd.id&&!S.readOnly)startDrag(e.clientX,e.clientY);
       else if(pd.kind!=='mouse'){pd=null;return}
     }
@@ -753,8 +757,11 @@ function moveGhost(x,y){
   if(lastTarget&&lastTarget!==c)lastTarget.classList.remove('drop-target');
   if(c&&c!==pd.cell)c.classList.add('drop-target');lastTarget=c&&c!==pd.cell?c:null;
   if(y<70)window.scrollBy(0,-14);else if(y>innerHeight-70)window.scrollBy(0,14);
+  const nav=t&&t.closest('#calPrev,#calNext');
+  document.querySelectorAll('.cal-nav .btn').forEach(x=>x.classList.toggle('drag-hover',x===nav));
+  if(nav!==pd.nav){pd.nav=nav;clearTimeout(timers.calHover);if(nav)timers.calHover=setTimeout(function flip(){if(!pd||!pd.active||pd.nav!==nav)return;shiftMonth(nav.id==='calNext'?1:-1);timers.calHover=setTimeout(flip,900)},550)}
 }
-function cleanupDrag(){ghost&&ghost.remove();ghost=null;if(pd)pd.cell.classList.remove('dragging');document.body.classList.remove('is-dragging');if(lastTarget)lastTarget.classList.remove('drop-target')}
+function cleanupDrag(){clearTimeout(timers.calHover);document.querySelectorAll('.cal-nav .btn.drag-hover').forEach(x=>x.classList.remove('drag-hover'));ghost&&ghost.remove();ghost=null;if(pd)pd.cell.classList.remove('dragging');document.body.classList.remove('is-dragging');if(lastTarget)lastTarget.classList.remove('drop-target')}
 function endDrag(){const t=lastTarget,id=pd.id;cleanupDrag();lastTarget=null;if(t)movePost(id,t.dataset.date)}
 
 grid.addEventListener('keydown',e=>{const c=e.target.closest('.cell');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openCell(c.dataset.date)}});
@@ -1555,6 +1562,7 @@ renderAll();renderStories();renderTabCounts();
   S.db=db;S.assets=assets;S.downloads=downloads;
   if(!db){banner('Speichern ist in dieser Ansicht nicht verfügbar. Bitte anmelden, damit Änderungen erhalten bleiben.');return}
   try{if(user&&(await user.can('data.write'))===false){S.readOnly=true;banner('Nur Ansicht. Zum Bearbeiten oben rechts „Bearbeiten freischalten“ wählen.')}}catch(e){}
+  document.body.classList.toggle('can-edit',!S.readOnly);
   if(!assets&&!S.readOnly)banner('Uploads sind in dieser Ansicht nicht verfügbar. Status, Captions und Termine werden trotzdem gespeichert.');
   const fail=e=>{if(e&&e.code==='revoked'){S.db=null;banner('Der Zugriff auf diesen Plan wurde beendet.')}};
   db.collection('posts').onSnapshot(snap=>{const o={};snap.docs.forEach(d=>{o[d.id]={id:d.id,...clone(d.data())}});S.posts=o;S.loadedP=true;renderAll();renderImport()},fail);
