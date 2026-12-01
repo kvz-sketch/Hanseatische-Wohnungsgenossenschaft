@@ -1,0 +1,45 @@
+{
+  "asOf": "01.12.2026",
+  "updatedAt": "2026-12-01",
+  "agency": "Worldclass Mediabuying",
+  "platform": "LinkedIn",
+  "note": "LinkedIn-Kampagne der Agentur Worldclass Mediabuying für die Hanseatische Invest eG. Lead-Magnet ist der Whitepaper-Leitfaden zur Genossenschaftsbeteiligung (zwei Cover-Varianten). Die Zahlen stammen aus dem Reporting der Agentur (Gesamtwerte von Ausgaben bis Abschluss) und werden von Hand nachgetragen.",
+  "totalsSource": "Reporting Worldclass Mediabuying, Gesamtwerte",
+  "totals": {
+    "period": "Gesamt",
+    "spend": 3546.26,
+    "impressions": null,
+    "clicks": 574,
+    "leads": 63,
+    "termine": 5,
+    "setterCalls": 15,
+    "notReached": 10,
+    "qualified": 3,
+    "closingsPlanned": 2,
+    "closingsHeld": 1,
+    "deals": 1,
+    "revenueNet": 20000,
+    "firstInstallment": 0
+  },
+  "leadMagnets": [
+    {
+      "id": "leitfaden-hell",
+      "title": "Leitfaden Genossenschaftsbeteiligung",
+      "variant": "Cover hell",
+      "description": "Immobilienbeteiligung über Genossenschaftsanteile: ohne Verwaltungsstress, ohne eigenes Darlehen, ab 10.000 Euro.",
+      "pages": 11,
+      "file": "/leadmagnets/Hansea-Invest-Leitfaden_Hell.pdf",
+      "cover": "Hansea-Invest-Leitfaden_Hell"
+    },
+    {
+      "id": "leitfaden-verlauf",
+      "title": "Leitfaden Genossenschaftsbeteiligung",
+      "variant": "Cover dunkel mit Verlauf",
+      "description": "Gleicher Inhalt, alternatives Cover mit Stephan Gerlach im Verlauf.",
+      "pages": 11,
+      "file": "/leadmagnets/Hansea-Invest-Leitfaden_Verlauf.pdf",
+      "cover": "Hansea-Invest-Leitfaden_Verlauf"
+    }
+  ],
+  "campaigns": []
+}

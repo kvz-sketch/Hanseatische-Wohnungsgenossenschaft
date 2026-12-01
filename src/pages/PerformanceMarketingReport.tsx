@@ -4,6 +4,7 @@ import { RoofIcon } from "../components/brandbook/RoofIcon";
 import { AgencySection } from "../components/performanceReport/AgencySection";
 import { ClosingLabSection } from "../components/performanceReport/ClosingLabSection";
 import { ThoughtLeaderSection } from "../components/performanceReport/ThoughtLeaderSection";
+import { LinkedInAgencySection } from "../components/performanceReport/LinkedInAgencySection";
 import { CampaignRow } from "../components/performanceReport/CampaignRow";
 import { ActionPlanSection } from "../components/performanceReport/ActionPlanSection";
 import { disqualificationRate, useReport, type Campaign } from "../data/performanceReport";
@@ -231,6 +232,8 @@ export function PerformanceMarketingReport() {
       <AgencySection />
 
       <ClosingLabSection />
+
+      <LinkedInAgencySection />
 
       <ThoughtLeaderSection />
 
