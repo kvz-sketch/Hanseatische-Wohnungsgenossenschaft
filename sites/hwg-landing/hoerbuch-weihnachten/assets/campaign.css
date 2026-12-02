@@ -101,8 +101,21 @@ h2 { font-size: clamp(28px, 3.4vw, 40px); }
 .btn:hover { background: var(--gold-400); transform: translateY(-1px); }
 .btn[disabled] { opacity: .7; cursor: progress; transform: none; }
 .btn-auto { width: auto; }
-.form-card .hs-form-frame { min-height: 320px; margin: 0 -28px; }
-@media (max-width: 640px) { .form-card .hs-form-frame { margin: 0 -18px; } }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+@media (max-width: 420px) { .form-row { grid-template-columns: 1fr; } }
+.field .optional { font-weight: 400; color: var(--muted); }
+.field input[aria-invalid="true"] { border-color: #b3261e; }
+.form-card .consent { margin: 4px 0 12px; }
+.consent-note { margin: 0 0 16px; padding-left: 28px; font-size: 12.5px; line-height: 1.5; color: var(--muted); }
+.consent-text { margin: 0 0 12px; font-size: 13px; line-height: 1.5; color: var(--ink-2); }
+.consent-text a { color: var(--ink); }
+.form-card .consent + .consent-text { margin-top: 2px; }
+#hb-form .consent-text:last-of-type { margin-bottom: 16px; color: var(--muted); font-size: 12.5px; }
+.form-done { padding: 6px 0 2px; }
+.form-done:focus { outline: none; }
+.form-done h3 { font-size: 21px; line-height: 1.25; margin-bottom: 12px; }
+.form-done p { margin: 0 0 10px; font-size: 15px; color: var(--ink-2); }
+.form-done .sign { margin: 14px 0 0; font-weight: 600; color: var(--ink); }
 .form-note { margin: 12px 0 0; font-size: 12.5px; color: var(--muted); text-align: center; }
 .form-error { display: none; margin: 0 0 14px; padding: 10px 12px; border-radius: 4px; background: #fdecea; color: #8a1c1c; font-size: 14px; }
 .form-error.show { display: block; }
