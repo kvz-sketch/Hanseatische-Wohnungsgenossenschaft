@@ -10,7 +10,8 @@
 <meta property="og:image" content="ads/png/a-geschenk-1200x674.png">
 <meta property="og:type" content="website">
 <link rel="preload" href="assets/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/campaign.css?v=9">
+<script src="https://js.hsforms.net/forms/embed/19607021.js" defer></script>
+<link rel="stylesheet" href="assets/campaign.css?v=10">
 </head>
 <body>
 
@@ -46,27 +47,7 @@
           <div class="form-card" id="lead-form">
             <h2>Hörbuch gratis sichern</h2>
             <p class="sub">Wir senden Ihnen den Download-Link per E-Mail.</p>
-            <form id="hb-form" novalidate>
-              <div class="form-row">
-                <div class="field"><label for="hb-vorname">Vorname*</label><input id="hb-vorname" name="vorname" autocomplete="given-name" required maxlength="80"></div>
-                <div class="field"><label for="hb-nachname">Nachname*</label><input id="hb-nachname" name="nachname" autocomplete="family-name" required maxlength="80"></div>
-              </div>
-              <div class="field"><label for="hb-email">E-Mail*</label><input id="hb-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="160"></div>
-              <div class="field"><label for="hb-telefon">Telefonnummer*</label><input id="hb-telefon" name="telefon" type="tel" autocomplete="tel" inputmode="tel" placeholder="+49" required maxlength="40"></div>
-              <p class="consent-text" id="hb-text-statement">Mit dem Absenden dieses Formulars willige ich ausdrücklich ein, dass mich die Gerlach Verwaltungs- und Beteiligungsgesellschaft mbH zu Werbe- und Beratungszwecken in Bezug auf das angefragte Angebot per E-Mail und telefonisch kontaktieren darf, insbesondere zur persönlichen Beratung und zur Vereinbarung eines Beratungstermins.</p>
-              <p class="consent-text">Um Ihre Anfrage bearbeiten zu können, benötigen wir Ihre Zustimmung zur Speicherung und Verarbeitung Ihrer personenbezogenen Daten. Bitte aktivieren Sie das Kontrollkästchen unten, um Ihre Einwilligung zu bestätigen:</p>
-              <label class="consent"><input type="checkbox" name="verarbeitung" required><span id="hb-text-verarbeitung">Ich stimme der Speicherung und Verarbeitung meiner personenbezogenen Daten durch GIG zu.*</span></label>
-              <p class="consent-text">Ich kann diese Einwilligung jederzeit widerrufen. Weitere Informationen finde ich in der <a href="https://gerlachgroup.de/datenschutzerklarung/" target="_blank" rel="noopener">Datenschutzerklärung</a>.</p>
-              <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
-              <div class="form-error" id="hb-error" role="alert"></div>
-              <button class="btn" type="submit" id="hb-submit">Hörbuch gratis sichern</button>
-            </form>
-            <div class="form-done" id="hb-done" hidden tabindex="-1">
-              <h3>Vielen Dank für Ihr Interesse an unserem Hörbuch!</h3>
-              <p>Wir freuen uns, Sie auf Ihrem Weg zum erfolgreichen Immobilieninvestor begleiten zu dürfen. Den Download-Link erhalten Sie in Kürze per E-Mail – schauen Sie bitte auch im Spam-Ordner nach.</p>
-              <p>Viel Freude beim Hören, spannende Erkenntnisse und wertvolle Impulse für Ihren persönlichen Vermögensaufbau mit Immobilien.</p>
-              <p class="sign">Ihr Team der Gerlach Immobilien Gruppe</p>
-            </div>
+            <div class="hs-form-frame" data-region="na1" data-form-id="7a2ce313-39df-4d99-81f2-19b76b62d273" data-portal-id="19607021"></div>
             <p class="form-note">Kostenlos · Kein Abo · Abmeldung jederzeit</p>
           </div>
         </div>
@@ -184,83 +165,16 @@
 (function () {
   var form = document.getElementById('lead-form');
 
-  // The form is part of the page and sends to HubSpot form 7a2ce313
-  // (portal 19607021) in the background; field names and consent ID come
-  // from that form. A successful submission reports a Lead to the Meta Pixel
-  // (assets/consent.js, only with consent). HubSpot sends the download email.
-  var HUBSPOT = 'https://api.hsforms.com/submissions/v3/integration/submit/19607021/7a2ce313-39df-4d99-81f2-19b76b62d273';
-  var SUBSCRIPTION_ID = 3213889120;
-  var hb = document.getElementById('hb-form');
-  var hbErr = document.getElementById('hb-error');
-  var hbBtn = document.getElementById('hb-submit');
-  var loadedAt = Date.now();
-
-  function phoneE164(v) {
-    v = v.trim().replace(/[^\d+]/g, '');
-    if (v.indexOf('00') === 0) return '+' + v.slice(2);
-    if (v.charAt(0) === '0') return '+49' + v.slice(1);
-    return v;
-  }
-  function fail(msg, el) {
-    hbErr.textContent = msg; hbErr.classList.add('show');
-    if (el) { el.setAttribute('aria-invalid', 'true'); el.focus(); }
-  }
-  function done() {
-    hb.hidden = true;
-    var sub = document.querySelector('#lead-form .sub');
-    if (sub) sub.hidden = true;
-    var d = document.getElementById('hb-done');
-    d.hidden = false; d.focus();
+  // HubSpot form sent: report the lead to the Meta Pixel (assets/consent.js,
+  // only with consent). The page after sending is set in HubSpot.
+  var reported = false;
+  function lead() {
+    if (reported) return; reported = true;
     if (window.hwgTrackLead) window.hwgTrackLead();
   }
-  hb.addEventListener('input', function (e) { e.target.removeAttribute('aria-invalid'); });
-
-  hb.addEventListener('submit', function (e) {
-    e.preventDefault();
-    hbErr.classList.remove('show');
-    var f = hb.elements;
-    // Bots: filled honeypot or sent within 3 seconds. They see the thank-you text.
-    if (f.website.value || Date.now() - loadedAt < 3000) { hb.hidden = true; document.getElementById('hb-done').hidden = false; return; }
-    var names = ['vorname', 'nachname'];
-    for (var i = 0; i < names.length; i++) if (!f[names[i]].value.trim()) return fail('Bitte geben Sie Ihren Vor- und Nachnamen ein.', f[names[i]]);
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email.value.trim())) return fail('Bitte geben Sie eine gültige E-Mail-Adresse ein.', f.email);
-    if (f.telefon.value.replace(/\D/g, '').length < 6) return fail('Bitte geben Sie eine gültige Telefonnummer ein.', f.telefon);
-    if (!f.verarbeitung.checked) return fail('Bitte stimmen Sie der Verarbeitung Ihrer Daten zu, damit wir Ihnen das Hörbuch senden können.', f.verarbeitung);
-
-    var fields = [
-      { objectTypeId: '0-1', name: 'firstname', value: f.vorname.value.trim() },
-      { objectTypeId: '0-1', name: 'lastname', value: f.nachname.value.trim() },
-      { objectTypeId: '0-1', name: 'email', value: f.email.value.trim() },
-      { objectTypeId: '0-1', name: 'weitere_telefonnummer', value: phoneE164(f.telefon.value) }
-    ];
-    var context = { pageUri: location.href.split('#')[0], pageName: document.title };
-    var hutk = document.cookie.match(/(?:^|; )hubspotutk=([^;]*)/);
-    if (hutk) context.hutk = decodeURIComponent(hutk[1]);
-    var body = {
-      fields: fields,
-      context: context,
-      legalConsentOptions: { consent: {
-        consentToProcess: true,
-        text: document.getElementById('hb-text-verarbeitung').textContent.replace(/\*$/, ''),
-        // Every submission counts as consent: the statement covers everyone who
-        // sends the form.
-        communications: [{ value: true, subscriptionTypeId: SUBSCRIPTION_ID, text: document.getElementById('hb-text-statement').textContent }]
-      } }
-    };
-
-    hbBtn.disabled = true; hbBtn.textContent = 'Wird gesendet …';
-    fetch(HUBSPOT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
-      .then(function (r) {
-        if (r.ok) return done();
-        return r.json().catch(function () { return {}; }).then(function (d) {
-          var bad = d && d.errors && d.errors.some(function (x) { return /email/i.test(x.message || ''); });
-          throw new Error(bad ? 'Bitte prüfen Sie Ihre E-Mail-Adresse.' : '');
-        });
-      })
-      .catch(function (x) {
-        fail((x && x.message) || 'Das hat leider nicht geklappt. Bitte versuchen Sie es gleich noch einmal oder schreiben Sie uns an info@gerlachgroup.de.');
-        hbBtn.disabled = false; hbBtn.textContent = 'Hörbuch gratis sichern';
-      });
+  window.addEventListener('hs-form-event:on-submission:success', lead);
+  window.addEventListener('message', function (e) {
+    if (e.data && e.data.type === 'hsFormCallback' && e.data.eventName === 'onFormSubmitted') lead();
   });
 
   document.getElementById('share-btn').addEventListener('click', function () {

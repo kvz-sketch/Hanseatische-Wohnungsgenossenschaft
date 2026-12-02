@@ -101,6 +101,8 @@ h2 { font-size: clamp(28px, 3.4vw, 40px); }
 .btn:hover { background: var(--gold-400); transform: translateY(-1px); }
 .btn[disabled] { opacity: .7; cursor: progress; transform: none; }
 .btn-auto { width: auto; }
+.form-card .hs-form-frame { min-height: 320px; margin: 0 -28px; }
+@media (max-width: 640px) { .form-card .hs-form-frame { margin: 0 -18px; } }
 .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
 @media (max-width: 420px) { .form-row { grid-template-columns: 1fr; } }
 .field .optional { font-weight: 400; color: var(--muted); }
