@@ -28,3 +28,21 @@ The text is the Impressum of gerlachgroup.de (Gerlach Verwaltungs- und
 Beteiligungsges.mbH), updated: it cites the DDG instead of the TMG (§ 5,
 § 7 Abs. 1, §§ 8 bis 10) and no longer links the EU online dispute
 platform, which closed in July 2025.
+
+# Full-Service-Broschüre (fullservice.*)
+
+`fullservice.hanseatische-wohnungsgenossenschaft.de` is served from the
+`fullservice/` folder of the same Hostinger site.
+
+- `fullservice/index.html`: web view of the brochure. Each page is an image
+  (`seiten/s-01.jpg` … `s-10.jpg`, not in this repository); page 10 has
+  clickable areas for the Calendly booking link and diefamiliengenossenschaft.de.
+  The PDF is offered as a download at the bottom.
+- `fullservice/HSWG-Full-Service-Broschuere.pdf`: the brochure. Its page-10
+  button links to the 15-minute Calendly call
+  (`https://calendly.com/mv-gerlachgroup/15-minuten-telefonat-klon`).
+  When changing the booking link, update it in both files.
+
+`.htaccess` is a copy of the site's `public_html/.htaccess` (subdomain routing
+for all landing pages). `fullservice.*` used to redirect straight to the PDF;
+that redirect was removed so the address opens the web view.
