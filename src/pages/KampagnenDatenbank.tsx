@@ -434,21 +434,29 @@ function EntryDialog({
                     value={l.label}
                     maxLength={120}
                     placeholder="Bezeichnung"
+                    title={l.label}
                     onChange={(e) => set("links", form.links.map((x, j) => (j === i ? { ...x, label: e.target.value } : x)))}
-                    className={`${inputCls} w-1/3`}
+                    className={`${inputCls} flex-[3]`}
                   />
                   <input
                     type="url"
                     value={l.url}
                     placeholder="https://…"
+                    title={l.url}
                     onChange={(e) => set("links", form.links.map((x, j) => (j === i ? { ...x, url: e.target.value } : x)))}
-                    className={inputCls}
+                    className={`${inputCls} flex-[2]`}
                   />
-                  {readOnly && l.url ? (
-                    <a href={l.url} target="_blank" rel="noopener noreferrer" className="self-center whitespace-nowrap text-[12px] font-bold text-koralle">
+                  {/^https?:\/\/\S+$/i.test(l.url.trim()) && (
+                    <a
+                      href={l.url.trim()}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="self-center whitespace-nowrap text-[12px] font-bold text-koralle hover:underline"
+                    >
                       Öffnen ↗
                     </a>
-                  ) : (
+                  )}
+                  {!readOnly && (
                     <button type="button" onClick={() => set("links", form.links.filter((_, j) => j !== i))} className="px-1 text-muted hover:text-koralle" aria-label="Link entfernen">
                       ×
                     </button>
