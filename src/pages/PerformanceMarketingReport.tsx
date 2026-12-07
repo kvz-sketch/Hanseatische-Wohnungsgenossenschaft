@@ -7,6 +7,7 @@ import { ThoughtLeaderSection } from "../components/performanceReport/ThoughtLea
 import { LinkedInAgencySection } from "../components/performanceReport/LinkedInAgencySection";
 import { CampaignRow } from "../components/performanceReport/CampaignRow";
 import { ActionPlanSection } from "../components/performanceReport/ActionPlanSection";
+import { TaboolaSection } from "../components/performanceReport/TaboolaSection";
 import { disqualificationRate, useReport, type Campaign } from "../data/performanceReport";
 import {
   buildPeriodOptions,
@@ -45,7 +46,10 @@ function groupByFunnel(items: Campaign[]): FunnelGroup[] {
 }
 
 export function PerformanceMarketingReport() {
-  const { asOf, campaigns, funnelExtraLeads, actionPlan } = useReport();
+  const { asOf, campaigns: allCampaigns, funnelExtraLeads, actionPlan } = useReport();
+  // Taboola is not a Meta campaign: its own section below, kept out of the Meta totals and funnels.
+  const campaigns = useMemo(() => allCampaigns.filter((c) => c.platform !== "taboola"), [allCampaigns]);
+  const taboola = useMemo(() => allCampaigns.filter((c) => c.platform === "taboola"), [allCampaigns]);
   const [periodMode, setPeriodMode] = useState<PeriodMode>("all");
   const [periodKey, setPeriodKey] = useState<string | null>(null);
 
@@ -228,6 +232,8 @@ export function PerformanceMarketingReport() {
       </section>
 
       <ActionPlanSection plan={actionPlan} />
+
+      <TaboolaSection campaigns={taboola} asOf={asOf} />
 
       <AgencySection />
 
