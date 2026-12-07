@@ -86,6 +86,8 @@ export type LinkedInReport = {
   note: string;
   totalsSource?: string;
   totals?: LinkedInTotals;
+  /** Hansea Invest totals per month (spend, clicks, leads, monthly budget). */
+  months?: { label: string; spend: number; clicks: number; leads: number; budget?: number }[];
   leadMagnets: LinkedInLeadMagnet[];
   campaigns: LinkedInCampaign[];
 };

@@ -3,14 +3,14 @@
   "updatedAt": "2026-12-07",
   "agency": "Worldclass Mediabuying",
   "platform": "LinkedIn",
-  "note": "LinkedIn-Kampagne der Agentur Worldclass Mediabuying für die Hanseatische Invest eG. Lead-Magnet ist der Whitepaper-Leitfaden zur Genossenschaftsbeteiligung (zwei Cover-Varianten). Die Zahlen stammen aus dem Reporting der Agentur (Gesamtwerte von Ausgaben bis Abschluss) und werden von Hand nachgetragen.",
-  "totalsSource": "Reporting Worldclass Mediabuying, Gesamtwerte",
+  "note": "LinkedIn-Kampagnen der Agentur Worldclass Mediabuying, getrennt nach Marke: Hansea Invest (Whitepaper-Leitfaden zur Genossenschaftsbeteiligung) und Hanseatische Wohnungsgenossenschaft (Whitepaper „In 60 Tagen zur Kapitalanlage-Immobilie“). Die Zahlen stammen aus dem Reporting der Agentur und aus HubSpot und werden von Hand nachgetragen.",
+  "totalsSource": "Reporting Worldclass Mediabuying, Gesamtwerte Stand 07.12.2026 (Abschlüsse und Umsatz Stand 01.12.)",
   "totals": {
     "period": "Gesamt",
-    "spend": 3546.26,
+    "spend": 4814.97,
     "impressions": null,
-    "clicks": 574,
-    "leads": 63,
+    "clicks": 719,
+    "leads": 86,
     "termine": 5,
     "setterCalls": 15,
     "notReached": 10,
@@ -83,7 +83,24 @@
       ],
       "leadStatusSource": "HubSpot, 07.12.2026 · 13 Deals",
       "note": "Whitepaper der Hanseatischen Wohnungsgenossenschaft eG (nicht der Hansea-Invest-Leitfaden oben), Leadquelle seit 24.11.2026. Lead-Status laut HubSpot: 13 Leads, davon 6 noch im aktiven Prozess; 1 Lead ist bereit fürs 1. Closing. Von den 5 Disqualifizierten hatten 3 keine oder eine falsche Nummer. Ausgaben, Impressionen und Klicks folgen aus dem Agentur-Reporting.",
-      "ads": []
+      "ads": [],
+      "brand": "hswg"
+    }
+  ],
+  "months": [
+    {
+      "label": "November 2026",
+      "spend": 3850.59,
+      "clicks": 606,
+      "leads": 68,
+      "budget": 3000
+    },
+    {
+      "label": "Dezember 2026 (bis 07.12.)",
+      "spend": 964.38,
+      "clicks": 113,
+      "leads": 18,
+      "budget": 10000
     }
   ]
 }

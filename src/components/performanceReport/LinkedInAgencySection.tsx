@@ -1,3 +1,4 @@
+import { Collapse } from "./Collapse";
 import { useState } from "react";
 import { Lightbox } from "./AdCard";
 import { Kpi } from "./AgencySection";
@@ -208,6 +209,15 @@ function Funnel({ t, source }: { t: LinkedInTotals; source?: string }) {
   );
 }
 
+function BrandHead({ title, sub }: { title: string; sub: string }) {
+  return (
+    <div className="mt-10 flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-navy/10 pb-2 first:mt-8">
+      <h3 className="font-serif-display text-[20px] text-navy">{title}</h3>
+      <span className="text-[12px] text-muted">{sub}</span>
+    </div>
+  );
+}
+
 export function LinkedInAgencySection() {
   const report = useLinkedInReport();
   const { campaigns, totals } = report;
@@ -234,7 +244,10 @@ export function LinkedInAgencySection() {
           Nicht in den Kennzahlen oben enthalten. {report.note}
         </p>
 
-        <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <Collapse id="worldclass">
+
+        <BrandHead title="Hansea Invest" sub="Whitepaper-Leitfaden zur Genossenschaftsbeteiligung" />
+        <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <Kpi label="Ausgegeben" value={eurOr(spend)} sub={totals ? `Adspend ${totals.period}` : undefined} />
           <Kpi label="Leads" value={numOr(leads)} sub={`CPL ${cpl(spend, leads)}`} accent />
           <Kpi
@@ -255,6 +268,37 @@ export function LinkedInAgencySection() {
 
         {totals && <Funnel t={totals} source={report.totalsSource} />}
 
+        {report.months && report.months.length > 0 && (
+          <div className="mt-6 overflow-x-auto rounded-md border border-navy/8 bg-white">
+            <table className="w-full min-w-[560px] text-left text-[12px] [font-variant-numeric:tabular-nums]">
+              <thead>
+                <tr className="border-b border-line text-[10px] font-bold uppercase tracking-[0.06em] text-fog">
+                  <th className="px-4 py-2.5">Monat</th>
+                  <th className="px-4 py-2.5 text-right">Adspend</th>
+                  <th className="px-4 py-2.5 text-right">Budget</th>
+                  <th className="px-4 py-2.5 text-right">Klicks</th>
+                  <th className="px-4 py-2.5 text-right">CPC</th>
+                  <th className="px-4 py-2.5 text-right">Leads</th>
+                  <th className="px-4 py-2.5 text-right">CPL</th>
+                </tr>
+              </thead>
+              <tbody>
+                {report.months.map((m) => (
+                  <tr key={m.label} className="border-b border-line last:border-0">
+                    <td className="px-4 py-2.5 font-bold text-navy">{m.label}</td>
+                    <td className="px-4 py-2.5 text-right">{fmtEur(m.spend)}</td>
+                    <td className="px-4 py-2.5 text-right text-muted">{m.budget != null ? fmtEur(m.budget) : "n. v."}</td>
+                    <td className="px-4 py-2.5 text-right">{fmtNum(m.clicks)}</td>
+                    <td className="px-4 py-2.5 text-right">{m.clicks ? fmtEur(m.spend / m.clicks) : "n. v."}</td>
+                    <td className="px-4 py-2.5 text-right font-bold text-navy">{fmtNum(m.leads)}</td>
+                    <td className="px-4 py-2.5 text-right">{cpl(m.spend, m.leads)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+
         {report.leadMagnets.length > 0 && (
           <div className="mt-8">
             <span className="text-[14px] font-bold text-navy">Lead-Magneten</span>
@@ -266,12 +310,11 @@ export function LinkedInAgencySection() {
           </div>
         )}
 
-        <div className="mt-8">
-          <span className="text-[14px] font-bold text-navy">Kampagnen</span>
+        <BrandHead title="Hanseatische Wohnungsgenossenschaft (HSWG)" sub="Whitepaper „In 60 Tagen zur Kapitalanlage-Immobilie“" />
+        <div className="mt-4">
           {campaigns.length === 0 ? (
             <div className="mt-3 rounded-md border border-dashed border-navy/15 bg-white p-6 text-[12.5px] text-muted">
-              Aufschlüsselung je Kampagne und Anzeige folgt, sobald die Agentur sie liefert. Die Gesamtwerte oben sind
-              bereits enthalten.
+              Die Zahlen zur HSWG-Kampagne folgen, sobald die Agentur sie liefert.
             </div>
           ) : (
             <div className="mt-3 flex flex-col gap-4">
@@ -281,6 +324,7 @@ export function LinkedInAgencySection() {
             </div>
           )}
         </div>
+        </Collapse>
       </div>
     </section>
   );

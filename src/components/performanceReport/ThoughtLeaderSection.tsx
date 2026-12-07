@@ -1,3 +1,4 @@
+import { Collapse } from "./Collapse";
 import { useEffect, useState } from "react";
 import { Lightbox } from "./AdCard";
 import { Kpi } from "./AgencySection";
@@ -186,6 +187,8 @@ export function ThoughtLeaderSection() {
           {upcoming > 0 && ` ${upcoming} weitere ${upcoming === 1 ? "ist" : "sind"} bereits geplant.`}
         </p>
 
+        <Collapse id="thoughtleader">
+
         {!loaded ? null : error ? (
           <p className="mt-6 text-[12.5px] text-muted">Der Redaktionsplan ist gerade nicht erreichbar.</p>
         ) : live.length === 0 ? (
@@ -216,6 +219,7 @@ export function ThoughtLeaderSection() {
             </div>
           </>
         )}
+        </Collapse>
       </div>
     </section>
   );
