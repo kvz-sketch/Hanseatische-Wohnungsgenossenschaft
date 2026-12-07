@@ -1,33 +1,33 @@
 {
-  "asOf": "16.11.2026",
-  "updatedAt": "2026-11-16",
+  "asOf": "07.12.2026",
+  "updatedAt": "2026-12-07",
   "agency": "Closing Lab",
   "note": "Lead-Status aus HubSpot, Termine je Creative aus dem Closing-Lab-Portal, Kosten laut Vertrag; Kampagnen- und Ausgabendaten aus Meta folgen, sobald wir Zugriff haben.",
-  "leadStatusSource": "HubSpot, 16.11.2026 · 135 Deals „Lead Kapitalanleger x Closing Lab“ (ohne 1 Test-Deal)",
+  "leadStatusSource": "HubSpot, 07.12.2026 · 160 Deals „Closing Lab“ · Gründe im Setting: 21 zu oft nicht erreicht, 2 keine oder falsche Nummer",
   "stages": [
     {
       "label": "Bedarfsanalysephase",
       "phase": "Closing",
       "group": "closing",
-      "count": 15
+      "count": 17
     },
     {
       "label": "Objektfindungsphase",
       "phase": "Closing",
       "group": "closing",
-      "count": 3
+      "count": 4
     },
     {
       "label": "Bereit fürs 1. Closing",
       "phase": "Closing",
       "group": "closing",
-      "count": 9
+      "count": 8
     },
     {
       "label": "Neue Leads",
       "phase": "Setting",
       "group": "open",
-      "count": 1
+      "count": 6
     },
     {
       "label": "Wiedervorlage",
@@ -36,7 +36,7 @@
       "count": 4
     },
     {
-      "label": "Nicht erreicht (1. Versuch)",
+      "label": "Nicht erreicht (3. Versuch)",
       "phase": "Setting",
       "group": "open",
       "count": 1
@@ -45,13 +45,13 @@
       "label": "Disqualifiziert",
       "phase": "Setting",
       "group": "disqualified",
-      "count": 20
+      "count": 25
     },
     {
       "label": "Disqualifiziert",
       "phase": "Closing",
       "group": "disqualified",
-      "count": 82
+      "count": 95
     }
   ],
   "costs": {
@@ -63,15 +63,15 @@
     "setup": 1500
   },
   "termine": {
-    "source": "Closing-Lab-Portal, Termin-Übersicht, Stand 16.11.2026",
-    "leads": 136,
-    "ohneTermin": 37,
-    "termine": 99,
-    "stattgefunden": 68,
-    "noShow": 20,
-    "offen": 11,
+    "source": "Closing-Lab-Portal, Termin-Übersicht, Stand 07.12.2026",
+    "leads": 160,
+    "ohneTermin": 48,
+    "termine": 112,
+    "stattgefunden": 80,
+    "noShow": 22,
+    "offen": 10,
     "pricePerTermin": 186.75,
-    "note": "Das Portal nennt die Anzeige nur bei Leads mit Termin; Leads ohne Termin sind keiner Anzeige zugeordnet. Creatives werden deshalb ab dem Termin verglichen. Kosten je Creative: Termine × 186,75 € (7.470 € pro Monat für 40 Termine). Offen: 5 unbestätigte, 2 verschobene und 4 kommende Termine (16.–17.11.). Leads gesamt laut HubSpot (136 inkl. Test-Deal), davon 37 ohne Termin. Die Portal-Zahlen oben enthalten einen Test-Eintrag („Marcel test“, 28.10., No-Show); in der Auswertung je Creative ist er nicht mitgezählt."
+    "note": "Das Portal nennt die Anzeige nur bei Leads mit Termin; Leads ohne Termin sind keiner Anzeige zugeordnet. Creatives werden deshalb ab dem Termin verglichen. Kosten je Creative: Termine × 186,75 € (7.470 € pro Monat für 40 Termine). Offen: 10 unbestätigte, verschobene oder kommende Termine. Leads gesamt laut HubSpot 160, davon 48 ohne Termin. Seit dem 16.11. kamen 13 Termine dazu, 12 davon über die Düsseldorf-Oberbilk-Objekt-Anzeige. Die Portal-Zahlen oben enthalten einen Test-Eintrag („Marcel test“, 28.10., No-Show); in der Auswertung je Creative ist er nicht mitgezählt."
   },
   "creativeGroups": [
     {
@@ -123,16 +123,16 @@
         "CL_DUS_Oberbilk_Weg200"
       ],
       "firstTermin": "2026-10-03",
-      "lastTermin": "2026-11-17",
-      "termine": 34,
-      "stattgefunden": 24,
-      "noShow": 3,
-      "offen": 7,
-      "pipeline": 12,
-      "bereit": 5,
-      "disqualifiziert": 12,
-      "offenStage": 2,
-      "ohneStatus": 3
+      "lastTermin": "2026-12-07",
+      "termine": 46,
+      "stattgefunden": 36,
+      "noShow": 4,
+      "offen": 6,
+      "pipeline": 19,
+      "bereit": 4,
+      "disqualifiziert": 15,
+      "offenStage": 11,
+      "ohneStatus": 1
     },
     {
       "id": "bonn-objekt",
@@ -483,13 +483,13 @@
       "portalAd": "Im Portal keine Anzeige angegeben",
       "images": [],
       "firstTermin": "2026-07-27",
-      "lastTermin": "2026-10-06",
-      "termine": 3,
+      "lastTermin": "2026-11-18",
+      "termine": 4,
       "stattgefunden": 2,
-      "noShow": 1,
+      "noShow": 2,
       "offen": 0,
-      "pipeline": 0,
-      "bereit": 0,
+      "pipeline": 1,
+      "bereit": 1,
       "disqualifiziert": 2,
       "offenStage": 1,
       "ohneStatus": 0

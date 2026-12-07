@@ -49,6 +49,9 @@ export type LinkedInCampaign = {
   clicks: number | null;
   leads: number | null;
   note?: string;
+  /** Lead status per HubSpot stage (counts only), e.g. [{label:"Neue Leads", group:"open", count:4}]. */
+  leadStatus?: { label: string; group: "closing" | "open" | "disqualified"; count: number }[];
+  leadStatusSource?: string;
   ads: LinkedInAd[];
 };
 

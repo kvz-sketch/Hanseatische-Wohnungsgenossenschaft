@@ -121,6 +121,27 @@ function CampaignCard({ c }: { c: LinkedInCampaign }) {
         <Metric label="Leads" value={numOr(c.leads)} />
         <Metric label="CPL" value={cpl(c.spend, c.leads)} />
       </div>
+      {c.leadStatus && c.leadStatus.length > 0 && (
+        <div className="mt-4 flex flex-wrap items-center gap-2">
+          <span className="text-[10px] font-bold uppercase tracking-[0.1em] text-fog">
+            Lead-Status{c.leadStatusSource ? ` (${c.leadStatusSource})` : ""}:
+          </span>
+          {c.leadStatus.map((s) => (
+            <span
+              key={s.label}
+              className={`rounded-[2px] px-2 py-0.5 text-[11px] font-bold ${
+                s.group === "closing"
+                  ? "bg-[#1f8a5a]/10 text-[#1f8a5a]"
+                  : s.group === "disqualified"
+                    ? "bg-koralle/10 text-koralle"
+                    : "bg-gold/15 text-[#7a5f1c]"
+              }`}
+            >
+              {s.count} {s.label}
+            </span>
+          ))}
+        </div>
+      )}
       {c.note && <p className="mt-4 text-[12px] leading-relaxed text-muted">{c.note}</p>}
       {c.ads.length > 0 && (
         <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">

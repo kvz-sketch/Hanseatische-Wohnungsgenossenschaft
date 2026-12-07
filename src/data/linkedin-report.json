@@ -1,6 +1,6 @@
 {
-  "asOf": "01.12.2026",
-  "updatedAt": "2026-12-01",
+  "asOf": "07.12.2026",
+  "updatedAt": "2026-12-07",
   "agency": "Worldclass Mediabuying",
   "platform": "LinkedIn",
   "note": "LinkedIn-Kampagne der Agentur Worldclass Mediabuying für die Hanseatische Invest eG. Lead-Magnet ist der Whitepaper-Leitfaden zur Genossenschaftsbeteiligung (zwei Cover-Varianten). Die Zahlen stammen aus dem Reporting der Agentur (Gesamtwerte von Ausgaben bis Abschluss) und werden von Hand nachgetragen.",
@@ -41,5 +41,49 @@
       "cover": "Hansea-Invest-Leitfaden_Verlauf"
     }
   ],
-  "campaigns": []
+  "campaigns": [
+    {
+      "id": "hwg-whitepaper-60-tage",
+      "name": "LinkedIn – Whitepaper HWG eG – In 60 Tagen zur Kapitalanlage-Immobilie",
+      "status": "active",
+      "objective": "Leads (Whitepaper)",
+      "start": "2026-11-24",
+      "dailyBudget": null,
+      "leadMagnet": "Whitepaper „In 60 Tagen zur Kapitalanlage-Immobilie“ (Hanseatische Wohnungsgenossenschaft eG)",
+      "spend": null,
+      "impressions": null,
+      "clicks": null,
+      "leads": 13,
+      "leadStatus": [
+        {
+          "label": "Bereit fürs 1. Closing",
+          "group": "closing",
+          "count": 1
+        },
+        {
+          "label": "Neue Leads",
+          "group": "open",
+          "count": 4
+        },
+        {
+          "label": "Nicht erreicht (3. Versuch)",
+          "group": "open",
+          "count": 2
+        },
+        {
+          "label": "Wiedervorlage",
+          "group": "open",
+          "count": 1
+        },
+        {
+          "label": "Disqualifiziert",
+          "group": "disqualified",
+          "count": 5
+        }
+      ],
+      "leadStatusSource": "HubSpot, 07.12.2026 · 13 Deals",
+      "note": "Whitepaper der Hanseatischen Wohnungsgenossenschaft eG (nicht der Hansea-Invest-Leitfaden oben), Leadquelle seit 24.11.2026. Lead-Status laut HubSpot: 13 Leads, davon 6 noch im aktiven Prozess; 1 Lead ist bereit fürs 1. Closing. Von den 5 Disqualifizierten hatten 3 keine oder eine falsche Nummer. Ausgaben, Impressionen und Klicks folgen aus dem Agentur-Reporting.",
+      "ads": []
+    }
+  ]
 }
