@@ -1,3 +1,4 @@
+import { Collapse } from "./Collapse";
 import type { Campaign } from "../../data/performanceReport";
 import { Kpi } from "./AgencySection";
 import { CampaignRow } from "./CampaignRow";
@@ -33,6 +34,8 @@ export function TaboolaSection({ campaigns, asOf }: { campaigns: Campaign[]; asO
           Taboola-Konto von Hand nachgetragen.
         </p>
 
+        <Collapse id="taboola">
+
         <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <Kpi
             label="Ausgegeben"
@@ -49,6 +52,7 @@ export function TaboolaSection({ campaigns, asOf }: { campaigns: Campaign[]; asO
             <CampaignRow key={c.id} campaign={c} inPeriod={all} isFiltered={false} />
           ))}
         </div>
+        </Collapse>
       </div>
     </section>
   );

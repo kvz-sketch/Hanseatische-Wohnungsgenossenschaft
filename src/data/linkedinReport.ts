@@ -49,6 +49,9 @@ export type LinkedInCampaign = {
   clicks: number | null;
   leads: number | null;
   note?: string;
+  /** Lead status per HubSpot stage (counts only), e.g. [{label:"Neue Leads", group:"open", count:4}]. */
+  leadStatus?: { label: string; group: "closing" | "open" | "disqualified"; count: number }[];
+  leadStatusSource?: string;
   ads: LinkedInAd[];
 };
 
@@ -83,6 +86,8 @@ export type LinkedInReport = {
   note: string;
   totalsSource?: string;
   totals?: LinkedInTotals;
+  /** Hansea Invest totals per month (spend, clicks, leads, monthly budget). */
+  months?: { label: string; spend: number; clicks: number; leads: number; budget?: number }[];
   leadMagnets: LinkedInLeadMagnet[];
   campaigns: LinkedInCampaign[];
 };

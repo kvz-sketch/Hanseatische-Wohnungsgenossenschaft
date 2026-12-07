@@ -1,3 +1,4 @@
+import { Collapse } from "./Collapse";
 import { useClosingLabReport, type ClosingLabCosts as Costs, type ClosingLabStage } from "../../data/closingLabReport";
 import { Kpi } from "./AgencySection";
 import { ClosingLabCreatives } from "./ClosingLabCreatives";
@@ -61,6 +62,8 @@ export function ClosingLabSection() {
           Nicht in den Kennzahlen oben enthalten. {report.note}
         </p>
 
+        <Collapse id="closinglab">
+
         <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <Kpi label="Deals (HubSpot)" value={fmtNum(total)} sub="Leads der Agentur, gesamt" accent />
           <Kpi label="Im Closing" value={fmtNum(closing)} sub={`${share(closing)} der Deals`} />
@@ -118,6 +121,7 @@ export function ClosingLabSection() {
         <div className="mt-4 rounded-md border border-dashed border-navy/15 bg-mist px-5 py-4 text-[12px] text-muted">
           Ausgaben, Reichweite und Leads je Anzeige aus Meta folgen, sobald wir Zugriff auf das Werbekonto von {report.agency} haben.
         </div>
+        </Collapse>
       </div>
     </section>
   );

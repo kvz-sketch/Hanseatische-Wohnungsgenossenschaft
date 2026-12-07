@@ -1,3 +1,4 @@
+import { Collapse } from "./Collapse";
 import { useEffect, useState } from "react";
 import { Lightbox } from "./AdCard";
 import { useAgencyReport, type AgencyAd, type AgencyCampaign, type AgencyLeadStatus } from "../../data/agencyReport";
@@ -248,6 +249,8 @@ export function AgencySection() {
           Meta-Werbekonto „{report.account.name}“. Nicht in den Kennzahlen oben enthalten. {report.note}
         </p>
 
+        <Collapse id="immomarketer">
+
         <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <Kpi label="Ausgegeben" value={fmtEur(spend)} sub={`über ${report.campaigns.length} Kampagnen, ${active} aktiv`} />
           <Kpi label="Leads (Meta)" value={fmtNum(leads)} sub="Lead-Formular, gesamte Laufzeit" accent />
@@ -272,6 +275,7 @@ export function AgencySection() {
             <AgencyCampaignCard key={c.id} campaign={c} />
           ))}
         </div>
+        </Collapse>
       </div>
     </section>
   );
