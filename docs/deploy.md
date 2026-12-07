@@ -10,7 +10,7 @@ Hostinger (user `u873563229`) it is the website `gerlach-group.de`, with
 | Path | What it is | Rule |
 | --- | --- | --- |
 | `hanseagrow/` | Root of the subdomain hanseagrow.gerlach-group.de (WordPress, set up in hPanel) | Never touch, never delete |
-| `~/videoplan-data`, `~/prozesse-data`, `~/redaktionsplan-data` | Data of the PHP tools, outside the web root | Never touch |
+| `~/videoplan-data`, `~/prozesse-data`, `~/redaktionsplan-data`, `~/kampagnen-data` | Data of the PHP tools, outside the web root | Never touch |
 
 So a deploy must only add or overwrite the files of the build. It must never
 replace the whole web root.
@@ -24,7 +24,7 @@ replace the whole web root.
 3. `TUS_URL=<url> TUS_AUTH=<auth_key> TUS_AUTH_REST=<rest_auth_key> scripts/deploy-hostinger.sh`
    uploads every file of `dist/` one by one and deletes nothing.
 4. Check https://marketing.gerlach-group.de/dashboard serves the new
-   `index-*.js`, and that Videoplan, Prozesse and Redaktionsplan still return
+   `index-*.js`, and that Videoplan, Prozesse, Redaktionsplan and the Kampagnen-Datenbank still return
    their data.
 
 **Never use `hosting_websites_deploy-static-site-archive` for this site.** It

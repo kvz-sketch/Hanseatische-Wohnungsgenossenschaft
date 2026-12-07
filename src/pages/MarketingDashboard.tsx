@@ -137,6 +137,16 @@ function IconChart({ className = "" }: { className?: string }) {
   );
 }
 
+function IconDatabase({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" className={className}>
+      <ellipse cx="12" cy="6" rx="7" ry="2.5" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M5 6v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M5 12v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-6" stroke="currentColor" strokeWidth="1.5" />
+    </svg>
+  );
+}
+
 const tiles: Tile[] = [
   {
     id: "brandbook",
@@ -154,6 +164,14 @@ const tiles: Tile[] = [
     to: "/dashboard/performance-marketing-report",
     status: "live",
     icon: IconChart,
+  },
+  {
+    id: "kampagnen",
+    title: "Kampagnen-Datenbank",
+    description: "Alle Kampagnen-Ideen und offenen Arbeiten an einem Ort: sammeln, einplanen, umsetzen, freigeben und auswerten.",
+    to: "/dashboard/kampagnen",
+    status: "live",
+    icon: IconDatabase,
   },
   {
     id: "videoplan",

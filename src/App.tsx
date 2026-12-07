@@ -18,6 +18,7 @@ import { PerformanceMarketingReport } from "./pages/PerformanceMarketingReport";
 import { VideoPlan } from "./pages/VideoPlan";
 import { Bildmaterial } from "./pages/Bildmaterial";
 import { Prozesse } from "./pages/Prozesse";
+import { KampagnenDatenbank } from "./pages/KampagnenDatenbank";
 
 function Site() {
   return (
@@ -49,6 +50,7 @@ function Routes() {
   if (path === "/dashboard/videoplan") return <VideoPlan />;
   if (path === "/dashboard/bildmaterial") return <Bildmaterial />;
   if (path === "/dashboard/prozesse" || path.startsWith("/dashboard/prozesse/")) return <Prozesse />;
+  if (path === "/dashboard/kampagnen") return <KampagnenDatenbank />;
   return <MarketingDashboard />;
 }
 
