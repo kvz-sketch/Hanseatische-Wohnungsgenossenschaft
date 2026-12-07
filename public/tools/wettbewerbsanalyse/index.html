@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Wettbewerbsanalyse &amp; Video-Contentplan · GIG · Dezember 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#141A46;--navy-900:#0C1030;--navy-600:#262C5C;--navy-500:#3B4272;--navy-300:#8A8FB2;--navy-200:#BFC2D6;--navy-100:#E3E4EE;--navy-050:#F1F2F7;
+  --gold:#DDB851;--gold-700:#A9863A;--gold-200:#F5EACB;--gold-100:#FBF6E7;
+  --coral:#F97768;--coral-600:#E85A49;--coral-100:#FDE4E0;
+  --grey-100:#F5F5F5;--grey-200:#E7E8EC;--grey-300:#D2D4DA;--grey-500:#7A7D89;
+  --text:#2A2F52;--ok:#3F8F6B;
+  --serif:"Cormorant Garamond","Times New Roman",Georgia,serif;
+  --sans:"Inter","Helvetica Neue",Arial,sans-serif;
+  --shadow:0 1px 3px rgba(20,26,70,.08),0 1px 2px rgba(20,26,70,.05);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--text);background:var(--grey-100)}
+a{color:var(--navy);text-decoration:none;border-bottom:1px solid var(--gold)}
+a:hover{color:var(--gold-700)}
+.hero{background:linear-gradient(158deg,#1B2354 0%,#141A46 55%,#0E1338 100%);color:#fff;padding:36px 40px 30px}
+.hero-inner,.wrap{max-width:1200px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.brand svg{width:44px;height:25px}
+.ns{font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:44px;line-height:1.05;margin:0 0 10px;letter-spacing:-.01em}
+.hero p.lead{max-width:780px;margin:0;color:var(--navy-200);font-size:15px}
+.meta{margin-top:16px;font-size:12px;color:var(--navy-300);letter-spacing:.08em;text-transform:uppercase}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:24px}
+.kpi{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:6px;padding:12px 14px}
+.kpi b{display:block;font-family:var(--serif);font-size:30px;font-weight:500;color:#fff;line-height:1.1}
+.kpi span{font-size:12px;color:var(--navy-200)}
+.kpi.gold b{color:var(--gold)}
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--grey-200);box-shadow:var(--shadow)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding:0 40px}
+nav a{border:0;padding:12px 10px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--navy-500);white-space:nowrap}
+nav a:hover{color:var(--navy)}
+main .wrap{padding:22px 40px 40px}
+section{background:#fff;border-radius:6px;box-shadow:var(--shadow);padding:20px 24px;margin-bottom:16px}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-700);margin:0 0 4px}
+h2{font-family:var(--serif);font-weight:500;font-size:28px;line-height:1.15;color:var(--navy);margin:0 0 8px}
+h3{font-size:13px;font-weight:600;color:var(--navy);margin:14px 0 6px;text-transform:uppercase;letter-spacing:.06em}
+p{margin:0 0 8px}
+.intro{font-size:15px;color:var(--navy);margin-bottom:12px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:var(--navy);color:#fff;font-weight:600;text-align:left;padding:7px 9px;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+td{padding:7px 9px;border-bottom:1px solid var(--grey-200);vertical-align:top}
+tr:nth-child(even) td{background:var(--navy-050)}
+td.num,th.num{text-align:right;white-space:nowrap}
+.tag{display:inline-block;font-size:11px;font-weight:600;padding:2px 7px;border-radius:10px;white-space:nowrap}
+.t-hswg{background:var(--navy-100);color:var(--navy)}
+.t-grow{background:#E2F1EA;color:#2E6B50}
+.t-invest{background:var(--gold-200);color:#6F5520}
+.t-gig{background:var(--coral-100);color:#A3392C}
+.st-on{color:var(--ok);font-weight:600}.st-off{color:var(--grey-500)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.top5{counter-reset:t;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.top5 li{counter-increment:t;background:var(--navy-050);border-top:3px solid var(--gold);border-radius:4px;padding:10px 12px;font-size:13px}
+.top5 li::before{content:counter(t);display:block;font-family:var(--serif);font-size:26px;color:var(--gold-700);line-height:1}
+.bars{margin:6px 0 4px}
+.bar{display:grid;grid-template-columns:230px 1fr 80px;align-items:center;gap:10px;margin:5px 0;font-size:13px}
+.bar .track{background:var(--grey-100);height:14px;border-radius:2px;overflow:hidden}
+.bar .fill{height:100%;background:var(--navy)}
+.bar .fill.lf{background:var(--gold)}
+.bar .v{text-align:right;font-weight:600;color:var(--navy)}
+.legend{font-size:12px;color:var(--grey-500)}
+.legend i{display:inline-block;width:10px;height:10px;margin:0 4px 0 10px;vertical-align:-1px}
+ul.tight{margin:4px 0 0;padding-left:18px}ul.tight li{margin:3px 0}
+.callout{background:var(--gold-100);border-left:3px solid var(--gold);padding:10px 14px;border-radius:0 4px 4px 0;font-size:13px;margin-top:10px}
+.note{font-size:12px;color:var(--grey-500);margin-top:8px}
+.rules{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0 12px}
+.rules div{background:var(--navy-050);border-radius:4px;padding:8px 10px;font-size:12px}
+.rules b{display:block;color:var(--navy);font-size:11px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.vid td:first-child{font-family:var(--serif);font-size:20px;font-weight:600;color:var(--navy)}
+.hook{font-style:italic}
+footer{text-align:center;font-size:11px;color:var(--grey-500);padding:0 0 30px;letter-spacing:.06em}
+@media (max-width:900px){.kpis,.top5,.rules{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}.bar{grid-template-columns:150px 1fr 60px}.hero,main .wrap{padding-left:18px;padding-right:18px}}
+@media print{nav{display:none}body{background:#fff}section{box-shadow:none;border:1px solid var(--grey-200);break-inside:avoid}}
+.dashbar{background:#0C1030;padding:8px 40px;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.dashbar a{color:#BFC2D6;border:0}.dashbar a:hover{color:#DDB851}
+@media (max-width:900px){.dashbar{padding-left:18px;padding-right:18px}}
+@media print{.dashbar{display:none}}
+</style>
+</head>
+<body>
+<div class="dashbar"><a href="/dashboard">← Marketing Dashboard</a></div>
+
+<header class="hero">
+ <div class="hero-inner">
+  <div class="brand">
+   <svg viewBox="0 0 128 72" fill="none" aria-label="GIG"><path d="M6 66 L64 8 L122 66" stroke="#DDB851" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+   <span class="ns">Gerlach Immobilien Gruppe</span>
+  </div>
+  <h1>Wettbewerbsanalyse &amp; Video-Contentplan</h1>
+  <p class="lead">Leadforms bringen Leads für 22–31 €, Website-Funnels für 163–246 €. Das Budget hängt an 1–2 Creatives pro Kampagne. Wir brauchen mehr Videos mit Kai und Tanem und eine bessere Funnel-Messung, nicht mehr Kampagnen.</p>
+  <div class="meta">GIG · Hansea Invest · Hansea Grow · HSWG &nbsp;|&nbsp; Stand 07.12.2026 &nbsp;|&nbsp; Konto GIGxHansea, letzte 90 Tage</div>
+  <div class="kpis">
+   <div class="kpi"><b>30.280 €</b><span>Ausgaben, 90 Tage</span></div>
+   <div class="kpi"><b>669</b><span>Leads, 90 Tage</span></div>
+   <div class="kpi gold"><b>24 €</b><span>Kosten pro Lead, Leadform</span></div>
+   <div class="kpi"><b>193 €</b><span>Kosten pro Lead, Website</span></div>
+  </div>
+ </div>
+</header>
+
+<nav><div class="wrap">
+ <a href="#top5">Top 5</a><a href="#wettbewerb">Wettbewerb</a><a href="#konto">Unser Konto</a><a href="#massnahmen">Maßnahmen</a><a href="#hooks">Hooks</a><a href="#organic">Organic</a><a href="#videoplan">Videoplan</a><a href="#feedback">Feedback Skripte</a>
+</div></nav>
+
+<main><div class="wrap">
+
+<section id="top5">
+ <p class="eyebrow">01 · Überblick</p>
+ <h2>Top-5-Maßnahmen</h2>
+ <ol class="top5">
+  <li>Website-Funnels erst reparieren, dann wieder Budget. Unter 2 % der Klicks werden dort zum Lead.</li>
+  <li>Lead-Qualität prüfen: Leadform-Leads mit HubSpot abgleichen (Termin, Abschluss).</li>
+  <li>4–6 neue Videos pro aktiver Kampagne. Heute tragen 1–2 Creatives 70–96 % des Budgets.</li>
+  <li>Erste 3 Sekunden stärken. Das Top-Video hat nur 2,7 % ThruPlay.</li>
+  <li>Freien Platz besetzen: Genossenschaft, echter Service, Hamburg. Die Konkurrenz wirbt fast nur mit Steuer und Rendite.</li>
+ </ol>
+</section>
+
+<section id="wettbewerb">
+ <p class="eyebrow">02 · Meta Ad Library, Stand 07.12.2026</p>
+ <h2>Wettbewerb</h2>
+ <p class="intro">Der Markt wirbt fast nur mit Steuerersparnis und Rendite. BetonGold skaliert eine einzige Steuer-Botschaft mit über 30 Varianten.</p>
+ <table>
+  <thead><tr><th>Marke</th><th>Wettbewerber</th><th>Kernbotschaft</th><th>Varianten / seit</th><th>Beispiel</th></tr></thead>
+  <tbody>
+   <tr><td><span class="tag t-hswg">HSWG</span></td><td><b>BetonGold Immobilien</b></td><td>Konkrete Steuerersparnis für gutverdienende Angestellte</td><td>30+ / 28.11.</td><td><a href="https://www.facebook.com/ads/library/?id=1158598477159169" target="_blank">Anzeige</a></td></tr>
+   <tr><td><span class="tag t-hswg">HSWG</span></td><td><b>Earlybird Immo</b></td><td>Mietrendite bis 8,5 %, Knappheit, AfA, Einkommens-Filter</td><td>24 aktiv / ab 29.10.</td><td><a href="https://www.facebook.com/ads/library/?id=1888725452158490" target="_blank">Anzeige</a></td></tr>
+   <tr><td><span class="tag t-hswg">HSWG</span></td><td><b>Pro Immo</b></td><td>Mieter und Finanzamt bezahlen deine Wohnung</td><td>ca. 9 / 26.11.</td><td><a href="https://www.facebook.com/ads/library/?id=2261407947737743" target="_blank">Anzeige</a></td></tr>
+   <tr><td><span class="tag t-hswg">HSWG</span></td><td><b>Patrick Kowalski</b></td><td>Ab 4.000 € netto früher in Rente</td><td>2 / 17.11.</td><td><a href="https://www.facebook.com/ads/library/?id=1125890620244154" target="_blank">Anzeige</a></td></tr>
+   <tr><td><span class="tag t-hswg">HSWG</span></td><td><b>Offmarket Deals, Adrimo</b></td><td>Erste vermietete Immobilie, Verwaltung abgeben</td><td>5 + 1 / ab 25.11.</td><td><a href="https://www.facebook.com/ads/library/?id=1509232771058443" target="_blank">Anzeige</a></td></tr>
+   <tr><td><span class="tag t-hswg">HSWG</span></td><td><b>Inflow Invest (Hamburg)</b></td><td>Unabhängig und datenbasiert prüfen, Vorsorge mit Plan</td><td>viele, seit Juni / 30.10.</td><td><a href="https://www.facebook.com/ads/library/?id=1880309742955192" target="_blank">Anzeige</a></td></tr>
+   <tr><td><span class="tag t-hswg">HSWG</span></td><td><b>Investquartier, Friedlhuber, Grund Immobilien</b></td><td>Steuern sparen, Abschreibung</td><td>1–4 / ab 28.10.</td><td><a href="https://www.facebook.com/ads/library/?id=28946884154921894" target="_blank">Anzeige</a></td></tr>
+   <tr><td><span class="tag t-invest">Hansea</span></td><td><b>ImmoScout24, LazyInvestors</b></td><td>Einstieg ins Immo-Investment, Altersvorsorge</td><td>6+ / ab 27.10.</td><td><a href="https://www.facebook.com/ads/library/?id=1004499722678892" target="_blank">Anzeige</a></td></tr>
+   <tr><td><span class="tag t-gig">GIG</span></td><td><b>Domicil, ACCENTRO</b></td><td>Standort-Anzeige München, Adventskalender</td><td>6 + 1 / ab 26.10.</td><td><a href="https://www.facebook.com/ads/library/?id=1382256363706439" target="_blank">Anzeige</a></td></tr>
+  </tbody>
+ </table>
+ <div class="callout"><b>Freier Platz für uns:</b> Keine aktive Anzeige läuft länger als 90 Tage, der Markt testet ständig. Niemand zeigt seinen Full-Service, niemand spricht Angestellte ab 3.000 € netto an, niemand wirbt mit einer Genossenschaft, kein Bestandshalter zeigt seinen CEO. Für Hansea Grow und Hansea Invest ist Meta fast leer.</div>
+ <p class="note">Nicht gefunden (Suche findet nur Anzeigentext): Leefinance, VON-OTTO, Babs Steger, NettoImmo, Immobilien Guru, Exporo, BERGFÜRST, Zinsbaustein, FINEXITY, WIWIN, Primus Valor, MÄHREN, GRK, OTTO WULFF, Engel &amp; Völkers. Mit Seiten-Links prüfbar. Budget und Ergebnisse der Wettbewerber zeigt die Library nicht.</p>
+</section>
+
+<section id="konto">
+ <p class="eyebrow">03 · Konto GIGxHansea, letzte 90 Tage</p>
+ <h2>Unser Konto</h2>
+ <p class="intro">30.280 € Ausgaben, 669 Leads. Die Anzeigen bekommen genug Klicks, aber auf der Website wird kaum jemand zum Lead.</p>
+ <div class="grid2">
+  <div>
+   <h3>Kosten pro Lead</h3>
+   <div class="bars">
+    <div class="bar"><span>HSWG Full Service Leadform</span><div class="track"><div class="fill lf" style="width:8.9%"></div></div><span class="v">21,88 €</span></div>
+    <div class="bar"><span>Hansea Grow (Leadform)</span><div class="track"><div class="fill lf" style="width:12.8%"></div></div><span class="v">31,44 €</span></div>
+    <div class="bar"><span>HSWG Bergedorf (Website)</span><div class="track"><div class="fill" style="width:66.3%"></div></div><span class="v">163,43 €</span></div>
+    <div class="bar"><span>HSWG Full Service (Website)</span><div class="track"><div class="fill" style="width:75.7%"></div></div><span class="v">186,63 €</span></div>
+    <div class="bar"><span>Hansea Invest (Website, 3 Kamp.)</span><div class="track"><div class="fill" style="width:93.6%"></div></div><span class="v">230,67 €</span></div>
+    <div class="bar"><span>Objekt Ads (Website)</span><div class="track"><div class="fill" style="width:95.3%"></div></div><span class="v">234,90 €</span></div>
+   </div>
+   <div class="legend"><i style="background:var(--gold)"></i>Leadform <i style="background:var(--navy)"></i>Website-Funnel</div>
+  </div>
+  <div>
+   <h3>Kampagnen</h3>
+   <table>
+    <thead><tr><th>Kampagne</th><th>Status</th><th class="num">Ausgaben</th><th class="num">Leads</th><th class="num">Klick → Lead</th></tr></thead>
+    <tbody>
+     <tr><td>HSWG Full Service Leadform</td><td class="st-on">aktiv</td><td class="num">9.936 €</td><td class="num">454</td><td class="num">16,7 %</td></tr>
+     <tr><td>Hansea Grow (Leadform)</td><td class="st-on">aktiv</td><td class="num">4.119 €</td><td class="num">131</td><td class="num">8,4 %</td></tr>
+     <tr><td>HSWG Bergedorf (Website)</td><td class="st-off">pausiert</td><td class="num">6.210 €</td><td class="num">38</td><td class="num">0,6 %</td></tr>
+     <tr><td>HSWG Full Service (Website)</td><td class="st-off">pausiert</td><td class="num">2.613 €</td><td class="num">14</td><td class="num">0,5 %</td></tr>
+     <tr><td>Hansea Invest (Website, 3)</td><td class="st-off">pausiert</td><td class="num">6.228 €</td><td class="num">27</td><td class="num">0,4 %</td></tr>
+     <tr><td>Objekt Ads (Website)</td><td class="st-off">pausiert</td><td class="num">1.174 €</td><td class="num">5</td><td class="num">1,7 %</td></tr>
+    </tbody>
+   </table>
+  </div>
+ </div>
+ <h3>Was die Zahlen sagen</h3>
+ <ul class="tight">
+  <li><b>Funnel statt Anzeige:</b> Website-Kampagnen hatten gute CTR (bis 4,7 %), aber unter 2 % der Klicks wurden Leads.</li>
+  <li><b>Lead-Qualität offen:</b> Ob 24 € wirklich besser ist als 193 €, zeigt erst der HubSpot-Abgleich.</li>
+  <li><b>Creative-Abhängigkeit:</b> „Kai &amp; Tanem 3“ trägt 70 % des Full-Service-Budgets (23,04 €/Lead), „Hansea Grow Bild 01“ 96 %.</li>
+  <li><b>Kai &amp; Tanem funktionieren</b> (18,74–23,04 €/Lead), werden aber selten zu Ende gesehen (2,7 % ThruPlay). CPM 112–214 € bei Frequenz 1,0–1,3: kleines, teures Publikum, keine Ermüdung.</li>
+  <li><b>Hansea Invest:</b> „Selbstvermieter“ war erschöpft (Frequenz 13,3). Das Hansea-Invest-Video hatte 6,9 % CTR und 30 % ThruPlay, bekam aber nur 368 €.</li>
+  <li><b>Opportunity Score 95/100.</b> Meta empfiehlt Optimierung auf qualifizierte Leads (dafür HubSpot-Stufen an Meta zurückmelden).</li>
+ </ul>
+</section>
+
+<section id="massnahmen">
+ <p class="eyebrow">04 · Umsetzung</p>
+ <h2>Maßnahmen</h2>
+ <table>
+  <thead><tr><th>#</th><th>Maßnahme</th><th>Wer</th><th>Bis</th></tr></thead>
+  <tbody>
+   <tr><td>1</td><td>Leadform-Leads mit HubSpot abgleichen (erreicht, Termin, Abschluss)</td><td>Katrin / Vertrieb</td><td>2 Wochen</td></tr>
+   <tr><td>2</td><td>HubSpot-Stufen an Meta zurückmelden, dann auf qualifizierte Leads optimieren</td><td>Katrin</td><td>4 Wochen</td></tr>
+   <tr><td>3</td><td>4–6 neue Videos pro aktiver Kampagne (siehe Videoplan)</td><td>Team / Videograf</td><td>3 Wochen</td></tr>
+   <tr><td>4</td><td>Erste 3 Sekunden neu schneiden: Zahl oder Frage sofort, Untertitel ab Frame 1</td><td>Schnitt</td><td>laufend</td></tr>
+   <tr><td>5</td><td>1–2 Qualifizierungsfragen ins Leadform (Nettoeinkommen, Zeitpunkt)</td><td>Katrin</td><td>1 Woche</td></tr>
+   <tr><td>6</td><td>Website-Funnels erst nach Überarbeitung wieder starten: kurz, Rechenbeispiel oben, direktes Formular</td><td>Katrin / Design</td><td>vor nächstem Test</td></tr>
+   <tr><td>7</td><td>Hansea Invest mit Video-Ansatz als Leadform neu starten</td><td>Katrin</td><td>nach Maßnahme 1</td></tr>
+   <tr><td>8</td><td>Eine Kampagne pro Marke, breites Publikum, Creatives als Testvariable</td><td>Katrin</td><td>laufend</td></tr>
+  </tbody>
+ </table>
+</section>
+
+<section id="hooks">
+ <p class="eyebrow">05 · Creative</p>
+ <h2>Hook-Ideen</h2>
+ <p class="note" style="margin-top:0">Zahlen in [ ] vor dem Dreh mit geprüften Werten füllen.</p>
+ <div class="grid2">
+  <table>
+   <thead><tr><th>Nr</th><th>Marke</th><th>Hook (gesprochen)</th></tr></thead>
+   <tbody>
+    <tr><td>H1</td><td><span class="tag t-hswg">HSWG</span></td><td class="hook">„Du verdienst über 3.000 € netto? Ich rechne dir vor, was eine vermietete Wohnung dich im Monat wirklich kostet.“</td></tr>
+    <tr><td>H2</td><td><span class="tag t-hswg">HSWG</span></td><td class="hook">„Heizung kaputt, 2 Uhr nachts. Wer wird angerufen? Nicht du.“</td></tr>
+    <tr><td>H3</td><td><span class="tag t-hswg">HSWG</span></td><td class="hook">„Das ist keine Prestigeadresse. Und genau deshalb rechnet sie sich.“</td></tr>
+    <tr><td>H4</td><td><span class="tag t-hswg">HSWG</span></td><td class="hook">Tanem: „Kai, wie viel muss ich wirklich jeden Monat zuzahlen?“ Kai: „Zeig ich dir.“</td></tr>
+    <tr><td>H5</td><td><span class="tag t-hswg">HSWG</span></td><td class="hook">„Schulden sind nicht gleich Schulden.“ (Gewinner, 3 neue Einstiege)</td></tr>
+    <tr><td>H6</td><td><span class="tag t-hswg">HSWG</span></td><td class="hook">„Mieter zieht aus. Was jetzt? Ich zeig dir die nächsten 14 Tage.“</td></tr>
+    <tr><td>H7</td><td><span class="tag t-hswg">HSWG</span></td><td class="hook">„Drei Fragen, die du vor dem Kauf einer Kapitalanlage stellen musst.“</td></tr>
+    <tr><td>H8</td><td><span class="tag t-hswg">HSWG</span></td><td class="hook">„Deine Renteninformation sagt [X] €. Reicht dir das?“</td></tr>
+    <tr><td>G1</td><td><span class="tag t-grow">Grow</span></td><td class="hook">„100 € im Monat. Ausgeben, sparen oder an Wohnungen beteiligen?“</td></tr>
+   </tbody>
+  </table>
+  <table>
+   <thead><tr><th>Nr</th><th>Marke</th><th>Hook (gesprochen)</th></tr></thead>
+   <tbody>
+    <tr><td>G2</td><td><span class="tag t-grow">Grow</span></td><td class="hook">„Du musst keine Wohnung kaufen, um an Wohnungen beteiligt zu sein.“</td></tr>
+    <tr><td>G3</td><td><span class="tag t-grow">Grow</span></td><td class="hook">„Was ist eigentlich eine Genossenschaft? 30 Sekunden.“</td></tr>
+    <tr><td>G4</td><td><span class="tag t-grow">Grow</span></td><td class="hook">„Tagesgeld, ETF, Genossenschaftsanteil: Wo ist der Unterschied?“ (nur geprüft)</td></tr>
+    <tr><td>I1</td><td><span class="tag t-invest">Invest</span></td><td class="hook">„Das ist ein Haus, an dem unsere Mitglieder beteiligt sind.“</td></tr>
+    <tr><td>I2</td><td><span class="tag t-invest">Invest</span></td><td class="hook">„In echte Immobilien investieren, ohne Vermieter zu sein.“</td></tr>
+    <tr><td>I3</td><td><span class="tag t-invest">Invest</span></td><td class="hook">„Ab 10.000 € an Hamburger Wohnungen beteiligt. Was heißt das konkret?“</td></tr>
+    <tr><td>C1</td><td><span class="tag t-gig">GIG</span></td><td class="hook">„Dieses Haus haben wir im [Monat] gekauft. So sieht es heute aus.“</td></tr>
+    <tr><td>C2</td><td><span class="tag t-gig">GIG</span></td><td class="hook">„Warum wir keine Prestigeadressen kaufen.“</td></tr>
+    <tr><td>C3</td><td><span class="tag t-gig">GIG</span></td><td class="hook">„Was ein Bestandshalter im nächsten Jahr anders machen muss.“</td></tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<section id="organic">
+ <p class="eyebrow">06 · Organischer Feed</p>
+ <h2>Organic-Serien</h2>
+ <p class="intro">3 Posts pro Woche und Marke, davon 2 Videos. Gute Posts gehen als Anzeige in den Test.</p>
+ <table>
+  <thead><tr><th>Serie</th><th>Inhalt</th><th>Marke</th><th>Rhythmus</th></tr></thead>
+  <tbody>
+   <tr><td><b>Kai rechnet</b></td><td>Eine echte Wohnung durchgerechnet</td><td><span class="tag t-hswg">HSWG</span></td><td>wöchentlich</td></tr>
+   <tr><td><b>Frag Tanem</b></td><td>Echte Frage aus Kommentaren oder Leads</td><td><span class="tag t-hswg">HSWG</span> <span class="tag t-grow">Grow</span></td><td>wöchentlich</td></tr>
+   <tr><td><b>Ein Tag in der Verwaltung</b></td><td>Hausmeister, Mieterwechsel, Handwerker</td><td><span class="tag t-hswg">HSWG</span></td><td>14-tägig</td></tr>
+   <tr><td><b>Mythos oder Wahrheit</b></td><td>Ein Vorurteil ehrlich beantwortet</td><td><span class="tag t-hswg">HSWG</span></td><td>14-tägig</td></tr>
+   <tr><td><b>Genossenschaft erklärt</b></td><td>Ein Begriff pro Karussell</td><td><span class="tag t-grow">Grow</span> <span class="tag t-invest">Invest</span></td><td>14-tägig</td></tr>
+   <tr><td><b>Vorher / Nachher</b></td><td>Sanierte Wohnung, gleicher Blickwinkel</td><td><span class="tag t-gig">GIG</span></td><td>14-tägig</td></tr>
+   <tr><td><b>Stephan erklärt</b></td><td>Marktkommentar in 60 Sek.</td><td><span class="tag t-gig">GIG</span></td><td>wöchentlich</td></tr>
+   <tr><td><b>Team und Meilensteine</b></td><td>Mitarbeiterporträts, Ankauf, Fertigstellung</td><td><span class="tag t-gig">GIG</span></td><td>monatlich / bei Anlass</td></tr>
+  </tbody>
+ </table>
+</section>
+
+<section id="videoplan">
+ <p class="eyebrow">07 · Produktion</p>
+ <h2>Videoplan &amp; Shooting-Briefings</h2>
+ <p class="intro">11 Videos, jedes mit 3 Hook-Varianten gedreht (gleicher Hauptteil): rund 33 Anzeigen. Jede Zeile füllt das Shooting-Briefing-Formular.</p>
+ <div class="rules">
+  <div><b>Crew &amp; Equipment</b>1 Videograf + 1 Ton. 4K-Kamera oder iPhone ab 15 Pro, 2 Ansteckmikros, LED, Stativ, Gimbal</div>
+  <div><b>Formate</b>9:16 und 4:5, GIG zusätzlich 16:9</div>
+  <div><b>Deadline</b>HSWG und V7: Dreh KW 51, Freigabe 18.12.2026. Rest Januar 2027</div>
+  <div><b>Regeln</b>Gesicht oder Zahl in Sek. 1, Untertitel ab Frame 1, CTA gesprochen + eingeblendet, keine Lage-Superlative, Zahlen freigegeben, Risikohinweis bei Grow / Invest</div>
+ </div>
+ <table class="vid">
+  <thead><tr><th>Nr</th><th>Marke · Ziel · Kernbotschaft</th><th>Talent · Ort</th><th>Hooks (A / B / C)</th><th>Ablauf · CTA</th><th>Links</th></tr></thead>
+  <tbody>
+   <tr><td>V1</td><td><span class="tag t-hswg">HSWG</span> Leads Rechenbeispiel. Ab 3.000 € netto trägt sich eine vermietete Wohnung</td><td>Kai · Büro mit Whiteboard</td><td>H1 / H8 / H5</td><td>Kai schreibt 4 Zahlen: Miete, Rate, Kosten, Steuer. Ergebnis einkreisen. CTA „Rechenbeispiel anfordern“</td><td><a href="https://www.facebook.com/ads/library/?id=1474139744086280" target="_blank">Gewinner</a>, <a href="https://www.facebook.com/ads/library/?id=1158598477159169" target="_blank">BetonGold</a></td></tr>
+   <tr><td>V2</td><td><span class="tag t-hswg">HSWG</span> Aufmerksamkeit. Der Mieter ruft uns an, nicht dich</td><td>Tanem + Hausmeister · Wohnung / Heizungskeller</td><td>H2 / „Wer wird angerufen?“ / „Der Anruf, den du nie bekommst“</td><td>Handy klingelt nachts, Hausmeister repariert (schnelle Schnitte). CTA „Full-Service-Infos anfordern“</td><td><a href="https://www.facebook.com/ads/library/?id=1509232771058443" target="_blank">Offmarket</a></td></tr>
+   <tr><td>V3</td><td><span class="tag t-hswg">HSWG</span> Vertrauen. Keine Prestigeadresse, aber echte Zahlen</td><td>Kai · vor einem Objekt</td><td>H3 / „Prestige oder Miete?“ / „Keine Bestlage. Echte Zahlen.“</td><td>Gang zum Haus, 3 Zahlen der Wohnung, Grundriss. CTA „Zahlen dieser Wohnung anfordern“</td><td><a href="https://www.facebook.com/ads/library/?id=1446090573645040" target="_blank">Grund Immobilien</a></td></tr>
+   <tr><td>V4</td><td><span class="tag t-hswg">HSWG</span> Leads mit Termin-Absicht. Zuzahlung kleiner als gedacht</td><td>Kai + Tanem · Büro</td><td>H4 / „Wer kümmert sich um den Mieter?“ / „Ist das zu teuer für mich?“</td><td>Dialog, Kai rechnet, Nachfrage zum Auszug. CTA „Kostenloses Erstgespräch“</td><td><a href="https://www.facebook.com/ads/library/?id=1148989091453436" target="_blank">Vermieterarbeit nein</a></td></tr>
+   <tr><td>V5</td><td><span class="tag t-hswg">HSWG</span> Gewinner verlängern. Gute vs. schlechte Schulden</td><td>Kai + Tanem · Original-Location</td><td>Autoschlüssel „schlechte Schulden“ / „Ich will keine Schulden“ / Texttafel</td><td>Nur neue erste 3–5 Sek., danach Originalvideo. CTA wie Original</td><td><a href="https://www.facebook.com/ads/library/?id=1474139744086280" target="_blank">Original</a></td></tr>
+   <tr><td>V6</td><td><span class="tag t-hswg">HSWG</span> Full-Service zeigen. Auszug, Renovierung, Neuvermietung</td><td>Tanem + Verwaltung · Wohnung im Mieterwechsel</td><td>H6 / „Tag 1“-Einblendung / „Was, wenn deine Wohnung leer steht?“</td><td>Zeitraffer Tag 1 bis 14 mit echten Zeiten. CTA „Full-Service-Infos anfordern“</td><td><a href="https://www.facebook.com/ads/library/?id=2007499613251073" target="_blank">Adrimo</a></td></tr>
+   <tr><td>V7</td><td><span class="tag t-grow">Grow</span> Leads. Ab 100 €/Monat beteiligt</td><td>Dane oder Tanem · Wohnhaus / Alltag</td><td>G1 / G2 / drei Gläser</td><td>Max. 15 Sek. Erklärung, Schnitt aufs Haus. CTA „Hansea Grow kennenlernen“</td><td><a href="https://www.facebook.com/ads/library/?id=2932213437157714" target="_blank">Gewinnerbild</a></td></tr>
+   <tr><td>V8</td><td><span class="tag t-grow">Grow</span> Verstehen. Genossenschaft in 3 Schritten</td><td>Dane oder Tanem · Büro</td><td>G3 / „Klingt alt, ist es nicht“ / „Viele Anteile, ein Bestand“</td><td>3 Grafik-Schritte. CTA „Infos anfordern“</td><td><a href="https://www.facebook.com/ads/library/?id=2486528348503999" target="_blank">LazyInvestors</a></td></tr>
+   <tr><td>V9</td><td><span class="tag t-invest">Invest</span> Neustart. Ab 10.000 € beteiligt, ohne Vermieter zu sein</td><td>Kai · Objekt Hamburg</td><td>I1 / I2 / I3</td><td>Treppenhaus, Wohnung, 3 Fakten. CTA „Unterlagen anfordern“</td><td><a href="https://www.facebook.com/ads/library/?id=1880309742955192" target="_blank">Inflow</a></td></tr>
+   <tr><td>V10</td><td><span class="tag t-gig">GIG</span> Marke. Wir machen aus Häusern gute Wohnungen</td><td>ohne Talent oder Stephan · Sanierungsobjekt</td><td>C1 / „Vorher.“ / „Aufwändigste Sanierung des Jahres“</td><td>4–6 Vorher-Nachher-Paare, gleiche Stativposition. CTA „Folgen“</td><td><a href="https://www.facebook.com/ads/library/?id=1382256363706439" target="_blank">Domicil</a></td></tr>
+   <tr><td>V11</td><td><span class="tag t-gig">GIG</span> Personenmarke. Wo die Zahlen stimmen, nicht wo die Adresse glänzt</td><td>Stephan Gerlach · Büro / Objekt</td><td>C2 / „Beste Adresse, schlechteste Investition“ / C3</td><td>3 Gründe frei gesprochen, B-Roll. CTA „Folgen“</td><td><a href="https://www.facebook.com/ads/library/?id=1731505395260739" target="_blank">ACCENTRO</a></td></tr>
+  </tbody>
+ </table>
+ <p class="note">Für die Entscheidungsstufe fehlt ein Kunden-Testimonial. Sobald ein Mitglied oder Käufer vor die Kamera geht, kommt es dazu.<br>
+ <b>Formularfelder:</b> Projekt / Marke · Ziel des Videos · Kernbotschaft · Zielgruppe · Location / Adresse · Ansprechpartner vor Ort · Crew · Darsteller / Talent · Shotlist / Szenen (Hook A, B, C · Hauptteil · CTA · B-Roll) · Equipment · Formate · Deadline Schnitt / Freigabe · Notizen · Links</p>
+</section>
+
+<section id="feedback">
+ <p class="eyebrow">08 · Neue Hansea-Invest-Videos (Skript, noch nicht online)</p>
+ <h2>Feedback zu den Skripten</h2>
+ <p class="intro">Inhaltlich und rechtlich sauber, für Anzeigen aber zu lang und ohne CTA.</p>
+ <div class="grid2">
+  <div>
+   <h3>Stärken</h3>
+   <ul class="tight">
+    <li><b>Video 4:</b> sofort „7 %“, immer mit „vorgesehen, nicht garantiert“.</li>
+    <li><b>Video 3:</b> vier Karten im Bild, funktioniert ohne Ton.</li>
+    <li><b>Video 2:</b> Arzt-Blickwinkel, im Markt einzigartig.</li>
+   </ul>
+  </div>
+  <div>
+   <h3>Änderungen für Anzeigen</h3>
+   <ul class="tight">
+    <li>20–30-Sek.-Schnitte zusätzlich zu den 60–80-Sek.-Fassungen.</li>
+    <li>Video 1: schärferer erster Satz, z. B. „Immobilien ja. Vermieter sein nein.“</li>
+    <li>Klarer CTA „Unterlagen anfordern“ vor der 8-Sek.-Schlusskarte. Kein Verweis auf „nächste Videos“.</li>
+    <li>Mit Legal klären, welche Risikohinweise gesprochen sein müssen (heute ca. ein Viertel der Laufzeit).</li>
+   </ul>
+  </div>
+ </div>
+ <p class="note">Offen: Prüfung der 6 Videodateien (über 10 MB, bitte im Chat hochladen oder als 540p-Versionen in Drive ablegen).</p>
+</section>
+
+</div></main>
+<footer>Gerlach Immobilien Gruppe · Interne Auswertung · Stand 07.12.2026 · Quellen: Meta Ads (Konto GIGxHansea), Meta Ad Library</footer>
+</body>
+</html>
