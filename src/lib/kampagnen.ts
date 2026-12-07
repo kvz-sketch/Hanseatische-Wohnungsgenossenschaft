@@ -1,9 +1,8 @@
 import { useCallback, useEffect, useState } from "react";
 
 // Kampagnen-Datenbank: every campaign idea and every open piece of campaign
-// work, stored by /api/kampagnen.php. Viewing is open; editing needs the same
-// team password as the Videoplan and Prozesse, remembered under the same
-// browser key so one unlock covers all three pages.
+// work, stored by /api/kampagnen.php. Anyone can view and edit (no password);
+// the name typed in is stored as author of each change.
 
 export type Status = "idee" | "geplant" | "in_arbeit" | "freigabe" | "live" | "erledigt" | "verworfen";
 export type Priority = "hoch" | "mittel" | "niedrig";
@@ -163,10 +162,8 @@ export const fmtEuro = (n: number) => n.toLocaleString("de-DE", { style: "curren
 // ---------- API ----------
 
 const API = "/api/kampagnen.php";
-const PASS_KEY = "gig-videoplan-pass";
 const NAME_KEY = "gig-videoplan-name";
 
-export class LockedError extends Error {}
 /** Save rejected because a colleague saved first; carries their version. */
 export class ConflictError extends Error {
   entry: Entry;
@@ -176,72 +173,26 @@ export class ConflictError extends Error {
   }
 }
 
-const listeners = new Set<(p: string) => void>();
-let editPassword = (() => {
-  try {
-    return localStorage.getItem(PASS_KEY) ?? "";
-  } catch {
-    return "";
-  }
-})();
-
-function setEditPassword(next: string) {
-  editPassword = next;
-  try {
-    if (next) localStorage.setItem(PASS_KEY, next);
-    else localStorage.removeItem(PASS_KEY);
-  } catch {
-    // Not remembered: the visitor unlocks again next time.
-  }
-  listeners.forEach((l) => l(next));
-}
-
-async function call<T>(body?: unknown, password?: string): Promise<T> {
-  const headers: Record<string, string> = {};
-  if (body) headers["Content-Type"] = "application/json";
-  if (password) headers["X-Edit-Password"] = password;
+async function call<T>(body?: unknown): Promise<T> {
   const res = await fetch(API, {
     method: body ? "POST" : "GET",
-    headers,
+    headers: body ? { "Content-Type": "application/json" } : {},
     body: body ? JSON.stringify(body) : undefined,
     cache: "no-store",
   });
   const data = await res.json().catch(() => ({ error: "Server nicht erreichbar." }));
-  if (res.status === 403) {
-    if (password && password === editPassword) setEditPassword("");
-    throw new LockedError(data.error ?? "Zum Bearbeiten bitte das Team-Passwort eingeben.");
-  }
   if (res.status === 409 && data.entry) throw new ConflictError(data.error, data.entry as Entry);
   if (!res.ok || data.error) throw new Error(data.error ?? `Fehler ${res.status}`);
   return data as T;
 }
 
-const edit = <T,>(body: unknown) => call<T>(body, editPassword);
-
 export const api = {
-  list: () => call<{ entries: Entry[]; editingConfigured: boolean }>(),
-  create: (entry: EntryContent, author: string) => edit<{ entry: Entry }>({ action: "create", entry, author }),
+  list: () => call<{ entries: Entry[] }>(),
+  create: (entry: EntryContent, author: string) => call<{ entry: Entry }>({ action: "create", entry, author }),
   save: (id: string, version: number, entry: EntryContent, author: string) =>
-    edit<{ entry: Entry }>({ action: "save", id, version, entry, author }),
-  remove: (id: string, author: string) => edit<{ ok: true }>({ action: "delete", id, author }),
+    call<{ entry: Entry }>({ action: "save", id, version, entry, author }),
+  remove: (id: string, author: string) => call<{ ok: true }>({ action: "delete", id, author }),
 };
-
-/** Whether this browser holds the team password, plus unlock/lock actions. */
-export function useEditAccess() {
-  const [pass, setPass] = useState(editPassword);
-  useEffect(() => {
-    listeners.add(setPass);
-    return () => {
-      listeners.delete(setPass);
-    };
-  }, []);
-  const unlock = useCallback(async (password: string) => {
-    await call({ action: "unlock" }, password);
-    setEditPassword(password);
-  }, []);
-  const lock = useCallback(() => setEditPassword(""), []);
-  return { canEdit: pass !== "", unlock, lock };
-}
 
 /** The visitor's name (shared with the Videoplan), used as author of changes. */
 const nameListeners = new Set<(n: string) => void>();

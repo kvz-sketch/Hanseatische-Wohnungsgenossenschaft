@@ -5,7 +5,6 @@ import {
   BRAND_SUGGESTIONS,
   CHANNEL_SUGGESTIONS,
   ConflictError,
-  LockedError,
   OPEN_STATUSES,
   PRIORITIES,
   STATUSES,
@@ -20,7 +19,6 @@ import {
   priorityMeta,
   statusMeta,
   useAuthorName,
-  useEditAccess,
   type Entry,
   type EntryContent,
   type Priority,
@@ -29,7 +27,7 @@ import {
 
 // Kampagnen-Datenbank (/dashboard/kampagnen): every campaign idea and every
 // open piece of campaign work in one place, as a status board or a list.
-// Anyone can view; adding and editing needs the team password.
+// Anyone can view and edit; the name typed in is saved with every change.
 
 const inputCls =
   "w-full rounded-md border border-navy/15 bg-white px-3 py-2 text-[13px] text-navy placeholder:text-fog focus:border-navy focus:outline-none";
@@ -51,74 +49,27 @@ function Header() {
   );
 }
 
-/** Team password field, or the "editing unlocked" state with the author's name. */
-function EditBar({ hint }: { hint?: string | null }) {
-  const { canEdit, unlock, lock } = useEditAccess();
+/** Name field: every change is saved with this name. Anyone can edit. */
+function NameBar({ highlight }: { highlight: boolean }) {
   const [author, setAuthor] = useAuthorName();
-  const [password, setPassword] = useState("");
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
-  if (canEdit) {
-    return (
-      <div className="flex flex-wrap items-center gap-3 rounded-md border border-[#1f8a5a]/25 bg-[#1f8a5a]/[0.07] px-4 py-2.5">
-        <span className="text-[12.5px] font-semibold text-[#1f6a46]">🔓 Bearbeitungsmodus</span>
-        <label className="flex items-center gap-2 text-[12px] text-ink">
-          Dein Name
-          <input
-            value={author}
-            onChange={(e) => setAuthor(e.target.value)}
-            placeholder="für die Änderungshistorie"
-            maxLength={80}
-            className="w-44 rounded-md border border-navy/15 bg-white px-2.5 py-1 text-[12.5px] text-navy placeholder:text-fog focus:border-navy focus:outline-none"
-          />
-        </label>
-        <button type="button" onClick={lock} className="ml-auto text-[11px] font-bold uppercase tracking-[0.06em] text-muted hover:text-navy">
-          Sperren
-        </button>
-      </div>
-    );
-  }
-  const submit = async (e: FormEvent) => {
-    e.preventDefault();
-    if (!password) return;
-    setBusy(true);
-    setError(null);
-    try {
-      await unlock(password);
-      setPassword("");
-    } catch (err) {
-      setError((err as Error).message);
-    } finally {
-      setBusy(false);
-    }
-  };
   return (
-    <form
-      onSubmit={submit}
-      className={`flex flex-wrap items-center gap-3 rounded-md border px-4 py-2.5 ${hint ? "border-koralle/40 bg-koralle/[0.07]" : "border-navy/10 bg-white"}`}
+    <div
+      className={`flex flex-wrap items-center gap-3 rounded-md border px-4 py-2.5 ${
+        highlight && !author.trim() ? "border-koralle/40 bg-koralle/[0.07]" : "border-navy/10 bg-white"
+      }`}
     >
-      <span className="flex-1 basis-[240px] text-[12.5px] text-ink">
-        <span className="font-bold text-navy">🔒 Ansichtsmodus.</span>{" "}
-        {hint ?? "Ansehen kann jede:r. Zum Eintragen und Bearbeiten das Team-Passwort eingeben (dasselbe wie im Videoplan)."}
-      </span>
-      <input
-        type="password"
-        autoComplete="current-password"
-        value={password}
-        onChange={(e) => setPassword(e.target.value)}
-        placeholder="Team-Passwort"
-        className="w-44 rounded-md border border-navy/15 px-3 py-1.5 text-[12.5px] text-navy placeholder:text-fog focus:border-navy focus:outline-none"
-      />
-      <button
-        type="submit"
-        disabled={busy || !password}
-        className="rounded-md bg-navy px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.06em] text-white hover:bg-navy-light disabled:opacity-50"
-      >
-        {busy ? "Prüft …" : "Entsperren"}
-      </button>
-      {error && <span className="w-full text-[11.5px] font-semibold text-[#b8402f]">{error}</span>}
-    </form>
+      <label className="flex items-center gap-2 text-[12.5px] font-semibold text-navy">
+        Dein Name
+        <input
+          value={author}
+          onChange={(e) => setAuthor(e.target.value)}
+          placeholder="z. B. Katrin"
+          maxLength={80}
+          className="w-48 rounded-md border border-navy/15 bg-white px-2.5 py-1 text-[12.5px] font-normal text-navy placeholder:text-fog focus:border-navy focus:outline-none"
+        />
+      </label>
+      <span className="text-[12px] text-muted">Jede:r kann hier eintragen und bearbeiten. Dein Name wird bei jeder Änderung gespeichert.</span>
+    </div>
   );
 }
 
@@ -234,14 +185,13 @@ function EntryDialog({
   onSaved: (e: Entry) => void;
   onDeleted: (id: string) => void;
 }) {
-  const { canEdit } = useEditAccess();
   const [author] = useAuthorName();
   const [form, setForm] = useState<EntryContent>(initial);
   const [base, setBase] = useState<Entry | null>(entry);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [newTask, setNewTask] = useState("");
-  const readOnly = !canEdit;
+  const readOnly = false;
 
   const set = <K extends keyof EntryContent>(key: K, value: EntryContent[K]) => setForm((f) => ({ ...f, [key]: value }));
 
@@ -537,11 +487,6 @@ function EntryDialog({
           </p>
         )}
         {error && <p className="mx-6 mt-3 rounded-md bg-koralle/10 px-3 py-2 text-[12.5px] font-semibold text-[#b8402f]">{error}</p>}
-        {readOnly && (
-          <p className="mx-6 mt-3 rounded-md bg-navy/[0.05] px-3 py-2 text-[12.5px] text-ink">
-            Nur Ansicht. Zum Bearbeiten oben auf der Seite das Team-Passwort eingeben.
-          </p>
-        )}
 
         <div className="mt-4 flex items-center gap-3 border-t border-navy/8 px-6 py-4">
           {base && !readOnly && (
@@ -635,6 +580,8 @@ function QuickAdd({ status, onAdd }: { status: Status; onAdd: (title: string, st
     try {
       await onAdd(title.trim(), status);
       setTitle("");
+    } catch {
+      // The page shows why (missing name, server error); the title stays in the field.
     } finally {
       setBusy(false);
     }
@@ -692,7 +639,7 @@ function BoardView({
                 setDragId(null);
                 if (id) onMove(id, sid);
               }}
-              className={`flex w-[290px] shrink-0 flex-col rounded-lg p-2.5 transition-colors ${over === sid ? "ring-2 ring-navy/30" : ""}`}
+              className={`flex w-[250px] shrink-0 flex-col rounded-lg p-2.5 transition-colors ${over === sid ? "ring-2 ring-navy/30" : ""}`}
               style={{ background: s.soft }}
             >
               <div className="mb-2.5 flex items-center justify-between px-1">
@@ -859,12 +806,12 @@ const scopeStatuses = (scope: Scope): Status[] => {
 };
 
 export function KampagnenDatenbank() {
-  const { canEdit } = useEditAccess();
+  const canEdit = true;
   const [author] = useAuthorName();
   const [entries, setEntries] = useState<Entry[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
-  const [hint, setHint] = useState<string | null>(null);
+  const [nameHint, setNameHint] = useState(false);
   const [dialog, setDialog] = useState<Dialog>(null);
   const [view, setView] = useState<"board" | "liste">(() => (localStorage.getItem("gig-kdb-view") === "liste" ? "liste" : "board"));
   const [scope, setScope] = useState<Scope>("alle");
@@ -938,32 +885,36 @@ export function KampagnenDatenbank() {
     [all],
   );
 
-  const needEdit = (msg: string) => {
-    setHint(msg);
+  /** Asks for a name once before the first change, so the history shows who did it. */
+  const needName = () => {
+    if (author.trim()) return false;
+    setNameHint(true);
+    setNotice("Bitte oben kurz deinen Namen eintragen, damit sichtbar ist, wer was geändert hat.");
     window.scrollTo({ top: 0, behavior: "smooth" });
+    return true;
   };
 
   const upsert = (e: Entry) => setEntries((xs) => [e, ...(xs ?? []).filter((x) => x.id !== e.id)]);
 
   const openNew = (status: Status = "idee") => {
-    if (!canEdit) return needEdit("Zum Eintragen bitte zuerst das Team-Passwort eingeben.");
+    if (needName()) return;
     setDialog({ entry: null, initial: emptyEntry(status) });
   };
 
   const quickAdd = async (title: string, status: Status) => {
+    if (needName()) throw new Error("name missing");
     try {
       const { entry } = await api.create({ ...emptyEntry(status), title }, author);
       upsert(entry);
     } catch (err) {
-      if (err instanceof LockedError) needEdit(err.message);
-      else setNotice((err as Error).message);
+      setNotice((err as Error).message);
       throw err;
     }
   };
 
   const move = async (id: string, status: Status) => {
     const e = all.find((x) => x.id === id);
-    if (!e || e.status === status) return;
+    if (!e || e.status === status || needName()) return;
     setEntries((xs) => (xs ?? []).map((x) => (x.id === id ? { ...x, status } : x)));
     try {
       const { entry } = await api.save(e.id, e.version, { ...contentOf(e), status }, author);
@@ -975,8 +926,7 @@ export function KampagnenDatenbank() {
         setNotice(`„${e.title}“ wurde inzwischen von ${err.entry.updatedBy || "jemand anderem"} geändert. Die aktuelle Version wird angezeigt, bitte noch einmal verschieben.`);
       } else {
         setEntries((xs) => (xs ?? []).map((x) => (x.id === id ? e : x)));
-        if (err instanceof LockedError) needEdit(err.message);
-        else setNotice((err as Error).message);
+        setNotice((err as Error).message);
       }
     }
   };
@@ -1009,7 +959,7 @@ export function KampagnenDatenbank() {
 
       <section className="px-5 py-8 sm:px-8 lg:px-11">
         <div className="mx-auto max-w-[1600px]">
-          <EditBar hint={hint} />
+          <NameBar highlight={nameHint} />
 
           <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
             {(
