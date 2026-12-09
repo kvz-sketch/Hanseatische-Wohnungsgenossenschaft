@@ -30,9 +30,8 @@ Runs on the same Hostinger site as the other lead-magnet pages
   redirects `exposees.…/mehrfamilienhaus/` to it
 - DNS (netcup): `A mehrfamilienhaus → 72.60.86.52`, like `120wohnungen`
 
-Open item: create a HubSpot form for this whitepaper (fields: email,
-firstname, lastname, phone) and put its ID into `FORM_ID` in `index.html`.
-Until then the form shows "Das Formular wird gerade eingerichtet".
+Leads go to the HubSpot form `2d88fb9c-aef4-4562-9ab4-ba4dce761023` (portal
+19607021), submitted through the Forms API (`FORM_ID` in `index.html`).
 
 The whitepaper is unlocked with the browser storage key
 `kav_whitepaper_eigentuemer`; this is a convenience gate, not access control
