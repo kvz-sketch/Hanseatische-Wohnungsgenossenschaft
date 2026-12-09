@@ -14,12 +14,11 @@
 //   POST kampagnen.php {action:"create", entry, author}
 //                      {action:"save",   id, version, entry, author}
 //                      {action:"delete", id, author}             (soft delete, logged)
-//                      {action:"unlock"}                         (checks the edit password)
 //
-// Viewing is open to every visitor; every POST needs the team edit password
-// in the X-Edit-Password header. It is the same password as the Videoplan:
-// this file only READS the bcrypt hash from the Videoplan's data folder and
-// never writes there. With no password configured, editing is refused.
+// Viewing and editing are open to every visitor (no password, by request of
+// the marketing team). Writes are rate-limited per IP, every write is logged
+// with its before/after state and the author name the visitor typed in, and
+// deletes are soft, so any change can be traced and undone from the log.
 //
 // "save" replaces the whole entry and must name the version it was based on;
 // if a colleague saved in between, it answers 409 with the newer entry
@@ -38,8 +37,6 @@ const MAX_ENTRIES = 5000;
 const MAX_LINKS = 20;
 const MAX_TASKS = 50;
 const MAX_WRITES_PER_MINUTE = 120;
-const MAX_FAILED_UNLOCKS = 10;
-const FAILED_UNLOCK_WINDOW = 900;
 
 function fail(int $code, string $message, array $extra = []): void
 {
@@ -84,26 +81,6 @@ function dataDir(): string
     return $dir = $inside;
 }
 
-/** bcrypt hash of the team password, read from the Videoplan's data folder (read-only). */
-function editPasswordHash(): ?string
-{
-    $candidates = [];
-    $override = getenv('VIDEOPLAN_DATA_DIR');
-    if ($override) $candidates[] = $override;
-    $domains = domainsDir();
-    if ($domains !== null) $candidates[] = dirname($domains) . '/videoplan-data';
-    $candidates[] = dirname(__DIR__, 2) . '/videoplan-data';
-    $candidates[] = __DIR__ . '/.data';
-    foreach ($candidates as $c) {
-        $file = $c . '/edit-password.hash';
-        if (is_file($file)) {
-            $hash = trim((string) file_get_contents($file));
-            if ($hash !== '') return $hash;
-        }
-    }
-    return null;
-}
-
 function db(): PDO
 {
     static $pdo = null;
@@ -134,7 +111,6 @@ function db(): PDO
         after_json TEXT
     )');
     $pdo->exec('CREATE TABLE IF NOT EXISTS writes (ip_hash TEXT NOT NULL, at INTEGER NOT NULL)');
-    $pdo->exec('CREATE TABLE IF NOT EXISTS auth_failures (ip_hash TEXT NOT NULL, at INTEGER NOT NULL)');
     return $pdo;
 }
 
@@ -289,28 +265,6 @@ function ipHash(): string
     return hash('sha256', ($_SERVER['REMOTE_ADDR'] ?? '') . '|kampagnen');
 }
 
-function requireEditor(): void
-{
-    $hash = editPasswordHash();
-    if ($hash === null) {
-        fail(503, 'Bearbeiten ist noch nicht eingerichtet (kein Team-Passwort hinterlegt).');
-    }
-    $pdo = db();
-    $pdo->prepare('DELETE FROM auth_failures WHERE at < ?')->execute([time() - FAILED_UNLOCK_WINDOW]);
-    $st = $pdo->prepare('SELECT COUNT(*) FROM auth_failures WHERE ip_hash = ?');
-    $st->execute([ipHash()]);
-    if ((int) $st->fetchColumn() >= MAX_FAILED_UNLOCKS) {
-        fail(429, 'Zu viele falsche Passwörter. Bitte in 15 Minuten erneut versuchen.');
-    }
-    $given = (string) ($_SERVER['HTTP_X_EDIT_PASSWORD'] ?? '');
-    if ($given === '' || !password_verify($given, $hash)) {
-        if ($given !== '') {
-            $pdo->prepare('INSERT INTO auth_failures (ip_hash, at) VALUES (?, ?)')->execute([ipHash(), time()]);
-        }
-        fail(403, $given === '' ? 'Zum Bearbeiten bitte das Team-Passwort eingeben.' : 'Falsches Passwort.');
-    }
-}
-
 function rateLimit(): void
 {
     $ip = ipHash();
@@ -335,12 +289,12 @@ try {
                 'ok' => true,
                 'php' => PHP_VERSION,
                 'storage' => str_ends_with($dir, '/.data-kampagnen') ? 'api/.data-kampagnen' : 'account-shared',
-                'editingConfigured' => editPasswordHash() !== null,
+                'editingConfigured' => true,
             ]);
             exit;
         }
         $rows = db()->query('SELECT * FROM entries WHERE deleted_at IS NULL ORDER BY updated_at DESC')->fetchAll();
-        echo json_encode(['entries' => array_map('toClient', $rows), 'editingConfigured' => editPasswordHash() !== null], JSON_UNESCAPED_UNICODE);
+        echo json_encode(['entries' => array_map('toClient', $rows), 'editingConfigured' => true], JSON_UNESCAPED_UNICODE);
         exit;
     }
     if ($method !== 'POST') fail(405, 'Methode nicht erlaubt.');
@@ -349,7 +303,6 @@ try {
     $body = json_decode($raw ?: '', true);
     if (!is_array($body)) fail(400, 'Ungültige Anfrage.');
     rateLimit();
-    requireEditor();
     $pdo = db();
     $action = (string) ($body['action'] ?? '');
     $author = str($body['author'] ?? '', 80);

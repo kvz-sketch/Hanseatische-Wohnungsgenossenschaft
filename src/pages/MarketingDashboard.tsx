@@ -147,6 +147,16 @@ function IconDatabase({ className = "" }: { className?: string }) {
   );
 }
 
+function IconSearch({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" className={className}>
+      <circle cx="10.5" cy="10.5" r="6" stroke="currentColor" strokeWidth="1.5" />
+      <path d="m15 15 5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+      <path d="M8 12.5v-2M10.5 12.5v-4M13 12.5v-3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+    </svg>
+  );
+}
+
 const tiles: Tile[] = [
   {
     id: "brandbook",
@@ -172,6 +182,14 @@ const tiles: Tile[] = [
     to: "/dashboard/kampagnen",
     status: "live",
     icon: IconDatabase,
+  },
+  {
+    id: "wettbewerbsanalyse",
+    title: "Wettbewerbsanalyse",
+    description: "Wettbewerb in der Meta Ad Library, unser Konto, Maßnahmen, Hooks, Organic-Serien und Videoplan (Stand 07.12.2026).",
+    href: "/tools/wettbewerbsanalyse/",
+    status: "live",
+    icon: IconSearch,
   },
   {
     id: "videoplan",
