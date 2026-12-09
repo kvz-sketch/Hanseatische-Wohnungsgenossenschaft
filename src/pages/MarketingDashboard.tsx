@@ -16,6 +16,15 @@ type Tile = {
   icon: (props: { className?: string }) => ReactElement;
 };
 
+function IconHandshake({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" className={className}>
+      <path d="M3 8.5 6.5 6l3.2 1.6M21 8.5 17.5 6l-4.6 2.1-3.6 3.3a1.4 1.4 0 0 0 1.9 2.1l2.3-1.8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M3 8.5v6.2l3.3 2.6M21 8.5v6.2l-3.4 2.3M14.5 13l3.1 4-1.2 1.2M12.5 15l2.4 3.1-1.2 1.1M10.6 16.6l1.9 2.3-1 .9M6.3 17.3l2.5 2.2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 function IconBook({ className = "" }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" className={className}>
@@ -190,6 +199,14 @@ const tiles: Tile[] = [
     href: "/tools/wettbewerbsanalyse/",
     status: "live",
     icon: IconSearch,
+  },
+  {
+    id: "affiliate-marketing",
+    title: "Affiliate Marketing",
+    description: "Strategiekonzept für Affiliate Marketing, Finfluencer und Brand Ambassadors: Plattformen, Wettbewerb, Vergütung, Budget und Zeitplan.",
+    to: "/dashboard/affiliate-marketing",
+    status: "live",
+    icon: IconHandshake,
   },
   {
     id: "videoplan",

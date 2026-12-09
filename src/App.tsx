@@ -19,6 +19,7 @@ import { VideoPlan } from "./pages/VideoPlan";
 import { Bildmaterial } from "./pages/Bildmaterial";
 import { Prozesse } from "./pages/Prozesse";
 import { KampagnenDatenbank } from "./pages/KampagnenDatenbank";
+import { AffiliateMarketing } from "./pages/AffiliateMarketing";
 
 function Site() {
   return (
@@ -51,6 +52,7 @@ function Routes() {
   if (path === "/dashboard/bildmaterial") return <Bildmaterial />;
   if (path === "/dashboard/prozesse" || path.startsWith("/dashboard/prozesse/")) return <Prozesse />;
   if (path === "/dashboard/kampagnen") return <KampagnenDatenbank />;
+  if (path === "/dashboard/affiliate-marketing") return <AffiliateMarketing />;
   return <MarketingDashboard />;
 }
 
