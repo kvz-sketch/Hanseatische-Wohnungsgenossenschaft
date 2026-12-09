@@ -16,13 +16,23 @@ the PDF download. Static HTML, no build step.
 
 Colors and fonts (Noto Serif, Manrope) follow the whitepaper PDF.
 
-## Before going live
+## Live
 
-1. Create a HubSpot form for this whitepaper (fields: email, firstname,
-   lastname, phone) and put its ID into `FORM_ID` in `index.html`. Until then
-   the form shows "Das Formular wird gerade eingerichtet".
-2. Upload the folder `mehrfamilienhaus-verkaufen/` to the web space of the
-   target (sub)domain.
+`https://mehrfamilienhaus.hanseatische-wohnungsgenossenschaft.de/`
+
+Runs on the same Hostinger site as the other lead-magnet pages
+(`hanseainvest-de-735810.hostingersite.com`, user `u873563229`):
+
+- files in `public_html/mehrfamilienhaus/` (this folder's contents)
+- `mehrfamilienhaus.hanseatische-wohnungsgenossenschaft.de` is a parked domain
+  of that site
+- `public_html/.htaccess` serves that host from `/mehrfamilienhaus/` and
+  redirects `exposees.…/mehrfamilienhaus/` to it
+- DNS (netcup): `A mehrfamilienhaus → 72.60.86.52`, like `120wohnungen`
+
+Open item: create a HubSpot form for this whitepaper (fields: email,
+firstname, lastname, phone) and put its ID into `FORM_ID` in `index.html`.
+Until then the form shows "Das Formular wird gerade eingerichtet".
 
 The whitepaper is unlocked with the browser storage key
 `kav_whitepaper_eigentuemer`; this is a convenience gate, not access control
