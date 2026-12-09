@@ -1,6 +1,7 @@
 import { Fragment, useEffect, useMemo, useState, type FormEvent, type ReactNode } from "react";
 import { Link } from "../router";
 import { RoofIcon } from "../components/brandbook/RoofIcon";
+import { Overview, type Summary } from "./affiliate/Overview";
 
 // Affiliate Marketing: the internal strategy paper, rendered as a page. It is not part of
 // the build or the repository: public/api/affiliate.php serves the Markdown only with the
@@ -194,9 +195,9 @@ const readPass = () => {
   }
 };
 
-type Load = { state: "locked" | "loading" | "ready" | "error"; markdown?: string; error?: string };
+type Load = { state: "locked" | "loading" | "ready" | "error"; markdown?: string; summary?: Summary | null; error?: string };
 
-async function fetchPaper(password: string): Promise<{ markdown?: string; status: number; error?: string }> {
+async function fetchPaper(password: string): Promise<{ markdown?: string; summary?: Summary | null; status: number; error?: string }> {
   try {
     const r = await fetch("/api/affiliate.php", {
       method: "POST",
@@ -205,7 +206,7 @@ async function fetchPaper(password: string): Promise<{ markdown?: string; status
       cache: "no-store",
     });
     const j = await r.json().catch(() => ({}));
-    return { markdown: j.markdown, status: r.status, error: j.error };
+    return { markdown: j.markdown, summary: j.summary, status: r.status, error: j.error };
   } catch {
     return { status: 0, error: "Server nicht erreichbar." };
   }
@@ -245,7 +246,7 @@ export function AffiliateMarketing() {
           /* not remembered: unlock again next time */
         }
       }
-      setLoad({ state: "ready", markdown: r.markdown });
+      setLoad({ state: "ready", markdown: r.markdown, summary: r.summary });
     } else if (r.status === 403) {
       if (!remember) {
         try {
@@ -305,7 +306,25 @@ export function AffiliateMarketing() {
       </Shell>
     );
   }
+  if (load.summary)
+    return (
+      <Shell>
+        <Overview s={load.summary} longVersion={<LongVersion markdown={load.markdown} />} />
+      </Shell>
+    );
   return <Paper markdown={load.markdown} />;
+}
+
+function LongVersion({ markdown }: { markdown: string }) {
+  const blocks = useMemo(() => parse(markdown), [markdown]);
+  const firstHr = blocks.findIndex((b) => b.t === "hr");
+  return (
+    <article className="min-w-0 rounded-md border border-navy/8 bg-white px-5 py-8 sm:px-10 sm:py-10">
+      {blocks.slice(firstHr + 1).map((b, j) => (
+        <BlockView key={j} b={b} k={j} />
+      ))}
+    </article>
+  );
 }
 
 function Paper({ markdown }: { markdown: string }) {
