@@ -13,6 +13,18 @@ export type Summary = {
   brands?: { name: string; short: string; tone: "go" | "caution"; verdict: string; points: string[] }[];
   ladder?: { title: string; steps: { label: string; who: string; value: string }[]; note?: string };
   benchmarks?: { name: string; model: string; type: string }[];
+  benchmarkGroups?: { title: string; items: { name: string; model: string }[] }[];
+  successStories?: { intro?: string; items: { name: string; url?: string; value: string; result: string }[]; note?: string };
+  competitors?: {
+    items: { name: string; url?: string; tag: string; facts: string[]; points: string[]; ladderTitle?: string; ladder?: [string, string][]; highlight?: string }[];
+    compare?: { head: string[]; rows: string[][] };
+    note?: string;
+  };
+  programs?: { intro?: string; items: { key: string; name: string; model: string; points: string[]; note?: string }[]; note?: string };
+  economics?: { title: string; assumptions: string[]; bars: { label: string; perSale: number; ten: number }[]; diff: string; reduction: string; note?: string };
+  kpis?: { rows: [string, string, string][]; note?: string };
+  rollout?: { items: [string, string][]; note?: string };
+  conclusion?: { chances: string[]; recommendation: string };
   benchmarkNote?: string;
   influencers?: { rank: number; name: string; handle?: string; brand: string; focus: string; idea: string; url?: string }[];
   moreInfluencers?: string[];
@@ -24,13 +36,13 @@ export type Summary = {
   budget?: { title: string; scenarios: { label: string; provision: number; fees: number }[]; fixed?: string; cap?: string; note?: string };
   channels?: {
     title: string;
-    groups: { name: string; sub?: string; items: { name: string; priority: string; url?: string; why: string; rules: string[]; fees?: { headline: string; lines?: string[] } }[] }[];
+    groups: { name: string; sub?: string; items: { name: string; priority: string; url?: string; relevance?: string; why: string; rules: string[]; fees?: { headline: string; lines?: string[] } }[] }[];
     general?: string[];
     feeNote?: string;
   };
   model?: { steps: { label: string; value: string; strong?: boolean }[]; results: { value: string; label: string }[]; note?: string };
   phases?: { when: string; title: string; items: string[] }[];
-  tracking?: { flow: string[]; note?: string };
+  tracking?: { flow: string[]; note?: string; systems?: [string, string][] };
   guardrails?: string[];
   team?: { who: string; what: string }[];
   decisions?: string[];
@@ -40,7 +52,7 @@ const eur = (n: number) => n.toLocaleString("de-DE") + " €";
 
 function Section({ kicker, title, children, aside }: { kicker: string; title: string; children: ReactNode; aside?: ReactNode }) {
   return (
-    <section className="rounded-md border border-navy/8 bg-white p-5 sm:p-7">
+    <section className="min-w-0 rounded-md border border-navy/8 bg-white p-5 sm:p-7">
       <div className="flex flex-wrap items-end justify-between gap-2">
         <div>
           <span className="text-[10.5px] font-bold uppercase tracking-[0.14em] text-koralle">{kicker}</span>
@@ -123,6 +135,15 @@ export function Overview({ s, longVersion }: { s: Summary; longVersion: ReactNod
           </div>
         )}
 
+        {/* Success stories */}
+        {s.successStories && <SuccessStories x={s.successStories} />}
+
+        {/* Competition */}
+        {(s.benchmarkGroups || s.competitors) && <Competition s={s} />}
+
+        {/* Three programmes */}
+        {s.programs && <Programs p={s.programs} />}
+
         {/* Channels */}
         {s.channels && (
           <Section kicker="Kanäle & Plattformen" title={s.channels.title}>
@@ -144,8 +165,9 @@ export function Overview({ s, longVersion }: { s: Summary; longVersion: ReactNod
                           ) : (
                             <span className="text-[15px] font-bold leading-tight text-navy">{c.name}</span>
                           )}
-                          <span className={`whitespace-nowrap rounded-full px-2 py-0.5 text-[10.5px] font-bold ${prioTone(c.priority)}`}>{c.priority}</span>
+                          {c.priority && <span className={`whitespace-nowrap rounded-full px-2 py-0.5 text-[10.5px] font-bold ${prioTone(c.priority)}`}>{c.priority}</span>}
                         </div>
+                        {c.relevance && <div className="mt-1 text-[11px] font-semibold text-navy/60">Relevant für: {c.relevance}</div>}
                         <div className="mt-3 text-[10.5px] font-bold uppercase tracking-[0.1em] text-koralle">Warum</div>
                         <p className="mt-1 text-[12.5px] leading-snug text-navy/85">{c.why}</p>
                         {c.fees && (
@@ -163,6 +185,8 @@ export function Overview({ s, longVersion }: { s: Summary; longVersion: ReactNod
                             )}
                           </div>
                         )}
+                        {c.rules.length > 0 && (
+                          <>
                         <div className="mt-3 text-[10.5px] font-bold uppercase tracking-[0.1em] text-muted">Regeln</div>
                         <ul className="mt-1 space-y-1 text-[12px] leading-snug text-muted">
                           {c.rules.map((r) => (
@@ -172,6 +196,8 @@ export function Overview({ s, longVersion }: { s: Summary; longVersion: ReactNod
                             </li>
                           ))}
                         </ul>
+                          </>
+                        )}
                       </div>
                     ))}
                   </div>
@@ -282,23 +308,9 @@ export function Overview({ s, longVersion }: { s: Summary; longVersion: ReactNod
           </Section>
         )}
 
-        {/* Benchmarks */}
-        {s.benchmarks && (
-          <Section kicker="Wettbewerb" title="Was andere pro Ergebnis zahlen">
-            <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-              {s.benchmarks.map((b) => (
-                <div key={b.name} className="rounded-md bg-mist px-3.5 py-2.5">
-                  <div className="flex justify-between gap-2 text-[12.5px]">
-                    <span className="font-bold text-navy">{b.name}</span>
-                    <span className="text-right text-[11px] text-muted">{b.type}</span>
-                  </div>
-                  <div className="mt-0.5 text-[13px] font-semibold text-koralle">{b.model}</div>
-                </div>
-              ))}
-            </div>
-            <Note>{s.benchmarkNote}</Note>
-          </Section>
-        )}
+        {s.economics && <Economics e={s.economics} />}
+
+        {(s.kpis || s.rollout) && <GoalsRollout k={s.kpis} r={s.rollout} />}
 
         {/* Influencers */}
         {s.influencers && (
@@ -424,6 +436,16 @@ export function Overview({ s, longVersion }: { s: Summary; longVersion: ReactNod
                 </span>
               ))}
             </div>
+            {s.tracking.systems && (
+              <div className="mt-5 grid grid-cols-2 gap-2 lg:grid-cols-3">
+                {s.tracking.systems.map(([sys, fn]) => (
+                  <div key={sys} className="rounded-md bg-mist px-3 py-2.5">
+                    <div className="text-[12.5px] font-bold text-navy">{sys}</div>
+                    <div className="text-[11.5px] leading-snug text-muted">{fn}</div>
+                  </div>
+                ))}
+              </div>
+            )}
             <Note>{s.tracking.note}</Note>
           </Section>
         )}
@@ -469,6 +491,20 @@ export function Overview({ s, longVersion }: { s: Summary; longVersion: ReactNod
           </Section>
         )}
 
+        {s.conclusion && (
+          <section className="rounded-md bg-navy p-5 text-white sm:p-7">
+            <span className="text-[10.5px] font-bold uppercase tracking-[0.14em] text-gold">Fazit</span>
+            <p className="mt-2 max-w-[900px] font-serif-display text-[19px] leading-snug sm:text-[23px]">{s.conclusion.recommendation}</p>
+            <div className="mt-5 flex flex-wrap gap-2">
+              {s.conclusion.chances.map((c) => (
+                <span key={c} className="rounded-full bg-white/10 px-3 py-1 text-[11.5px] text-white/85">
+                  ✓ {c}
+                </span>
+              ))}
+            </div>
+          </section>
+        )}
+
         {/* Long version */}
         <div className="flex flex-col items-center gap-4 pt-2">
           <button
@@ -482,5 +518,243 @@ export function Overview({ s, longVersion }: { s: Summary; longVersion: ReactNod
         </div>
       </div>
     </>
+  );
+}
+
+function SuccessStories({ x }: { x: NonNullable<Summary["successStories"]> }) {
+  return (
+    <Section kicker="Marktpotenzial" title="Europäische Erfolgsbeispiele">
+      {x.intro && <p className="-mt-2 mb-4 max-w-[900px] text-[13px] leading-relaxed text-navy/80">{x.intro}</p>}
+      <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4">
+        {x.items.map((it) => (
+          <a
+            key={it.name}
+            href={it.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group rounded-md border border-navy/10 p-3.5 transition-colors hover:border-koralle"
+          >
+            <div className="font-serif-display text-[20px] leading-none text-koralle sm:text-[23px] [font-variant-numeric:tabular-nums]">{it.value}</div>
+            <div className="mt-2 text-[12.5px] font-bold text-navy group-hover:text-koralle">{it.name}</div>
+            <div className="mt-0.5 text-[11.5px] leading-snug text-muted">{it.result}</div>
+          </a>
+        ))}
+      </div>
+      <Note>{x.note}</Note>
+    </Section>
+  );
+}
+
+function Competition({ s }: { s: Summary }) {
+  const c = s.competitors;
+  return (
+    <Section kicker="Wettbewerb" title="Was andere pro Ergebnis zahlen">
+      {s.benchmarkGroups && (
+        <div className="grid gap-4 lg:grid-cols-3">
+          {s.benchmarkGroups.map((g) => (
+            <div key={g.title}>
+              <h3 className="text-[11px] font-bold uppercase tracking-[0.08em] text-navy/60">{g.title}</h3>
+              <div className="mt-2 space-y-1.5">
+                {g.items.map((b) => (
+                  <div key={b.name} className="rounded-md bg-mist px-3 py-2">
+                    <div className="text-[12.5px] font-bold text-navy">{b.name}</div>
+                    <div className="text-[12px] leading-snug text-koralle">{b.model}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+      <Note>{s.benchmarkNote}</Note>
+      {c && (
+        <>
+          <h3 className="mt-7 text-[11px] font-bold uppercase tracking-[0.1em] text-navy/60">Im Detail: die zwei relevantesten Wettbewerber der HWG</h3>
+          <div className="mt-3 grid gap-4 lg:grid-cols-2">
+            {c.items.map((w) => (
+              <div key={w.name} className="min-w-0 rounded-md border border-navy/10 p-4 sm:p-5">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <a href={w.url} target="_blank" rel="noopener noreferrer" className="font-serif-display text-[19px] text-navy hover:text-koralle">
+                    {w.name}
+                  </a>
+                  <span className="rounded-full bg-navy/5 px-2.5 py-0.5 text-[11px] font-bold text-navy">{w.tag}</span>
+                </div>
+                <div className="mt-3 flex flex-wrap gap-1.5">
+                  {w.facts.map((f) => (
+                    <span key={f} className="rounded-md bg-gold/20 px-2 py-1 text-[11.5px] font-semibold text-navy">
+                      {f}
+                    </span>
+                  ))}
+                </div>
+                <ul className="mt-3 space-y-1.5 text-[12.5px] leading-snug text-navy/85">
+                  {w.points.map((p) => (
+                    <li key={p} className="flex gap-2">
+                      <span className="mt-[6px] h-1.5 w-1.5 shrink-0 rounded-full bg-koralle" />
+                      <span>{p}</span>
+                    </li>
+                  ))}
+                </ul>
+                {w.ladder && (
+                  <div className="mt-4">
+                    <div className="text-[10.5px] font-bold uppercase tracking-[0.1em] text-muted">{w.ladderTitle}</div>
+                    <div className="mt-2 grid grid-cols-2 gap-1.5 sm:grid-cols-4">
+                      {w.ladder.map(([n, v], i) => (
+                        <div key={n} className="rounded-md px-2 py-1.5" style={{ background: `rgba(20,26,70,${0.04 + i * 0.035})` }}>
+                          <div className="text-[10.5px] font-bold text-navy/60">{n}</div>
+                          <div className="text-[11.5px] font-semibold leading-snug text-navy">{v}</div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+                {w.highlight && <p className="mt-4 border-l-2 border-koralle pl-3 text-[12px] italic leading-snug text-muted">{w.highlight}</p>}
+              </div>
+            ))}
+          </div>
+          {c.compare && (
+            <div className="mt-4 overflow-x-auto rounded-md border border-navy/10">
+              <table className="w-full border-collapse text-left text-[11.5px] sm:text-[12px]">
+                <thead>
+                  <tr className="bg-navy/[0.04]">
+                    {c.compare.head.map((h) => (
+                      <th key={h} className="px-2 py-2 text-[10px] sm:px-3 sm:text-[10.5px] font-bold uppercase tracking-[0.05em] text-navy/70">
+                        {h}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {c.compare.rows.map((r) => (
+                    <tr key={r[0]} className="border-t border-navy/8">
+                      {r.map((v, i) => (
+                        <td key={i} className={`px-2 py-2 sm:px-3 ${i === 0 ? "font-semibold text-navy" : v === "Ja" ? "font-bold text-emerald-700" : v.startsWith("Nicht") ? "text-muted" : "text-navy"}`}>
+                          {v}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+          <Note>{c.note}</Note>
+        </>
+      )}
+    </Section>
+  );
+}
+
+function Programs({ p }: { p: NonNullable<Summary["programs"]> }) {
+  return (
+    <Section kicker="Strategische Empfehlung" title="Drei Partnerprogramme parallel aufbauen">
+      {p.intro && <p className="-mt-2 mb-4 text-[13px] text-navy/80">{p.intro}</p>}
+      <div className="grid gap-3 lg:grid-cols-3">
+        {p.items.map((it) => (
+          <div key={it.key} className="flex flex-col rounded-md border border-navy/10 p-4">
+            <div className="flex items-center gap-2.5">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-koralle font-serif-display text-[17px] text-white">{it.key}</span>
+              <div className="text-[15px] font-bold leading-tight text-navy">{it.name}</div>
+            </div>
+            <div className="mt-2 text-[11.5px] font-semibold text-koralle">{it.model}</div>
+            <ul className="mt-3 space-y-1 text-[12.5px] leading-snug text-navy/85">
+              {it.points.map((x) => (
+                <li key={x}>· {x}</li>
+              ))}
+            </ul>
+            {it.note && <p className="mt-auto pt-3 text-[11.5px] leading-snug text-muted">{it.note}</p>}
+          </div>
+        ))}
+      </div>
+      <Note>{p.note}</Note>
+    </Section>
+  );
+}
+
+function Economics({ e }: { e: NonNullable<Summary["economics"]> }) {
+  const max = Math.max(...e.bars.map((b) => b.ten));
+  return (
+    <Section kicker="Wirtschaftliches Potenzial" title={e.title}>
+      <div className="grid gap-5 md:grid-cols-[1.4fr_1fr] md:items-center">
+        <div className="space-y-4">
+          {e.bars.map((b, i) => (
+            <div key={b.label}>
+              <div className="flex justify-between gap-3 text-[13px]">
+                <span className="font-bold text-navy">{b.label}</span>
+                <span className="text-muted [font-variant-numeric:tabular-nums]">{eur(b.perSale)} pro Verkauf</span>
+              </div>
+              <div className="mt-1.5 flex items-center gap-2">
+                <div className={`h-6 rounded-[3px] ${i === 0 ? "bg-navy/30" : "bg-koralle"}`} style={{ width: `${(b.ten / max) * 100}%` }} />
+                <span className="whitespace-nowrap text-[12.5px] font-bold text-navy [font-variant-numeric:tabular-nums]">{eur(b.ten)}</span>
+              </div>
+            </div>
+          ))}
+          <div className="text-[11px] text-muted">Balken: Akquisekosten für 10 Immobilienverkäufe</div>
+        </div>
+        <div className="grid grid-cols-2 gap-2">
+          <div className="rounded-md bg-mist p-3 text-center">
+            <div className="font-serif-display text-[22px] text-navy sm:text-[26px]">{e.diff}</div>
+            <div className="mt-1 text-[11px] text-muted">potenzielle Kostendifferenz</div>
+          </div>
+          <div className="rounded-md bg-koralle p-3 text-center text-white">
+            <div className="font-serif-display text-[22px] sm:text-[26px]">{e.reduction}</div>
+            <div className="mt-1 text-[11px] text-white/85">potenzielle Kostenreduzierung</div>
+          </div>
+          <div className="col-span-2 flex flex-wrap gap-1.5">
+            {e.assumptions.map((a) => (
+              <span key={a} className="rounded-full bg-navy/5 px-2.5 py-1 text-[11px] text-navy/80">
+                {a}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+      <Note>{e.note}</Note>
+    </Section>
+  );
+}
+
+function GoalsRollout({ k, r }: { k?: Summary["kpis"]; r?: Summary["rollout"] }) {
+  return (
+    <div className={`grid gap-5 ${k && r ? "lg:grid-cols-2" : ""}`}>
+      {k && (
+        <Section kicker="Zielsetzungen" title="Vorgeschlagene KPIs">
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[340px] border-collapse text-left text-[12.5px] [font-variant-numeric:tabular-nums]">
+              <thead>
+                <tr className="text-[10.5px] font-bold uppercase tracking-[0.05em] text-navy/60">
+                  <th className="pb-2">KPI</th>
+                  <th className="pb-2 text-right">3 Monate</th>
+                  <th className="pb-2 text-right">12 Monate</th>
+                </tr>
+              </thead>
+              <tbody>
+                {k.rows.map(([n, a, b]) => (
+                  <tr key={n} className="border-t border-navy/8">
+                    <td className="py-2 pr-2 text-navy/85">{n}</td>
+                    <td className="py-2 text-right font-semibold text-navy">{a}</td>
+                    <td className="py-2 text-right font-bold text-koralle">{b}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <Note>{k.note}</Note>
+        </Section>
+      )}
+      {r && (
+        <Section kicker="Rollout" title="Empfohlener Ablauf">
+          <ol className="relative space-y-3 border-l-2 border-koralle/25 pl-5">
+            {r.items.map(([when, what]) => (
+              <li key={when} className="relative">
+                <span className="absolute -left-[27px] top-1 h-3 w-3 rounded-full bg-koralle" />
+                <div className="text-[11px] font-bold uppercase tracking-[0.08em] text-muted">{when}</div>
+                <div className="text-[13px] leading-snug text-navy">{what}</div>
+              </li>
+            ))}
+          </ol>
+          <Note>{r.note}</Note>
+        </Section>
+      )}
+    </div>
   );
 }
