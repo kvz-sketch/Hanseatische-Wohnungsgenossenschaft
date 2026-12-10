@@ -76,7 +76,7 @@ export function Overview({ s, longVersion }: { s: Summary; longVersion: ReactNod
           </span>
           <h1 className="mt-2 max-w-[900px] font-serif-display text-[28px] leading-tight sm:text-[40px]">{s.title}</h1>
           {s.subtitle && <p className="mt-3 max-w-[820px] text-[13.5px] leading-relaxed text-white/70">{s.subtitle}</p>}
-          <div className="mt-7 grid grid-cols-2 gap-3 lg:grid-cols-4">
+          <div className={`mt-7 grid gap-3 ${s.keyFacts.length === 1 ? "max-w-[560px]" : "grid-cols-2 lg:grid-cols-4"}`}>
             {s.keyFacts.map((k) => (
               <div key={k.label} className="rounded-md bg-white/[0.07] p-4 ring-1 ring-white/10">
                 <div className="font-serif-display text-[24px] leading-none text-gold sm:text-[30px] [font-variant-numeric:tabular-nums]">{k.value}</div>
