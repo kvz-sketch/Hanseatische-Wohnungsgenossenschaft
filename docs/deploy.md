@@ -10,7 +10,7 @@ Hostinger (user `u873563229`) it is the website `gerlach-group.de`, with
 | Path | What it is | Rule |
 | --- | --- | --- |
 | `hanseagrow/` | Root of the subdomain hanseagrow.gerlach-group.de (WordPress, set up in hPanel) | Never touch, never delete |
-| `~/videoplan-data`, `~/prozesse-data`, `~/redaktionsplan-data`, `~/kampagnen-data`, `~/affiliate-data` | Data of the PHP tools, outside the web root (`~/affiliate-data` holds the password-protected Affiliate strategy paper, see `public/api/affiliate.php`) | Never touch |
+| `~/videoplan-data`, `~/prozesse-data`, `~/redaktionsplan-data`, `~/kampagnen-data`, `~/affiliate-data` | Data of the PHP tools, outside the web root (`~/affiliate-data` holds the Affiliate strategy paper, open via link, see `public/api/affiliate.php`) | Never touch |
 
 So a deploy must only add or overwrite the files of the build. It must never
 replace the whole web root.

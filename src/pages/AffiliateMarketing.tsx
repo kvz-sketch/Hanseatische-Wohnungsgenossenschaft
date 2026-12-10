@@ -1,12 +1,11 @@
-import { Fragment, useEffect, useMemo, useState, type FormEvent, type ReactNode } from "react";
+import { Fragment, useEffect, useMemo, useState, type ReactNode } from "react";
 import { Link } from "../router";
 import { RoofIcon } from "../components/brandbook/RoofIcon";
 import { Overview, type Summary } from "./affiliate/Overview";
 
-// Affiliate Marketing: the internal strategy paper, rendered as a page. It is not part of
-// the build or the repository: public/api/affiliate.php serves the Markdown only with the
-// team password (the one of the Videoplan, remembered under the same browser key). To put
-// a new version on the server see the header of that file. Only the subset the paper
+// Affiliate Marketing: the strategy paper, rendered as a page (open to everyone with the
+// link, noindex). It is not part of the build or the repository: public/api/affiliate.php
+// serves it from the server. To put a new version on the server see the header of that file. Only the subset the paper
 // uses is supported: #/##/### headings, paragraphs (two trailing spaces = line break),
 // - and 1. lists, tables (---: = right-aligned), **bold**, [links](url), bare URLs, ---.
 
@@ -186,29 +185,20 @@ function BlockView({ b, k }: { b: Block; k: number }) {
   }
 }
 
-const PASS_KEY = "gig-videoplan-pass";
-const readPass = () => {
-  try {
-    return localStorage.getItem(PASS_KEY) ?? "";
-  } catch {
-    return "";
-  }
-};
+type Load = { state: "loading" | "ready" | "error"; markdown?: string; summary?: Summary | null; error?: string };
 
-type Load = { state: "locked" | "loading" | "ready" | "error"; markdown?: string; summary?: Summary | null; error?: string };
-
-async function fetchPaper(password: string): Promise<{ markdown?: string; summary?: Summary | null; status: number; error?: string }> {
+async function fetchPaper(): Promise<{ markdown?: string; summary?: Summary | null; error?: string }> {
   try {
     const r = await fetch("/api/affiliate.php", {
       method: "POST",
-      headers: { "Content-Type": "application/json", "X-Edit-Password": password },
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ action: "read" }),
       cache: "no-store",
     });
     const j = await r.json().catch(() => ({}));
-    return { markdown: j.markdown, summary: j.summary, status: r.status, error: j.error };
+    return { markdown: j.markdown, summary: j.summary, error: j.error };
   } catch {
-    return { status: 0, error: "Server nicht erreichbar." };
+    return { error: "Server nicht erreichbar." };
   }
 }
 
@@ -232,80 +222,28 @@ function Shell({ children }: { children: ReactNode }) {
 }
 
 export function AffiliateMarketing() {
-  const [load, setLoad] = useState<Load>(() => ({ state: readPass() ? "loading" : "locked" }));
-  const [pw, setPw] = useState("");
-
-  async function open(password: string, remember: boolean) {
-    setLoad({ state: "loading" });
-    const r = await fetchPaper(password);
-    if (r.markdown) {
-      if (remember) {
-        try {
-          localStorage.setItem(PASS_KEY, password);
-        } catch {
-          /* not remembered: unlock again next time */
-        }
-      }
-      setLoad({ state: "ready", markdown: r.markdown, summary: r.summary });
-    } else if (r.status === 403) {
-      if (!remember) {
-        try {
-          localStorage.removeItem(PASS_KEY);
-        } catch {
-          /* ignore */
-        }
-      }
-      setLoad({ state: "locked", error: remember ? r.error ?? "Falsches Passwort." : undefined });
-    } else setLoad({ state: r.status === 429 ? "locked" : "error", error: r.error ?? "Laden fehlgeschlagen." });
-  }
+  const [load, setLoad] = useState<Load>({ state: "loading" });
 
   useEffect(() => {
-    const saved = readPass();
-    if (saved) void open(saved, false);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // Open to everyone with the link, but kept out of search engines.
+    const meta = document.createElement("meta");
+    meta.name = "robots";
+    meta.content = "noindex, nofollow";
+    document.head.appendChild(meta);
+    void fetchPaper().then((r) =>
+      setLoad(r.markdown ? { state: "ready", markdown: r.markdown, summary: r.summary } : { state: "error", error: r.error ?? "Laden fehlgeschlagen." }),
+    );
+    return () => meta.remove();
   }, []);
 
-  if (load.state !== "ready" || !load.markdown) {
-    const submit = (e: FormEvent) => {
-      e.preventDefault();
-      if (pw) void open(pw, true);
-    };
+  if (load.state !== "ready" || !load.markdown)
     return (
       <Shell>
-        <section className="px-5 py-16 sm:px-8 lg:px-11">
-          <div className="mx-auto max-w-[460px] rounded-md border border-navy/8 bg-white p-7">
-            <span className="subheading text-[10.5px] uppercase tracking-[0.16em] text-koralle">Intern · nur für das Team</span>
-            <h1 className="mt-2 font-serif-display text-[26px] leading-tight text-navy">Strategiekonzept Affiliate Marketing</h1>
-            <p className="mt-3 text-[13px] leading-relaxed text-muted">
-              Das Konzept enthält interne Budgets, rechtliche Einschätzungen und Kontaktdaten. Bitte das Team-Passwort eingeben
-              (dasselbe wie beim Videoplan und Redaktionsplan).
-            </p>
-            {load.state === "loading" ? (
-              <p className="mt-6 text-[13px] text-muted">Wird geladen …</p>
-            ) : load.state === "error" ? (
-              <p className="mt-6 text-[13px] text-koralle">{load.error}</p>
-            ) : (
-              <form onSubmit={submit} className="mt-6 flex flex-col gap-3">
-                <input
-                  type="password"
-                  value={pw}
-                  onChange={(e) => setPw(e.target.value)}
-                  placeholder="Team-Passwort"
-                  autoComplete="current-password"
-                  autoFocus
-                  className="rounded-[3px] border border-navy/15 px-3 py-2.5 text-[14px] text-navy outline-none focus:border-koralle"
-                />
-                {load.error && <span className="text-[12.5px] text-koralle">{load.error}</span>}
-                <button type="submit" className="rounded-[3px] bg-navy px-4 py-2.5 text-[13px] font-bold text-white hover:bg-koralle">
-                  Öffnen
-                </button>
-              </form>
-            )}
-          </div>
-        </section>
+        <p className={`px-5 py-16 text-center text-[13px] ${load.state === "error" ? "text-koralle" : "text-muted"}`}>
+          {load.state === "error" ? load.error : "Wird geladen …"}
+        </p>
       </Shell>
     );
-  }
   if (load.summary)
     return (
       <Shell>

@@ -1,8 +1,8 @@
 import { useState, type ReactNode } from "react";
 
 // Visual one-page overview of the Affiliate strategy. The content (Summary) is not in
-// the repository: public/api/affiliate.php serves it from the server, behind the team
-// password, together with the full text (shown collapsed as "Langfassung").
+// the repository: public/api/affiliate.php serves it from the server, together with
+// the full text (shown collapsed as "Langfassung").
 
 export type Summary = {
   title: string;
