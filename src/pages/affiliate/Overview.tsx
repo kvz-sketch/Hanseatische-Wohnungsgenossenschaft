@@ -410,20 +410,21 @@ export function Overview({ s, longVersion }: { s: Summary; longVersion: ReactNod
                 </div>
               ))}
             </div>
-            {s.tracking && (
-              <div className="mt-6 rounded-md bg-mist p-4">
-                <div className="text-[11px] font-bold uppercase tracking-[0.1em] text-navy/60">Tracking</div>
-                <div className="mt-2 flex flex-wrap items-center gap-y-2 text-[11.5px]">
-                  {s.tracking.flow.map((f, i) => (
-                    <span key={f} className="flex items-center">
-                      <span className="rounded-md bg-white px-2.5 py-1 font-semibold text-navy ring-1 ring-navy/10">{f}</span>
-                      {i < s.tracking!.flow.length - 1 && <span className="px-1 text-koralle">→</span>}
-                    </span>
-                  ))}
-                </div>
-                <Note>{s.tracking.note}</Note>
-              </div>
-            )}
+          </Section>
+        )}
+
+        {/* Tracking */}
+        {s.tracking && (
+          <Section kicker="Tracking" title="So wird jedes Ergebnis messbar">
+            <div className="flex flex-wrap items-center gap-y-2 text-[12px]">
+              {s.tracking.flow.map((f, i) => (
+                <span key={f} className="flex items-center">
+                  <span className="rounded-md bg-mist px-2.5 py-1.5 font-semibold text-navy ring-1 ring-navy/10">{f}</span>
+                  {i < s.tracking!.flow.length - 1 && <span className="px-1 text-koralle">→</span>}
+                </span>
+              ))}
+            </div>
+            <Note>{s.tracking.note}</Note>
           </Section>
         )}
 
