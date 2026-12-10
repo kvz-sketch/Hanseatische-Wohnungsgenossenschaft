@@ -12,8 +12,6 @@ export type Summary = {
   goals?: string[];
   brands?: { name: string; short: string; tone: "go" | "caution"; verdict: string; points: string[] }[];
   ladder?: { title: string; steps: { label: string; who: string; value: string }[]; note?: string };
-  platforms?: { name: string; priority: string; fit: string; url?: string }[];
-  platformNote?: string;
   benchmarks?: { name: string; model: string; type: string }[];
   benchmarkNote?: string;
   influencers?: { rank: number; name: string; handle?: string; brand: string; focus: string; idea: string; url?: string }[];
@@ -23,7 +21,13 @@ export type Summary = {
   tiers?: { name: string; term: string; pay: string }[];
   tierNote?: string;
   ambassador?: { title: string; text: string; journey?: string[]; event?: { title: string; text: string } };
-  budget?: { items: { label: string; monthly: number; detail?: string }[]; variants?: { label: string; monthly: number; total: number }[]; note?: string };
+  budget?: { title: string; scenarios: { label: string; provision: number; fees: number }[]; fixed?: string; cap?: string; note?: string };
+  channels?: {
+    title: string;
+    groups: { name: string; sub?: string; items: { name: string; priority: string; url?: string; why: string; rules: string[]; fees?: { headline: string; lines?: string[] } }[] }[];
+    general?: string[];
+    feeNote?: string;
+  };
   model?: { steps: { label: string; value: string; strong?: boolean }[]; results: { value: string; label: string }[]; note?: string };
   phases?: { when: string; title: string; items: string[] }[];
   tracking?: { flow: string[]; note?: string };
@@ -53,14 +57,14 @@ const Note = ({ children }: { children?: ReactNode }) =>
   children ? <p className="mt-4 text-[12px] leading-relaxed text-muted [overflow-wrap:anywhere]">{children}</p> : null;
 
 const prioTone = (p: string) =>
-  /sehr hoch/i.test(p) ? "bg-koralle text-white" : /^hoch/i.test(p) ? "bg-navy text-white" : "bg-navy/10 text-navy";
+  /sehr hoch/i.test(p) ? "bg-koralle text-white" : /^hoch/i.test(p) ? "bg-navy text-white" : /niedrig/i.test(p) ? "bg-mist text-muted" : "bg-navy/10 text-navy";
 
 const brandTone = (b: string) =>
   b === "HWG" ? "bg-navy text-white" : b === "Beide" ? "bg-gold text-navy" : "bg-koralle/15 text-koralle";
 
 export function Overview({ s, longVersion }: { s: Summary; longVersion: ReactNode }) {
   const [showLong, setShowLong] = useState(false);
-  const budgetTotal = s.budget?.items.reduce((a, b) => a + b.monthly, 0) ?? 0;
+  const maxScenario = Math.max(1, ...(s.budget?.scenarios.map((x) => x.provision + x.fees) ?? [1]));
 
   return (
     <>
@@ -119,6 +123,78 @@ export function Overview({ s, longVersion }: { s: Summary; longVersion: ReactNod
           </div>
         )}
 
+        {/* Channels */}
+        {s.channels && (
+          <Section kicker="Kanäle & Plattformen" title={s.channels.title}>
+            <div className="flex flex-col gap-6">
+              {s.channels.groups.map((g) => (
+                <div key={g.name}>
+                  <div className="flex flex-wrap items-baseline gap-x-3">
+                    <h3 className="text-[13px] font-bold uppercase tracking-[0.08em] text-navy">{g.name}</h3>
+                    {g.sub && <span className="text-[12px] text-muted">{g.sub}</span>}
+                  </div>
+                  <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                    {g.items.map((c) => (
+                      <div key={c.name} className="flex flex-col rounded-md border border-navy/10 p-4">
+                        <div className="flex items-start justify-between gap-2">
+                          {c.url ? (
+                            <a href={c.url} target="_blank" rel="noopener noreferrer" className="text-[15px] font-bold leading-tight text-navy hover:text-koralle">
+                              {c.name}
+                            </a>
+                          ) : (
+                            <span className="text-[15px] font-bold leading-tight text-navy">{c.name}</span>
+                          )}
+                          <span className={`whitespace-nowrap rounded-full px-2 py-0.5 text-[10.5px] font-bold ${prioTone(c.priority)}`}>{c.priority}</span>
+                        </div>
+                        <div className="mt-3 text-[10.5px] font-bold uppercase tracking-[0.1em] text-koralle">Warum</div>
+                        <p className="mt-1 text-[12.5px] leading-snug text-navy/85">{c.why}</p>
+                        {c.fees && (
+                          <div className="mt-3 rounded-md bg-mist px-3 py-2">
+                            <div className="flex items-baseline justify-between gap-2">
+                              <span className="text-[10.5px] font-bold uppercase tracking-[0.1em] text-muted">Gebühren</span>
+                              <span className="text-right text-[12.5px] font-bold text-navy">{c.fees.headline}</span>
+                            </div>
+                            {c.fees.lines && (
+                              <ul className="mt-1 space-y-0.5 text-[11.5px] leading-snug text-muted">
+                                {c.fees.lines.map((l) => (
+                                  <li key={l}>· {l}</li>
+                                ))}
+                              </ul>
+                            )}
+                          </div>
+                        )}
+                        <div className="mt-3 text-[10.5px] font-bold uppercase tracking-[0.1em] text-muted">Regeln</div>
+                        <ul className="mt-1 space-y-1 text-[12px] leading-snug text-muted">
+                          {c.rules.map((r) => (
+                            <li key={r} className="flex gap-1.5">
+                              <span className="text-navy/40">✓</span>
+                              <span>{r}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+            <Note>{s.channels.feeNote}</Note>
+            {s.channels.general && (
+              <div className="mt-6 rounded-md bg-gold/15 p-4">
+                <div className="text-[11px] font-bold uppercase tracking-[0.1em] text-navy">Gilt für alle Kanäle</div>
+                <ul className="mt-2 grid gap-1.5 text-[12.5px] leading-snug text-navy/85 md:grid-cols-2">
+                  {s.channels.general.map((g) => (
+                    <li key={g} className="flex gap-2">
+                      <span className="font-bold text-navy">§</span>
+                      <span>{g}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </Section>
+        )}
+
         {/* Pay ladder + budget */}
         <div className="grid gap-5 lg:grid-cols-[1.1fr_1fr]">
           {s.ladder && (
@@ -140,37 +216,42 @@ export function Overview({ s, longVersion }: { s: Summary; longVersion: ReactNod
             </Section>
           )}
           {s.budget && (
-            <Section kicker="Budget" title="Testbudget pro Monat" aside={<span className="font-serif-display text-[26px] text-navy">{eur(budgetTotal)}</span>}>
-              <div className="flex h-4 overflow-hidden rounded-full">
-                {s.budget.items.map((it, i) => (
-                  <div key={it.label} className={i === 0 ? "bg-navy" : "bg-koralle"} style={{ width: `${(it.monthly / budgetTotal) * 100}%` }} />
-                ))}
-              </div>
-              <div className="mt-4 space-y-3">
-                {s.budget.items.map((it, i) => (
-                  <div key={it.label} className="flex gap-3">
-                    <span className={`mt-1 h-3 w-3 shrink-0 rounded-sm ${i === 0 ? "bg-navy" : "bg-koralle"}`} />
-                    <div className="min-w-0 flex-1">
-                      <div className="flex justify-between gap-3 text-[13px] font-bold text-navy">
-                        <span>{it.label}</span>
-                        <span className="whitespace-nowrap [font-variant-numeric:tabular-nums]">{eur(it.monthly)}</span>
+            <Section kicker="Kosten" title={s.budget.title}>
+              <div className="space-y-3">
+                {s.budget.scenarios.map((sc) => {
+                  const total = sc.provision + sc.fees;
+                  return (
+                    <div key={sc.label}>
+                      <div className="flex justify-between gap-3 text-[13px]">
+                        <span className="font-bold text-navy">{sc.label}</span>
+                        <span className="whitespace-nowrap font-bold text-navy [font-variant-numeric:tabular-nums]">{eur(total)}</span>
                       </div>
-                      {it.detail && <div className="mt-0.5 text-[11.5px] leading-snug text-muted">{it.detail}</div>}
+                      <div className="mt-1.5 flex h-3 overflow-hidden rounded-full bg-mist" style={{ width: `${(total / maxScenario) * 100}%` }}>
+                        <div className="bg-navy" style={{ width: `${(sc.provision / total) * 100}%` }} />
+                        <div className="flex-1 bg-koralle" />
+                      </div>
                     </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
-              {s.budget.variants && (
-                <div className="mt-5 grid grid-cols-2 gap-2">
-                  {s.budget.variants.map((v) => (
-                    <div key={v.label} className="rounded-md bg-mist p-3">
-                      <div className="text-[11px] font-bold uppercase tracking-[0.06em] text-muted">{v.label}</div>
-                      <div className="mt-1 text-[15px] font-bold text-navy [font-variant-numeric:tabular-nums]">{eur(v.monthly)} / Monat</div>
-                      <div className="text-[12px] text-muted [font-variant-numeric:tabular-nums]">{eur(v.total)} für 3 Monate</div>
-                    </div>
-                  ))}
-                </div>
-              )}
+              <div className="mt-3 flex gap-4 text-[11px] text-muted">
+                <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-sm bg-navy" />Provisionen</span>
+                <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-sm bg-koralle" />Netzwerkgebühr</span>
+              </div>
+              <div className="mt-5 grid gap-2 sm:grid-cols-2">
+                {s.budget.cap && (
+                  <div className="rounded-md bg-navy p-3 text-[12px] leading-snug text-white/85">
+                    <div className="mb-1 text-[10.5px] font-bold uppercase tracking-[0.1em] text-gold">Kostendeckel</div>
+                    {s.budget.cap}
+                  </div>
+                )}
+                {s.budget.fixed && (
+                  <div className="rounded-md bg-mist p-3 text-[12px] leading-snug text-navy/85">
+                    <div className="mb-1 text-[10.5px] font-bold uppercase tracking-[0.1em] text-muted">Fixkosten</div>
+                    {s.budget.fixed}
+                  </div>
+                )}
+              </div>
               <Note>{s.budget.note}</Note>
             </Section>
           )}
@@ -201,44 +282,21 @@ export function Overview({ s, longVersion }: { s: Summary; longVersion: ReactNod
           </Section>
         )}
 
-        {/* Platforms + benchmarks */}
-        {s.platforms && (
-          <Section kicker="Plattformen" title="Affiliate-Netzwerke im Vergleich">
-            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              {s.platforms.map((p) => (
-                <a
-                  key={p.name}
-                  href={p.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group flex flex-col rounded-md border border-navy/10 p-4 transition-colors hover:border-koralle"
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-[15px] font-bold text-navy group-hover:text-koralle">{p.name}</span>
-                    <span className={`whitespace-nowrap rounded-full px-2 py-0.5 text-[10.5px] font-bold ${prioTone(p.priority)}`}>{p.priority}</span>
+        {/* Benchmarks */}
+        {s.benchmarks && (
+          <Section kicker="Wettbewerb" title="Was andere pro Ergebnis zahlen">
+            <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+              {s.benchmarks.map((b) => (
+                <div key={b.name} className="rounded-md bg-mist px-3.5 py-2.5">
+                  <div className="flex justify-between gap-2 text-[12.5px]">
+                    <span className="font-bold text-navy">{b.name}</span>
+                    <span className="text-right text-[11px] text-muted">{b.type}</span>
                   </div>
-                  <p className="mt-2 text-[12px] leading-snug text-muted">{p.fit}</p>
-                </a>
+                  <div className="mt-0.5 text-[13px] font-semibold text-koralle">{b.model}</div>
+                </div>
               ))}
             </div>
-            <Note>{s.platformNote}</Note>
-            {s.benchmarks && (
-              <>
-                <h3 className="mt-6 text-[11px] font-bold uppercase tracking-[0.1em] text-navy/60">Was der Wettbewerb zahlt</h3>
-                <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-                  {s.benchmarks.map((b) => (
-                    <div key={b.name} className="rounded-md bg-mist px-3.5 py-2.5">
-                      <div className="flex justify-between gap-2 text-[12.5px]">
-                        <span className="font-bold text-navy">{b.name}</span>
-                        <span className="text-right text-[11px] text-muted">{b.type}</span>
-                      </div>
-                      <div className="mt-0.5 text-[13px] font-semibold text-koralle">{b.model}</div>
-                    </div>
-                  ))}
-                </div>
-                <Note>{s.benchmarkNote}</Note>
-              </>
-            )}
+            <Note>{s.benchmarkNote}</Note>
           </Section>
         )}
 
