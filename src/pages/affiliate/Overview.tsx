@@ -428,7 +428,7 @@ export function Overview({ s, longVersion }: { s: Summary; longVersion: ReactNod
         )}
 
         {/* Guardrails + decisions */}
-        <div className="grid gap-5 lg:grid-cols-2">
+        <div className={`grid gap-5 ${s.guardrails && s.decisions ? "lg:grid-cols-2" : ""}`}>
           {s.guardrails && (
             <Section kicker="Leitplanken" title="Recht & Qualität">
               <ul className="space-y-2.5 text-[13px] leading-snug text-navy/85">
