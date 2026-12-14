@@ -1,0 +1,71 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<title>Hero-Entwurf A</title><link rel="stylesheet" href="../assets/css/site.css?v=2"><style>
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 8px;border-radius:999px;font-size:.82rem;font-weight:600;letter-spacing:.01em}
+.pill i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(208,142,2,.25)}
+.btn--lg{min-height:52px;padding:14px 26px;font-size:1rem;border-radius:999px}
+.btn--glass{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(8px)}
+.btn--glass:hover{background:rgba(255,255,255,.18)}
+.fine{font-size:.78rem;opacity:.7;margin-top:18px}
+
+.hA{background:radial-gradient(1200px 600px at 85% 10%,#26307a 0%,rgba(38,48,122,0) 60%),var(--navy);color:#fff;overflow:hidden;position:relative}
+.hA::before{content:"";position:absolute;inset:auto -10% -40% auto;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,rgba(208,142,2,.22),rgba(208,142,2,0) 65%)}
+.hA__grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding:56px 0 64px;min-height:calc(100svh - var(--header-h));max-height:900px}
+.hA .pill{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#fff}
+.hA h1{margin:22px 0 20px;font-size:clamp(2.5rem,4.6vw,4rem);font-weight:700;letter-spacing:-.035em;line-height:1.02}
+.hA h1 em{font-style:normal;background:linear-gradient(90deg,#f2b632,#d08e02);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hA__lead{font-size:1.15rem;line-height:1.55;color:rgba(255,255,255,.78);max-width:34ch}
+.hA__ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.hA__stats{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:36px;margin-top:36px;padding-top:24px;border-top:1px solid rgba(255,255,255,.14)}
+.hA__stats b{display:block;font-size:1.6rem;font-weight:700;letter-spacing:-.02em}
+.hA__stats span{font-size:.82rem;color:rgba(255,255,255,.65)}
+.hA__visual{position:relative;height:min(580px,68vh)}
+.hA__photo{position:absolute;inset:0 0 0 12%;border-radius:28px;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.35)}
+.hA__photo img{width:100%;height:100%;object-fit:cover;object-position:62% 60%}
+.hA__phone{position:absolute;left:0;bottom:6%;width:30%;max-width:180px;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45))}
+.glass{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);border-radius:20px;color:#fff}
+.hA__card{position:absolute;right:-12px;top:9%;padding:18px 20px;min-width:230px}
+.hA__card small{display:block;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;opacity:.8}
+.hA__card strong{display:block;font-size:1.9rem;letter-spacing:-.02em;margin:4px 0 8px}
+.hA__bar{height:6px;border-radius:6px;background:rgba(255,255,255,.2);overflow:hidden;display:flex}
+.hA__bar i{background:#9aa3d6;width:78%}.hA__bar u{background:var(--gold);width:22%}
+.hA__card p{margin:8px 0 0;font-size:.78rem;opacity:.85}
+.hA__badge{position:absolute;right:8%;bottom:7%;padding:12px 16px;display:flex;gap:12px;align-items:center;font-size:.85rem}
+.hA__badge b{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--gold);color:var(--navy)}
+@media(max-width:960px){.hA__grid{grid-template-columns:1fr;min-height:0;max-height:none;padding:48px 0 64px;gap:40px}.hA__visual{height:460px}.hA__photo{inset:0 0 0 18%}.hA__card{right:0;top:5%;min-width:0}.hA__stats{gap:22px}.hA__stats b{font-size:1.3rem}}
+</style></head><body>
+<header class="site-header">
+  <div class="wrap site-header__bar">
+    <a class="logo" href="../" aria-label="Hansea Grow – Startseite"><img src="../assets/img/logo-hansea-grow.svg" alt="Hansea Grow" width="74" height="62"></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menü öffnen">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <nav class="nav" id="nav" aria-label="Hauptnavigation">
+      <ul>
+        <li><a href="#vorteile">Vorteile</a></li>
+        <li><a href="#ueber-uns">Über uns</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="../mitgliederportal/">Mitgliederportal</a></li>
+        <li><a href="https://blog.gerlachgroup.de/%C3%B6ffentlichkeit-pr-blog" target="_blank" rel="noopener">Blog &amp; PR</a></li>
+      </ul>
+      <a class="btn btn--gold" href="#kontakt">Kontakt</a>
+    </nav>
+  </div>
+</header>
+<main><section class="hA"><div class="wrap hA__grid">
+<div>
+ <span class="pill"><i></i>Beteiligungsplan der Hanseatischen Wohnungsgenossenschaft eG</span>
+ <h1>Vermögen aufbauen.<br><em>Ab 100&nbsp;€</em> im Monat.</h1>
+ <p class="hA__lead">Beteilige dich digital an echten Wohnimmobilien in Hamburg, Köln und Leipzig, mit vorgesehenen 7&nbsp;% Zinsen pro Jahr.*</p>
+ <div class="hA__ctas"><a class="btn btn--gold btn--lg" href="https://powerforms.docusign.net/76eab2c5-8e72-4bb3-95d3-e7336488c94f?env=eu&amp;acct=c6682570-a52d-4503-ab48-9453e2669601&amp;accountId=c6682570-a52d-4503-ab48-9453e2669601">Jetzt Mitglied werden</a><a class="btn btn--glass btn--lg" href="../#kapitalrechner">Kapitalrechner&nbsp;→</a></div>
+ <div class="hA__stats"><div><b>100&nbsp;€</b><span>Mindestrate pro Monat</span></div><div><b>7&nbsp;%&nbsp;p.a.*</b><span>vorgesehene Zinsen</span></div><div><b>100&nbsp;%</b><span>digital verwaltet</span></div></div>
+ <p class="fine">* Unternehmerische Beteiligung, kein Festzinsprodukt. Zinsen nicht garantiert.</p>
+</div>
+<div class="hA__visual">
+ <div class="hA__photo"><img src="../assets/img/hero.webp" alt=""></div>
+ <img class="hA__phone" src="../assets/img/portal-app.webp" alt="">
+ <div class="hA__card glass"><small>Beispiel · 5 Jahre</small><strong>14.173&nbsp;€</strong><div class="hA__bar"><i></i><u></u></div><p>5.000&nbsp;€ Start + 100&nbsp;€/Monat bei 7&nbsp;%*</p></div>
+ <div class="hA__badge glass"><b>✓</b><span>Teil der Gerlach<br>Immobilien Gruppe</span></div>
+</div>
+</div></section>
+<section class="section"><div class="wrap split"><div class="split__media"><img src="../assets/img/schluesseluebergabe.webp" alt=""></div><div><h2>Früh investiert.<br>Zukunft gebaut.</h2><p>Folgeabschnitt zur Orientierung …</p></div></div></section>
+</main><script src="../assets/js/site.js?v=2"></script></body></html>
