@@ -673,9 +673,9 @@ def home():
 <section class="section section--navy">
   <div class="wrap">
     <div class="head head--row">
-      <div>
+      <div class="wide">
         <p class="kicker">Wertschöpfungskette</p>
-        <h2>Immobilienkompetenz aus einer Hand.</h2>
+        <h2 class="one-line">Immobilienkompetenz aus einer Hand.</h2>
         <p class="lead">Sechs Schritte, ein Team: Wir begleiten Wohnimmobilien vom Ankauf bis zur langfristigen Bewirtschaftung.</p>
       </div>
       <a class="more" href="{B}geschaeftsbereiche/">Alle Geschäftsbereiche</a>
@@ -688,7 +688,7 @@ def home():
   <div class="wrap">
     <div class="head">
       <p class="kicker">Die Gruppe</p>
-      <h2>Unsere Unternehmensgruppe und Marken</h2>
+      <h2 class="one-line">Unsere Unternehmensgruppe und Marken</h2>
       <p class="lead">Spezialisierte Unternehmen und Marken unter einem Dach, jeweils mit klarem Auftrag.</p>
     </div>
     {arch()}
@@ -991,7 +991,7 @@ def geschaeftsbereiche():
   <div class="wrap">
     <div class="head">
       <p class="kicker">Unsere Unternehmen &amp; Marken</p>
-      <h2>Unsere Unternehmensgruppe und Marken</h2>
+      <h2 class="one-line">Unsere Unternehmensgruppe und Marken</h2>
       <p class="lead">Jedes Unternehmen hat einen klaren Auftrag. Gemeinsam bilden sie das Immobilien-Ökosystem der GIG.</p>
     </div>
     {arch()}

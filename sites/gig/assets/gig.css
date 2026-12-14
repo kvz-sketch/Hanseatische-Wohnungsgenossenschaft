@@ -419,3 +419,6 @@ legend { font-weight: 650; color: var(--navy); margin-bottom: 12px; font-size: 1
 .grid-2 > .brand-card .logo { height: 96px; width: 220px; }
 .grid-2 > .brand-card .logo img { max-height: 64px; }
 .brand-card { align-content: start; }
+.head--row > .wide { max-width: none; }
+@media (min-width: 861px) { .one-line { white-space: nowrap; } }
+.head:has(.one-line) { max-width: none; }
