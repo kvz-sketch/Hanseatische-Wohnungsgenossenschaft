@@ -32,3 +32,9 @@ videoplan-data/
 
 # One-time edit-password hand-over file (bcrypt hash) — uploaded by hand, never committed
 public/api/videoplan-password.php
+
+# Content Hub: uploaded images and local data never go into the repo
+public/tools/content-hub/uploads/*
+!public/tools/content-hub/uploads/.htaccess
+public/tools/content-hub/data/
+public/tools/content-hub/config.php
