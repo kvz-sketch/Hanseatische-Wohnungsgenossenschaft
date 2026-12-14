@@ -1,27 +1,64 @@
-// Mobile menu, header that hides on scroll down, blocks that rise in,
-// and the contact form (opens a prepared e-mail until a backend is connected).
+// Mega menu (desktop) / accordion (mobile), figures that count up, blocks that rise in,
+// and the contact form: sends to HubSpot when portal and form IDs are set, otherwise
+// opens a prepared e-mail.
 document.documentElement.classList.add("js");
 
 const header = document.querySelector(".site-header");
 const toggle = document.querySelector(".menu-toggle");
 toggle?.addEventListener("click", () => {
+  header.style.setProperty("--menu-top", `${header.getBoundingClientRect().bottom}px`);
   const open = header.classList.toggle("menu-open");
   toggle.setAttribute("aria-expanded", String(open));
+  document.body.style.overflow = open ? "hidden" : "";
 });
 
-let lastY = window.scrollY;
-window.addEventListener("scroll", () => {
-  const y = window.scrollY;
-  if (!header.classList.contains("menu-open")) {
-    header.classList.toggle("is-hidden", y > lastY && y > 240);
-  }
-  lastY = y;
-}, { passive: true });
+const items = [...document.querySelectorAll(".nav-item")];
+const closeAll = (except) => items.forEach((it) => {
+  if (it === except) return;
+  it.classList.remove("is-open");
+  it.querySelector("button.nav-link")?.setAttribute("aria-expanded", "false");
+});
+items.forEach((item) => {
+  const btn = item.querySelector("button.nav-link");
+  if (!btn) return;
+  btn.addEventListener("click", () => {
+    const open = !item.classList.contains("is-open");
+    closeAll(item);
+    item.classList.toggle("is-open", open);
+    btn.setAttribute("aria-expanded", String(open));
+  });
+});
+document.addEventListener("click", (e) => { if (!e.target.closest(".nav")) closeAll(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeAll(); });
+// Links to anchors on the current page close the menu.
+document.querySelectorAll(".nav a").forEach((a) => a.addEventListener("click", () => {
+  closeAll();
+  header.classList.remove("menu-open");
+  toggle?.setAttribute("aria-expanded", "false");
+  document.body.style.overflow = "";
+}));
+
+const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const fmt = new Intl.NumberFormat("de-DE");
+function countUp(el) {
+  const target = Number(el.dataset.count), suffix = el.dataset.suffix || "";
+  if (reduced || !target) return;
+  const t0 = performance.now(), dur = 1400;
+  const step = (t) => {
+    const p = Math.min(1, (t - t0) / dur), eased = 1 - Math.pow(1 - p, 3);
+    el.textContent = fmt.format(Math.round(target * eased)) + suffix;
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
 
 if ("IntersectionObserver" in window) {
   const io = new IntersectionObserver((entries) => {
     for (const e of entries) {
-      if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); }
+      if (!e.isIntersecting) continue;
+      e.target.classList.add("is-in");
+      e.target.querySelectorAll("[data-count]").forEach(countUp);
+      io.unobserve(e.target);
     }
   }, { rootMargin: "0px 0px -8% 0px" });
   document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
@@ -29,20 +66,76 @@ if ("IntersectionObserver" in window) {
   document.querySelectorAll(".reveal").forEach((el) => el.classList.add("is-in"));
 }
 
+// Contact form
+const LABELS = {};
+document.querySelectorAll(".choice").forEach((c) => {
+  LABELS[c.querySelector("input").value] = c.querySelector("span").textContent;
+});
+const pre = new URLSearchParams(location.search).get("anliegen");
+if (pre) document.querySelectorAll(`input[name="anliegen"][value="${CSS.escape(pre)}"]`).forEach((i) => { i.checked = true; });
+
+function getCookie(name) {
+  return document.cookie.split("; ").find((c) => c.startsWith(name + "="))?.split("=")[1];
+}
+
 document.querySelectorAll("form[data-mailto]").forEach((form) => {
-  form.addEventListener("submit", (ev) => {
+  const status = form.querySelector(".form-status");
+  const show = (cls, text) => { status.className = `form-status full ${cls}`; status.textContent = text; status.hidden = false; };
+
+  form.addEventListener("submit", async (ev) => {
     ev.preventDefault();
     if (!form.reportValidity()) return;
     const d = new FormData(form);
+    const anliegen = d.get("anliegen");
+    const { hsPortal, hsForm, hsSubscription } = form.dataset;
+
+    if (hsPortal && hsForm) {
+      const fields = ["firstname", "lastname", "email", "phone", "message"]
+        .filter((n) => d.get(n)).map((n) => ({ name: n, value: d.get(n) }));
+      fields.push({ name: "anliegen", value: anliegen });
+      const consent = {
+        consentToProcess: true,
+        text: form.querySelector('[name="consent_processing"]').nextElementSibling.textContent.trim(),
+      };
+      if (hsSubscription && d.get("consent_marketing")) {
+        consent.communications = [{
+          value: true, subscriptionTypeId: Number(hsSubscription),
+          text: form.querySelector('[name="consent_marketing"]').nextElementSibling.textContent.trim(),
+        }];
+      }
+      const payload = {
+        fields,
+        context: { pageUri: location.href, pageName: document.title, hutk: getCookie("hubspotutk") },
+        legalConsentOptions: { consent },
+      };
+      const btn = form.querySelector('[type="submit"]');
+      btn.disabled = true;
+      try {
+        const res = await fetch(`https://api.hsforms.com/submissions/v3/integration/submit/${hsPortal}/${hsForm}`, {
+          method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload),
+        });
+        if (!res.ok) throw new Error(res.status);
+        form.reset();
+        show("ok", "Vielen Dank! Ihre Anfrage ist bei uns eingegangen. Wir melden uns zeitnah.");
+      } catch {
+        show("err", `Das hat leider nicht geklappt. Bitte schreiben Sie uns an ${form.dataset.mailto} oder rufen Sie uns an.`);
+      } finally {
+        btn.disabled = false;
+      }
+      return;
+    }
+
     const body = [
-      `Name: ${d.get("vorname")} ${d.get("nachname")}`,
+      `Anliegen: ${LABELS[anliegen] || anliegen}`,
+      `Name: ${d.get("firstname")} ${d.get("lastname")}`,
       `E-Mail: ${d.get("email")}`,
-      `Telefon: ${d.get("telefon") || "-"}`,
+      `Telefon: ${d.get("phone") || "-"}`,
+      `Marketing-Einwilligung: ${d.get("consent_marketing") ? "ja" : "nein"}`,
       "",
-      d.get("nachricht"),
+      d.get("message"),
     ].join("\n");
-    const subject = `Anfrage über gerlachgroup.de: ${d.get("vorname")} ${d.get("nachname")}`;
+    const subject = `Anfrage: ${LABELS[anliegen] || "Kontakt"} (${d.get("firstname")} ${d.get("lastname")})`;
     window.location.href = `mailto:${form.dataset.mailto}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    form.querySelector(".form-note")?.removeAttribute("hidden");
+    show("info", "Ihr E-Mail-Programm öffnet sich mit der vorbereiteten Nachricht. Bitte senden Sie sie dort ab.");
   });
 });

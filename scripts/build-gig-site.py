@@ -1,127 +1,208 @@
 #!/usr/bin/env python3
 """Build the static Gerlach Immobilien Gruppe (GIG) website in sites/gig/.
 
-The pages mirror gerlachgroup.de (Home, Über uns, Kontakt, Öffentlichkeitsarbeit,
-Karriere) with the copy of the live site, set in the Hansea Invest design system
-(Navy/Gold, Cormorant Garamond + Inter, layout patterns of hanseainvest.de).
-Header and footer live here once; run the script after changing any text:
+Relaunch structure (umbrella group / real-estate ecosystem):
+Start, Unternehmen, Geschäftsbereiche, Projekte, Partnerschaften, Insights & Wissen,
+Karriere, Kontakt. CI: Navy #141A46, Light Grey #DFE7E9, Gold #DDB851, White, Inter.
+Header, mega menu and footer live here once; run the script after changing any text:
 
     python3 scripts/build-gig-site.py
+
+While the site is a preview, every page carries noindex (see PREVIEW).
 """
 
+import json
 from html import escape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent / "sites/gig"
 
+# Preview mode: noindex on every page, robots.txt disallow, a visible banner.
+# Set to False only for the go-live on the production domain.
+PREVIEW = True
+SITE_URL = "https://gerlachgroup.de"   # canonical base of the finished site
+
+# HubSpot form (Forms API v3). Leave empty to fall back to a prepared e-mail.
+HUBSPOT_PORTAL_ID = ""
+HUBSPOT_FORM_ID = ""
+HUBSPOT_MARKETING_SUBSCRIPTION_ID = ""   # subscription type for the optional marketing consent
+
 PHONE = "+49 40 22862372-0"
 PHONE_HREF = "tel:+4940228623720"
 EMAIL = "info@gerlachgroup.de"
-ADDRESS = "Langenhorner Chaussee 155, 22415 Hamburg"
+STREET = "Langenhorner Chaussee 155"
+CITY = "22415 Hamburg"
+ADDRESS = f"{STREET}, {CITY}"
 LINKEDIN = "https://de.linkedin.com/company/gerlach-immobilien-gruppe"
 JOBS = "https://gerlach-immobilien-gruppe.jobs.personio.de/?language=de"
 JOBS_INITIATIV = "https://gerlach-immobilien-gruppe.jobs.personio.de/job/1789032?display=de"
 MAPS = "https://www.openstreetmap.org/search?query=Langenhorner%20Chaussee%20155%2C%2022415%20Hamburg"
 LEGAL = {
     "Impressum": "https://gerlachgroup.de/impressum/",
-    "Datenschutzerklärung": "https://gerlachgroup.de/datenschutzerklarung/",
+    "Datenschutz": "https://gerlachgroup.de/datenschutzerklarung/",
     "Cookie-Richtlinie": "https://gerlachgroup.de/cookie-richtlinie-eu/",
 }
+B = "{{BASE}}"          # replaced per page with the relative path to the site root
+IMG = B + "assets/img/"
 
+URL = {
+    "hswg": "https://hanseatische-wohnungsgenossenschaft.de/",
+    "invest": "https://hanseainvest.de/",
+    "grow": "https://hanseagrow.de/",
+    "kav": "https://kapitalanlagevertrieb.de/",
+    "wod": "https://wiroptimierendeinhaus.de/",
+    "wmd": "https://wirmietendeinhaus.de/",
+    "monteur": "https://monteurhero.de/",
+    "club": "https://www.clubderkapitalanleger.de/",
+    "sponsor": "https://wirsponserndeinteam.de/",
+}
+
+# Main navigation: (path, label, panel intro, [(href, title, hint)])
 NAV = [
-    ("", "Home"),
-    ("ueber-uns/", "Über uns"),
-    ("oeffentlichkeitsarbeit/", "Öffentlichkeitsarbeit"),
-    ("karriere/", "Karriere"),
-    ("kontakt/", "Kontakt"),
+    ("unternehmen/", "Unternehmen",
+     "Die Gerlach Immobilien Gruppe aus Hamburg: Menschen, Haltung und Verantwortung.", [
+         ("unternehmen/#ueber-die-gig", "Über die GIG", "Wer wir sind und wofür wir stehen"),
+         ("unternehmen/#team", "Geschäftsführung &amp; Team", "Die Menschen hinter unseren Werten"),
+         ("unternehmen/#verantwortung", "Verantwortung &amp; Engagement", "Nachhaltigkeit und Sponsoring"),
+         ("unternehmen/#auszeichnungen", "Auszeichnungen", "Siegel und Anerkennung"),
+     ]),
+    ("geschaeftsbereiche/", "Geschäftsbereiche",
+     "Immobilienkompetenz aus einer Hand: vom Ankauf bis zur Bewirtschaftung.", [
+         ("geschaeftsbereiche/#ankauf", "Immobilienankauf", "Mehrfamilienhäuser und Wohnungspakete"),
+         ("geschaeftsbereiche/#entwicklung", "Projektentwicklung &amp; Sanierung", "Bestand wertsteigernd modernisieren"),
+         ("geschaeftsbereiche/#vertrieb", "Aufteilung &amp; Immobilienvertrieb", "Aufteilen und einzeln verkaufen"),
+         ("geschaeftsbereiche/#investments", "Investments &amp; Vermögensaufbau", "Lösungen für private und institutionelle Anleger"),
+         ("geschaeftsbereiche/#vermietung", "Vermietung &amp; Verwaltung", "Bestände langfristig betreuen"),
+         ("geschaeftsbereiche/#marken", "Unsere Unternehmen &amp; Marken", "Die Gruppe im Überblick"),
+     ]),
+    ("projekte/", "Projekte", None, None),
+    ("partner/", "Partnerschaften",
+     "Gemeinsam mehr erreichen: Zusammenarbeit mit der Gerlach Immobilien Gruppe.", [
+         ("partner/#vertriebspartner", "Vertriebspartner", "Für Finanz- und Immobilienberater"),
+         ("partner/#affiliate", "Affiliate-Partner", "Empfehlen und Reichweite teilen"),
+         ("partner/#makler", "Makler &amp; Projektentwickler", "Objekte anbieten, Projekte gemeinsam umsetzen"),
+         ("partner/#institutionell", "Institutionelle Investoren", "Kooperationen und Co-Investments"),
+     ]),
+    ("insights/", "Insights &amp; Wissen",
+     "Wissen rund um Immobilien als Kapitalanlage: Bücher, Presse und mehr.", [
+         ("insights/#buch", "Bücher &amp; Hörbücher", "Der SPIEGEL-Bestseller von Stephan Gerlach"),
+         ("insights/#presse", "Presse &amp; News", "Die GIG in den Medien"),
+         ("insights/#themen", "Reports, Blog &amp; Videos", "In Vorbereitung"),
+     ]),
+    ("karriere/", "Karriere", None, None),
 ]
 
-LINKEDIN_ICON = (
-    '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56'
-    'v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 '
-    '3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45Z'
-    'M22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 '
-    '22.22 0Z"/></svg>'
-)
+CHEVRON = ('<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" '
+           'fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>')
 
 
-def page(slug, title, description, body):
+def nav_html(base, slug):
+    out = []
+    for path, label, intro, items in NAV:
+        current = slug.startswith(path)
+        if not items:
+            cur = ' aria-current="page"' if current else ""
+            out.append(f'      <div class="nav-item"><a class="nav-link" href="{base}{path}"{cur}>{label}</a></div>')
+            continue
+        links = "\n".join(
+            f'            <li><a href="{base}{href}"><strong>{t}</strong><span>{h}</span></a></li>' for href, t, h in items)
+        out.append(f"""      <div class="nav-item{' is-current' if current else ''}">
+        <button class="nav-link" type="button" aria-expanded="false">{label} {CHEVRON}</button>
+        <div class="nav-panel">
+          <div class="wrap">
+            <div class="nav-panel-intro">
+              <h3>{label}</h3>
+              <p>{intro}</p>
+              <a class="more" href="{base}{path}">Zur Übersicht</a>
+            </div>
+            <ul>
+{links}
+            </ul>
+          </div>
+        </div>
+      </div>""")
+    return "\n".join(out)
+
+
+def page(slug, title, description, body, jsonld=None):
     depth = slug.count("/")
     base = "../" * depth
-    nav = "\n".join(
-        f'      <a href="{base}{href}"{" aria-current=\"page\"" if href == slug else ""}>{label}</a>'
-        for href, label in NAV
-    )
-    legal = "\n".join(f'          <li><a href="{url}">{label}</a></li>' for label, url in LEGAL.items())
-    pages = "\n".join(f'          <li><a href="{base}{href}">{label}</a></li>' for href, label in NAV)
+    robots = '\n  <meta name="robots" content="noindex, nofollow">' if PREVIEW else ""
+    banner = ('<div class="preview-bar">Vorschau der neuen Website. Inhalte und Kennzahlen werden derzeit '
+              'abgestimmt und sind noch nicht freigegeben.</div>\n') if PREVIEW else ""
+    ld = ""
+    for block in jsonld or []:
+        ld += f'\n  <script type="application/ld+json">{json.dumps(block, ensure_ascii=False)}</script>'
+    legal = "".join(f'<a href="{u}">{l}</a>' for l, u in LEGAL.items())
+
+    def col(title, rows):
+        lis = "\n".join(f"          <li>{r}</li>" for r in rows)
+        return f'      <div>\n        <span class="footer-label">{title}</span>\n        <ul>\n{lis}\n        </ul>\n      </div>'
+
+    areas = [f'<a href="{base}{h}">{t}</a>' for h, t, _ in NAV[1][3][:5]]
+    brands = [f'<a href="{URL[k]}" rel="noopener" target="_blank">{n}</a>' for k, n in [
+        ("hswg", "Hanseatische Wohnungsgenossenschaft eG"), ("invest", "Hanseatische Invest eG"),
+        ("grow", "Hansea Grow"), ("kav", "Kapitalanlagevertrieb.de"), ("wod", "wiroptimierendeinhaus.de"),
+        ("wmd", "wirmietendeinhaus.de")]] + [f'<a href="{base}geschaeftsbereiche/#marken">Alle Marken</a>']
+    company = [f'<a href="{base}{p}">{l}</a>' for p, l in [
+        ("unternehmen/", "Über die GIG"), ("projekte/", "Projekte"), ("partner/", "Partnerschaften"),
+        ("insights/", "Insights &amp; Wissen"), ("karriere/", "Karriere"), ("kontakt/", "Kontakt")]]
+    contact = [f"{STREET}<br>{CITY}", f'<a href="{PHONE_HREF}">{PHONE}</a>', f'<a href="mailto:{EMAIL}">{EMAIL}</a>',
+               f'<a href="{LINKEDIN}" rel="noopener" target="_blank">LinkedIn</a>']
+    canonical = f"{SITE_URL}/{slug}"
     html = f"""<!DOCTYPE html>
 <html lang="de">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{escape(title)}</title>
-  <meta name="description" content="{escape(description)}">
+  <meta name="description" content="{escape(description)}">{robots}
+  <link rel="canonical" href="{canonical}">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
   <meta property="og:title" content="{escape(title)}">
   <meta property="og:description" content="{escape(description)}">
-  <meta property="og:image" content="https://gerlachgroup.de/assets/img/hero-hamburg.jpg">
+  <meta property="og:url" content="{canonical}">
+  <meta property="og:image" content="{SITE_URL}/assets/img/hero-hamburg.jpg">
   <meta name="theme-color" content="#141a46">
   <link rel="icon" type="image/png" href="{base}assets/img/logo-gig-mark.png">
-  <link rel="preload" href="{base}assets/fonts/cormorant-garamond-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{base}assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{base}assets/gig.css">
-  <script src="{base}assets/gig.js" defer></script>
+  <script src="{base}assets/gig.js" defer></script>{ld}
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
-<header class="site-header">
+{banner}<header class="site-header">
   <div class="wrap">
     <a class="brand" href="{base}" aria-label="Gerlach Immobilien Gruppe, Startseite">
       <img src="{base}assets/img/logo-gig-mark.png" alt="" width="583" height="395">
       <span class="brand-name">Gerlach<br>Immobilien Gruppe</span>
     </a>
     <nav class="nav" aria-label="Hauptnavigation">
-{nav}
+{nav_html(base, slug)}
     </nav>
-    <a class="header-social" href="{LINKEDIN}" aria-label="Gerlach Immobilien Gruppe auf LinkedIn" rel="noopener" target="_blank">{LINKEDIN_ICON}</a>
-    <a class="btn btn--gold header-cta" href="{base}kontakt/">Gespräch vereinbaren</a>
+    <a class="btn btn--navy header-cta" href="{base}kontakt/">Kontakt</a>
     <button class="menu-toggle" type="button" aria-label="Menü" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
 </header>
 <main id="inhalt">
-{body.replace("{{BASE}}", base)}
+{body.replace(B, base)}
 </main>
 <footer class="site-footer">
   <div class="wrap">
     <div class="footer-top">
-      <div class="footer-brand">
+      <div>
         <div class="brand"><img src="{base}assets/img/logo-gig-mark-weiss.png" alt="" width="583" height="395" loading="lazy"><span class="brand-name">Gerlach<br>Immobilien Gruppe</span></div>
-        <p>Mit Leidenschaft und Nachhaltigkeit verwandelt GIG Immobilien und ist damit Vorreiter für moderne Wohnträume in ganz Norddeutschland.</p>
+        <p>Die Hamburger Immobiliengruppe für Ankauf, Entwicklung, Vermarktung und Bewirtschaftung von Wohnimmobilien und Investmentlösungen für private und institutionelle Anleger.</p>
       </div>
-      <div>
-        <span class="footer-label">Seiten</span>
-        <ul>
-{pages}
-        </ul>
-      </div>
-      <div>
-        <span class="footer-label">Rechtliches</span>
-        <ul>
-{legal}
-        </ul>
-      </div>
-      <div>
-        <span class="footer-label">Standort</span>
-        <ul>
-          <li>Langenhorner Chaussee 155<br>22415 Hamburg</li>
-          <li><a href="{PHONE_HREF}">{PHONE}</a></li>
-          <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
-          <li><a class="social" href="{LINKEDIN}" rel="noopener" target="_blank">{LINKEDIN_ICON} LinkedIn</a></li>
-        </ul>
-      </div>
+{col("Geschäftsbereiche", areas)}
+{col("Marken", brands)}
+{col("Unternehmen", company)}
+{col("Kontakt", contact)}
     </div>
     <div class="footer-bottom">
-      <span>© Gerlach Verwaltungs- und Beteiligungsges.mbH</span>
-      <span>Ein Unternehmen der Gerlach Immobilien Gruppe · Hamburg</span>
+      <span>© Gerlach Immobilien Gruppe · Hamburg</span>
+      <span class="footer-legal">{legal}</span>
     </div>
   </div>
 </footer>
@@ -134,96 +215,28 @@ def page(slug, title, description, body):
     print("wrote", out.relative_to(ROOT.parent.parent))
 
 
-IMG = "{{BASE}}assets/img/"
-
-
 def img(name, alt, w, h, lazy=True, cls=None):
     c = f' class="{cls}"' if cls else ""
-    loading = ' loading="lazy" decoding="async"' if lazy else ""
+    loading = ' loading="lazy" decoding="async"' if lazy else ' fetchpriority="high"'
     return f'<img{c} src="{IMG}{name}" alt="{escape(alt)}" width="{w}" height="{h}"{loading}>'
 
 
-def page_hero(eyebrow, title, text, image):
+def page_hero(kicker, title, text, image=None, crumb=None):
     p = f"\n    <p>{text}</p>" if text else ""
-    return f"""<section class="page-hero" style="background-image:url('{IMG}{image}')">
-  <div class="wrap">
-    <span class="eyebrow">{eyebrow}</span>
+    style = f' style="--img:url(\'{IMG}{image}\')"' if image else ""
+    cls = "page-hero page-hero--img" if image else "page-hero"
+    crumbs = f'\n    <nav class="crumbs" aria-label="Brotkrumen"><a href="{B}">Start</a><span>/</span>{crumb or kicker}</nav>'
+    return f"""<section class="{cls}"{style}>
+  <div class="wrap">{crumbs}
+    <p class="kicker">{kicker}</p>
     <h1>{title}</h1>{p}
   </div>
 </section>"""
 
 
-def contact_section(heading="Interesse? Sprechen Sie mit uns.", intro=None):
-    intro = intro or "Wir freuen uns auf Ihre Anfrage per E-Mail, über das Kontaktformular oder Ihren Anruf."
-    return f"""<section class="section" id="kontakt">
-  <div class="wrap split split--wide">
-    <div class="reveal">
-      <span class="eyebrow">Kontaktieren Sie uns</span>
-      <h2>{heading}</h2>
-      <p class="lead">{intro}</p>
-      {contact_form()}
-    </div>
-    <aside class="contact-card reveal" aria-label="Kontaktdaten">
-      <span class="eyebrow">Gerlach Immobilien Gruppe</span>
-      <h3>So erreichen Sie uns</h3>
-      <ul class="contact-list">
-        <li><span>Telefon</span><a href="{PHONE_HREF}">{PHONE}</a></li>
-        <li><span>E-Mail</span><a href="mailto:{EMAIL}">{EMAIL}</a></li>
-        <li><span>Adresse</span><a href="{MAPS}" rel="noopener" target="_blank">{ADDRESS}</a></li>
-        <li><span>LinkedIn</span><a href="{LINKEDIN}" rel="noopener" target="_blank">Gerlach Immobilien Gruppe</a></li>
-      </ul>
-    </aside>
-  </div>
-</section>"""
+def ticks(items):
+    return '<ul class="ticks">' + "".join(f"<li>{i}</li>" for i in items) + "</ul>"
 
-
-def contact_form():
-    legal = LEGAL["Datenschutzerklärung"]
-    return f"""<form class="form" data-mailto="{EMAIL}" style="margin-top:32px">
-        <div class="field"><label for="vorname">Vorname*</label><input id="vorname" name="vorname" autocomplete="given-name" required></div>
-        <div class="field"><label for="nachname">Nachname*</label><input id="nachname" name="nachname" autocomplete="family-name" required></div>
-        <div class="field"><label for="email">E-Mail*</label><input id="email" name="email" type="email" autocomplete="email" required></div>
-        <div class="field"><label for="telefon">Telefonnummer</label><input id="telefon" name="telefon" type="tel" autocomplete="tel"></div>
-        <div class="field full"><label for="nachricht">Nachricht*</label><textarea id="nachricht" name="nachricht" required></textarea></div>
-        <label class="consent full"><input type="checkbox" name="einwilligung" required>
-          <span>Ich bin einverstanden, dass die GIG meine Angaben speichert und verarbeitet, um meine Anfrage zu beantworten. Mehr dazu in der <a href="{legal}">Datenschutzerklärung</a>.</span></label>
-        <div class="full"><button class="btn btn--gold" type="submit">Anfrage senden</button></div>
-        <p class="form-note full" hidden>Ihr E-Mail-Programm öffnet sich mit der vorbereiteten Nachricht. Bitte senden Sie sie dort ab.</p>
-      </form>"""
-
-
-# ------------------------------------------------------------------ Home
-
-COMPANIES = [
-    ("logo-hwg.png", 451, 150, "Hanseatische Wohnungsgenossenschaft eG",
-     "Die Hanseatische Wohnungsgenossenschaft hat es sich zum Ziel gesetzt, mindestens einem Menschen pro Tag auf "
-     "dem Weg zu Vermögensaufbau und finanzieller Freiheit zu helfen. Wir beraten unsere Käufer gemäß ihrer "
-     "Lebensplanung und begleiten sie von der Finanzierung über den Kauf bis zur späteren Bewirtschaftung und dem "
-     "Aufbau eines Portfolios.",
-     "https://hanseatische-wohnungsgenossenschaft.de/"),
-    ("logo-wiroptimierendeinhaus.png", 467, 114, "wiroptimierendeinhaus.de",
-     "Projektentwicklung als Service: ob Mehrfamilienhaus, Wohnung oder Einfamilienhaus. Unser Expertenteam bringt "
-     "das Wissen aus mehreren hundert Transaktionen ein, um den Wert Ihrer Immobilie nachhaltig zu erhöhen. "
-     "Spezialisiert auf Norddeutschland, auf Wunsch auch darüber hinaus.",
-     "https://wiroptimierendeinhaus.de/"),
-    ("logo-wirmietendeinhaus.png", 471, 121, "wirmietendeinhaus.de",
-     "Wir mieten Immobilien unkompliziert an, renovieren sie und vermieten sie möbliert als WGs und Business "
-     "Apartments weiter. Für Eigentümer heißt das: mehr mit der Immobilie verdienen und weniger Arbeit in die "
-     "Verwaltung stecken.",
-     "https://wirmietendeinhaus.de/"),
-    ("logo-club.png", 418, 225, "Club der Kapitalanleger",
-     "Der exklusive Club der Kapitalanleger der Gerlach Immobilien Gruppe und der Hanseatischen Invest eG: Zugang zu "
-     "hochwertigen Immobilieninvestitionen, einem Netzwerk von Experten, Events und Ressourcen für Ihre Investitionen.",
-     "https://www.clubderkapitalanleger.de/"),
-]
-
-BRANDS = [
-    ("logo-gig-akademie.png", "GIG Akademie"),
-    ("logo-hansea-finance.png", "Hansea Finance"),
-    ("logo-hausverwaltung.png", "Hanseatische Hausverwaltung"),
-    ("logo-wirkaufendeinenhandwerksbetrieb.png", "wirkaufendeinenhandwerksbetrieb.de"),
-    ("logo-deintausender.png", "deintausender.de"),
-]
 
 QUOTES = [
     ("", "Ich hatte schon lange den Wunsch, in Immobilien zu investieren, zögerte jedoch wegen des erwarteten Aufwands "
@@ -236,299 +249,6 @@ QUOTES = [
                     "Von der Finanzierung bis zur Schlüsselübergabe vergingen nur 9 Wochen.",
      "Sophia D.", "36, Bremen"),
 ]
-
-AWARDS = [
-    ("siegel-top-100-unternehmer-2024.png", "Top 100 Unternehmer 2024, ERFOLG Magazin"),
-    ("siegel-top-100-coaches-berater-2024.png", "Top 100 Coaches & Berater 2024, ERFOLG Magazin"),
-    ("siegel-top-100-coaches-berater-2025.png", "Top 100 Coaches & Berater 2025, ERFOLG Magazin"),
-    ("siegel-top-experte-2026.png", "Top Experte 2026"),
-]
-
-
-def awards_row():
-    return "\n".join(f"      {img(f, alt, 224, 360)}" for f, alt in AWARDS)
-
-
-def home():
-    companies = []
-    for logo, w, h, name, text, url in COMPANIES:
-        companies.append(f"""    <article class="company reveal">
-      <div class="company-logo">{img(logo, name + ' Logo', w, h)}</div>
-      <div class="company-body">
-        <h3>{name}</h3>
-        <p>{text}</p>
-        <a class="link-arrow" href="{url}" rel="noopener" target="_blank">Mehr erfahren</a>
-      </div>
-    </article>""")
-    hansea = f"""    <article class="company company--featured reveal">
-      <div class="company-logo">{img('logo-hanseainvest.png', 'Hanseatische Invest eG Logo', 438, 282)}</div>
-      <div class="company-body">
-        <span class="eyebrow">Beteiligung ab 10.000 €</span>
-        <h3>Hanseatische Invest eG</h3>
-        <p>Sie möchten nicht nur aktiv in Immobilien investieren, sondern Eigenkapital auch passiv für sich arbeiten lassen?
-        Als investierendes Mitglied der Hanseatischen Invest eG beteiligen Sie sich an echten Wohnungsprojekten. Ihr Kapital
-        ermöglicht es uns, Immobilienprojekte effizient umzusetzen und Mehrwerte zu schaffen.</p>
-        <div class="facts">
-          <div>10.000 €<span>je Anteil</span></div>
-          <div>7 % p. a.*<span>vorgesehene Verzinsung</span></div>
-          <div>je Quartal<span>Auszahlung</span></div>
-          <div>12 Monate<span>Mindestlaufzeit</span></div>
-        </div>
-        <p class="fineprint">* Die Verzinsung ist nicht garantiert. Genossenschaftsanteile sind eine unternehmerische Beteiligung mit Verlustrisiko.</p>
-        <a class="link-arrow" href="https://www.hanseainvest.de/" rel="noopener" target="_blank">Zur Hanseatischen Invest eG</a>
-      </div>
-    </article>"""
-    sponsor = f"""    <article class="company company--featured company--photo reveal">
-      <div class="company-logo">{img('wirsponserndeinteam.jpg', 'Mannschaftsfotos und Trikots gesponserter Teams', 1000, 707)}</div>
-      <div class="company-body">
-        <span class="eyebrow">Sponsoring</span>
-        <h3>wirsponserndeinteam.de</h3>
-        <p>Als Teil der Gerlach Immobilien Gruppe unterstützen wir Teams und Vereine durch gezieltes Sponsoring: Wir bieten unseren
-        Schwesterunternehmen attraktive Werbemöglichkeiten und begleiten Sportler auf ihrem Weg zum Erfolg. Von Amateurmannschaften
-        bis zum aktuellen Hallenhockey-Weltmeister M35: Wir sind dabei.</p>
-        <p>Wir wollen der Gesellschaft etwas zurückgeben und Sportvereine entlasten, damit sie sich auf das Wesentliche konzentrieren
-        können: den Sport. Um die Finanzen kümmern wir uns.</p>
-        <a class="link-arrow" href="https://wirsponserndeinteam.de/" rel="noopener" target="_blank">Zu wirsponserndeinteam.de</a>
-      </div>
-    </article>"""
-    brands = "\n".join(f"      <div>{img(f, alt, 400, 160)}</div>" for f, alt in BRANDS)
-    quotes = "\n".join(f"""    <figure class="quote {cls} reveal" style="margin:0">
-      <blockquote>{text}</blockquote>
-      <footer><strong>{name}</strong>{where}</footer>
-    </figure>""" for cls, text, name, where in QUOTES)
-
-    body = f"""<section class="hero" style="background-image:url('{IMG}hero-hamburg.jpg')">
-  <div class="wrap">
-    <div class="hero-panel">
-      <span class="eyebrow">Gerlach Immobilien Gruppe</span>
-      <h1>Wir entwickeln Werte.</h1>
-      <p>Erwerb, Sanierung und Entwicklung von Mehrfamilienhäusern in Norddeutschland, mit Tochterunternehmen
-      für jeden Schritt vom Ankauf bis zur Kapitalanlage.</p>
-      <div class="btn-row">
-        <a class="btn btn--gold" href="{{{{BASE}}}}kontakt/">Kontakt aufnehmen</a>
-        <a class="link-arrow" href="#unternehmen" style="color:#fff">Unsere Unternehmen</a>
-      </div>
-    </div>
-    <div class="hero-tag"><span class="eyebrow">Standort</span><strong>Hamburg</strong><br>Langenhorner Chaussee 155</div>
-  </div>
-</section>
-
-<section class="band" aria-label="Unser Vorgehen">
-  <div class="wrap">
-    <div>
-      <h2>Ihr Weg zum nachhaltigen Vermögensaufbau.</h2>
-      <p>Individuelle Immobilienlösungen, in vier klaren Schritten.</p>
-    </div>
-    <ol class="steps">
-      <li>Anfrage</li>
-      <li>Auswertung</li>
-      <li>Optionen</li>
-      <li>Umsetzung</li>
-    </ol>
-  </div>
-</section>
-
-<section class="section section--grey">
-  <div class="wrap split">
-    <div class="reveal">
-      <span class="eyebrow">Unsere Geschäftsbereiche</span>
-      <h2>Wir haben unsere Geschäftsbereiche in den letzten Jahren strategisch erweitert.</h2>
-      <p>Die GIG spezialisiert sich auf den Erwerb und die Entwicklung von Mehrfamilienhäusern in Norddeutschland und
-      verfolgt die Vision, sanierungsbedürftige Häuser nachhaltig zu gestalten. Durch unser umfangreiches Netzwerk
-      erkennen wir schnell Potenziale und setzen Projekte effizient um, um moderne Wohnträume zu schaffen.</p>
-      <p>Mit Beteiligungen und der Einbindung ausgewählter externer Investoren decken wir zusammen mit unseren
-      Tochterunternehmen die gesamte Wertschöpfungskette ab, von Bestandsimmobilien bis zu Kapitalanlagen. So tragen
-      wir aktiv zur Klimawende bei und erweitern unser Portfolio um nachhaltig gestaltete Objekte.</p>
-      <div class="btn-row"><a class="btn btn--navy" href="{{{{BASE}}}}ueber-uns/">Über uns</a><a class="link-arrow" href="{{{{BASE}}}}kontakt/">Kontakt</a></div>
-    </div>
-    <div class="photo photo--tall reveal">{img('wohnung-schlafzimmer.jpg', 'Sanierte Dachgeschosswohnung mit Schlafzimmer', 1400, 940)}</div>
-  </div>
-</section>
-
-<section class="section section--tight">
-  <div class="wrap center">
-    <span class="eyebrow">Ausgezeichnet</span>
-    <h2 style="margin-bottom:40px">Anerkennung für unsere Arbeit</h2>
-    <div class="awards reveal">
-{awards_row()}
-    </div>
-  </div>
-</section>
-
-<section class="section section--grey" id="unternehmen">
-  <div class="wrap">
-    <div class="section-head section-head--row">
-      <div>
-        <span class="eyebrow">Unternehmensgruppe</span>
-        <h2>Unsere Tochterunternehmen</h2>
-        <p class="lead" style="margin:0">Unsere Marken decken die ganze Kette ab: vom Ankauf über die Entwicklung bis zur Vermietung und Kapitalanlage.</p>
-      </div>
-    </div>
-    <div class="grid-2">
-{hansea}
-{chr(10).join(companies)}
-{sponsor}
-    </div>
-    <div style="margin-top:56px">
-      <p class="small muted center" style="margin-bottom:16px">Weitere Marken der Gruppe</p>
-      <div class="brands">
-{brands}
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section section--cream">
-  <div class="wrap center">
-    <p class="statement reveal">„Mit Leidenschaft und Nachhaltigkeit verwandeln wir Immobilien in moderne Wohnträume.“</p>
-    <p class="small" style="margin-top:20px;color:var(--gold-700);font-weight:600">Unser Anspruch als Gerlach Immobilien Gruppe</p>
-  </div>
-</section>
-
-<section class="section">
-  <div class="wrap">
-    <div class="section-head center">
-      <span class="eyebrow">Stimmen unserer Kunden</span>
-      <h2>Was unsere Kunden sagen</h2>
-    </div>
-    <div class="quotes">
-{quotes}
-    </div>
-  </div>
-</section>
-
-<section class="section section--grey section--tight">
-  <div class="wrap grid-3">
-    <div class="photo photo--wide reveal">{img('wohnung-wohnraum.jpg', 'Modernisierter Wohnraum mit Wendeltreppe', 1400, 945)}</div>
-    <div class="photo photo--wide reveal">{img('wohnung-essbereich.jpg', 'Heller Essbereich nach der Sanierung', 1400, 933)}</div>
-    <div class="photo photo--wide reveal">{img('altbau-hamburg.jpg', 'Altbauten in Hamburg', 500, 340)}</div>
-  </div>
-</section>
-
-{contact_section("Interesse? Dann nehmen Sie direkt mit uns Kontakt auf.")}"""
-    page("", "Gerlach Immobilien Gruppe | Wir entwickeln Werte",
-         "Die Gerlach Immobilien Gruppe (GIG) erwirbt, saniert und entwickelt Mehrfamilienhäuser in Norddeutschland. "
-         "Mit ihren Tochterunternehmen deckt sie die ganze Wertschöpfungskette ab.", body)
-
-
-# ------------------------------------------------------------------ Über uns
-
-TEAM = [
-    ("team-stephan-gerlach.jpg", "Stephan Gerlach", "CEO"),
-    ("team-sophia-dobuch.jpg", "Sophia Dobuch", "COO"),
-    ("team-rainer-bartlau.jpg", "Rainer Bartlau", "Chief Rental Officer"),
-    ("team-kai-raila.jpg", "Kai Raila", "CCO"),
-    ("team-clemens-loescher.jpg", "Clemens Löscher", "CFO"),
-    ("team-falk-ostermann.jpg", "Falk Ostermann", "Director Relationship Management"),
-]
-
-
-def ueber_uns():
-    team = "\n".join(f"""    <article class="member reveal">
-      <div class="member-photo">{img(f, 'Porträt ' + name, 640, 800)}</div>
-      <div class="member-body">
-        <div><h3>{name}</h3><p>{role}</p></div>
-        <a href="{{{{BASE}}}}kontakt/" aria-label="{name} kontaktieren">→</a>
-      </div>
-    </article>""" for f, name, role in TEAM)
-    mosaic = "\n".join(f"      {img(f'sponsoring-{i}.jpg', alt, 700, 700)}" for i, alt in [
-        (1, "Gerahmtes Trikot mit GIG-Logo"), (2, "Banner von wirmietendeinhaus.de am Spielfeldrand"),
-        (3, "Teamjacke mit Sponsorenlogo"), (4, "Spieler in Teamjacken mit Sponsorenlogo")])
-    body = f"""{page_hero("Über uns", "Wir entwickeln Werte.", "Nachhaltige Immobilienentwicklung in Norddeutschland, aus Hamburg.", "hero-ueber-uns.jpg")}
-
-<section class="section">
-  <div class="wrap split">
-    <div class="reveal">
-      <span class="eyebrow">Die GIG</span>
-      <h2>Gestalter der Zukunft des Wohnens</h2>
-      <p>Die GIG steht für nachhaltige Immobilienentwicklung in Norddeutschland. Unser Ziel: moderne Wohnträume in
-      Mehrfamilienhäusern zu schaffen, die sowohl ästhetischen als auch ökologischen Ansprüchen gerecht werden.</p>
-      <p>Durch die enge Zusammenarbeit mit Partnern und Tochterunternehmen decken wir die gesamte Wertschöpfungskette
-      von der Auswahl bis zur Vermarktung der Immobilien ab. Unser Fokus liegt auf der nachhaltigen Transformation
-      sanierungsbedürftiger Häuser, wobei wir stets auf effiziente Umsetzung und den Beitrag zur Klimawende achten.</p>
-      <p>Bei GIG verbinden wir Generationen und verbessern die Lebensqualität durch verantwortungsvolles Bauen.</p>
-      <div class="btn-row"><a class="btn btn--gold" href="{{{{BASE}}}}kontakt/">Kontakt aufnehmen</a></div>
-    </div>
-    <div class="photo photo--tall reveal">{img('ueber-uns-buero.jpg', 'Zwei Mitarbeitende der GIG im Büro am Bildschirm', 1000, 1497)}</div>
-  </div>
-</section>
-
-<section class="section section--grey">
-  <div class="wrap">
-    <div class="section-head"><span class="eyebrow">Wofür wir stehen</span><h2>Drei Grundsätze</h2></div>
-    <div class="grid-3">
-      <div class="card reveal"><div class="stat">01</div><h3>Nachhaltig</h3><p>Wir sanieren Bestand statt neu zu bauen und machen sanierungsbedürftige Häuser fit für die Zukunft.</p></div>
-      <div class="card reveal"><div class="stat">02</div><h3>Aus einer Hand</h3><p>Ankauf, Entwicklung, Vermietung und Kapitalanlage: Unsere Tochterunternehmen decken die ganze Kette ab.</p></div>
-      <div class="card reveal"><div class="stat">03</div><h3>Regional</h3><p>Wir kennen Norddeutschland, erkennen Potenziale schnell und setzen Projekte effizient um.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="section section--navy on-navy">
-  <div class="wrap split">
-    <div class="reveal">
-      <span class="eyebrow">Sponsoring</span>
-      <h2>Mehr als ein Dutzend Sportmannschaften</h2>
-      <p>Wir sind stolz darauf, mittlerweile mehr als ein Dutzend Sportmannschaften zu sponsern. Für neue
-      Sponsoring-Anfragen bitten wir um eine kurze Bewerbung: Beschreiben Sie, wie beide Seiten von einer Partnerschaft
-      profitieren könnten. Wir freuen uns darauf, mehr über Ihre Vision zu erfahren und Synergien zu erkunden.</p>
-      <div class="btn-row">
-        <a class="btn btn--gold" href="{{{{BASE}}}}kontakt/">Sponsoring anfragen</a>
-        <a class="link-arrow" href="https://wirsponserndeinteam.de/" rel="noopener" target="_blank">wirsponserndeinteam.de</a>
-      </div>
-    </div>
-    <div class="mosaic reveal">
-{mosaic}
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="eyebrow">Unser Team</span>
-      <h2>Unsere Führungsspitze auf einen Blick</h2>
-      <p class="lead">Passionierte Experten treiben Innovation und Nachhaltigkeit voran.</p>
-    </div>
-    <div class="team">
-{team}
-    </div>
-  </div>
-</section>"""
-    page("ueber-uns/", "Über uns | Gerlach Immobilien Gruppe",
-         "Die GIG steht für nachhaltige Immobilienentwicklung in Norddeutschland. Lernen Sie unsere Werte, unser "
-         "Sponsoring und unsere Führungsspitze kennen.", body)
-
-
-# ------------------------------------------------------------------ Kontakt
-
-def kontakt():
-    body = f"""{page_hero("Kontakt", "Sprechen Sie mit uns.", "Wir freuen uns auf Ihre Anfrage per E-Mail, über das Kontaktformular oder Ihren Anruf.", "hero-kontakt.jpg")}
-
-{contact_section("Ihre Nachricht an die GIG", "Schreiben Sie uns, worum es geht. Wir melden uns schnellstmöglich bei Ihnen.")}
-
-<section class="section section--grey section--tight">
-  <div class="wrap grid-2">
-    <a class="map-card reveal" href="{MAPS}" rel="noopener" target="_blank" style="background-image:url('{IMG}hero-hamburg.jpg');text-decoration:none">
-      <div><span class="eyebrow">Standort</span><h3>Hamburg-Langenhorn</h3><p style="margin:0">{ADDRESS}</p><p class="link-arrow" style="color:#fff;margin-top:12px">Route planen</p></div>
-    </a>
-    <div class="card reveal" style="display:flex;flex-direction:column;justify-content:center">
-      <span class="eyebrow">Weitere Wege</span>
-      <h3>Für Bewerbungen, Presse und Sponsoring</h3>
-      <ul class="arrow-list">
-        <li><a href="{{{{BASE}}}}karriere/">Karriere und offene Stellen</a></li>
-        <li><a href="{{{{BASE}}}}oeffentlichkeitsarbeit/">Presse und Öffentlichkeitsarbeit</a></li>
-        <li><a href="https://wirsponserndeinteam.de/" rel="noopener" target="_blank">Sponsoring-Anfragen</a></li>
-        <li><a href="https://www.hanseainvest.de/" rel="noopener" target="_blank">Mitgliedschaft in der Hanseatischen Invest eG</a></li>
-      </ul>
-    </div>
-  </div>
-</section>"""
-    page("kontakt/", "Kontakt | Gerlach Immobilien Gruppe",
-         f"Kontakt zur Gerlach Immobilien Gruppe: {PHONE}, {EMAIL}, {ADDRESS}.", body)
-
-
-# ------------------------------------------------------------------ Öffentlichkeitsarbeit
 
 PRESS = [
     ("coachingass", "Coaching Ass", "https://coachingass.de/stephan-gerlach/",
@@ -582,131 +302,959 @@ PRESS = [
 ]
 
 
-def oeffentlichkeitsarbeit():
-    key, source, url, title, teaser = PRESS[0]
-    featured = f"""<a class="press-featured reveal" href="{url}" rel="noopener" target="_blank">
-      <div class="press-thumb">{img('presse-' + key + '.jpg', '', 640, 420, lazy=False)}</div>
-      <div class="press-body">
-        <span class="press-source">Neu · {source}</span>
-        <h3>{title}</h3>
-        <p>{teaser}</p>
-        <span class="link-arrow">Artikel lesen</span>
-      </div>
-    </a>"""
-    items = "\n".join(f"""      <a class="press-item reveal" href="{url}" rel="noopener" target="_blank">
-        <div class="press-thumb">{img('presse-' + key + '.jpg', '', 640, 420)}</div>
-        <div class="press-body">
-          <span class="press-source">{source}</span>
-          <h3>{title}</h3>{f'{chr(10)}          <p>{teaser}</p>' if teaser else ''}
-          <span class="link-arrow">Artikel lesen</span>
-        </div>
-      </a>""" for key, source, url, title, teaser in PRESS[1:])
-    body = f"""{page_hero("Öffentlichkeitsarbeit", "Die GIG in den Medien", "Interviews, Fachbeiträge und Pressemitteilungen rund um Stephan Gerlach und die Gerlach Immobilien Gruppe.", "hero-presse.jpg")}
+# ------------------------------------------------------------------ shared content
 
-<section class="section section--grey">
-  <div class="wrap">
-    {featured}
-    <div class="press">
+# Figures as published by the group on hanseainvest.de. Confirm before go-live.
+FIGURES = [
+    (1000, "+", "1.000", "Wohneinheiten", "seit Gründung der Gruppe"),
+    (100, "+", "100", "Mio. € Transaktionsvolumen", "seit Gründung der Gruppe"),
+    (300, "+", "300", "verkaufte Wohnungen", "allein im Jahr 2024"),
+    (45, "", "45", "Mitarbeitende", "in Hamburg und an weiteren Standorten"),
+]
+
+
+def figures():
+    items = "\n".join(
+        f'      <div class="figure"><b data-count="{n}" data-suffix="{escape(suf)}">{shown}{escape(suf)}</b>'
+        f"<span>{label}</span><small>{sub}</small></div>" for n, suf, shown, label, sub in FIGURES)
+    return f"""<div class="figures reveal">
 {items}
     </div>
-  </div>
-</section>
+    <p class="note" style="margin-top:20px">Angaben der Gerlach Immobilien Gruppe. Stand und Zeiträume werden vor Veröffentlichung bestätigt.</p>"""
 
-<section class="section section--tight">
-  <div class="wrap center">
-    <span class="eyebrow">Auszeichnungen</span>
-    <h2 style="margin-bottom:40px">Ausgezeichnet vom ERFOLG Magazin</h2>
-    <div class="awards reveal">
-{awards_row()}
-    </div>
-  </div>
-</section>
 
-<section class="section section--navy on-navy section--tight">
-  <div class="wrap split">
-    <div>
-      <span class="eyebrow">Presseanfragen</span>
-      <h2>Interview oder Fachbeitrag gewünscht?</h2>
-      <p>Stephan Gerlach spricht über nachhaltige Immobilienentwicklung, Sanierung und Kapitalanlage. Schreiben Sie uns.</p>
+ICON = {
+    "house": '<path d="M3 11 12 4l9 7M5 10v10h14V10" />',
+    "chart": '<path d="M4 19h16M7 15l4-4 3 3 5-6" />',
+    "key": '<circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l2 2M14 9l2 2"/>',
+    "hands": '<path d="M7 11l3-3 4 4 3-3 4 4-6 6-4-4-2 2-6-6 3-3z" />',
+}
+
+
+def icon(name):
+    return (f'<span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+            f'stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICON[name]}</svg></span>')
+
+
+PATHS = [
+    ("house", "Sie möchten Ihre Immobilie verkaufen?",
+     "Mehrfamilienhaus, Wohnungspaket oder Bestand mit Sanierungsbedarf: Wir prüfen Ihr Objekt schnell und diskret.",
+     "kontakt/?anliegen=verkauf", "Objekt anbieten"),
+    ("chart", "Sie möchten Kapital investieren?",
+     "Genossenschaftliche Beteiligungen und monatlicher Vermögensaufbau über die Unternehmen unserer Gruppe.",
+     "geschaeftsbereiche/#investments", "Investmentlösungen"),
+    ("key", "Sie suchen eine Kapitalanlagewohnung?",
+     "Geprüfte Bestandswohnungen mit Begleitung von der Auswahl über die Finanzierung bis zur Vermietung.",
+     "geschaeftsbereiche/#hswg", "Full-Service entdecken"),
+    ("hands", "Sie möchten mit uns zusammenarbeiten?",
+     "Für Vertriebspartner, Makler, Projektentwickler und institutionelle Investoren.",
+     "partner/", "Partner werden"),
+]
+
+
+def paths():
+    cards = "\n".join(f"""      <a class="path reveal" href="{B}{href}">
+        {icon(ic)}
+        <h3>{t}</h3>
+        <p>{txt}</p>
+        <span class="more">{cta}</span>
+      </a>""" for ic, t, txt, href, cta in PATHS)
+    return f'<div class="paths">\n{cards}\n    </div>'
+
+
+CHAIN = [
+    ("Ankauf &amp; Akquisition", "Wir identifizieren und erwerben Mehrfamilienhäuser und Wohnungspakete mit Entwicklungspotenzial, vor allem in Norddeutschland."),
+    ("Analyse &amp; Projektentwicklung", "Lage, Bausubstanz, Mieten und Wirtschaftlichkeit: Jedes Objekt bekommt ein klares Entwicklungskonzept."),
+    ("Sanierung &amp; Optimierung", "Wir modernisieren Bestand statt neu zu bauen und steigern Wohnqualität, Energieeffizienz und Wert."),
+    ("Aufteilung &amp; Vermarktung", "Wir teilen Häuser in Wohnungseigentum auf und vermarkten die Einheiten an Selbstnutzer und Kapitalanleger."),
+    ("Vertrieb &amp; Investment", "Über unsere Vertriebs- und Investmentgesellschaften verbinden wir Immobilien mit passenden Anlegern."),
+    ("Vermietung &amp; Bestandsmanagement", "Vermietung, Verwaltung und Betreuung sichern den Wert der Immobilien langfristig."),
+]
+
+
+def chain():
+    items = "\n".join(f'      <li class="reveal"><h3>{t}</h3><p>{d}</p></li>' for t, d in CHAIN)
+    return f'<ol class="chain">\n{items}\n    </ol>'
+
+
+# Brand architecture: group -> [(key in URL or None, name, short line)]
+ARCH = [
+    ("Investments &amp; Vermögensaufbau", [
+        ("invest", "Hanseatische Invest eG", "Genossenschaftliche Immobilienbeteiligung"),
+        ("hswg", "Hanseatische Wohnungsgenossenschaft eG", "Kapitalanlagewohnungen im Full-Service"),
+        ("grow", "Hansea Grow", "Monatlicher Vermögensaufbau ab 100 €"),
+    ]),
+    ("Immobilien &amp; Dienstleistungen", [
+        ("kav", "Kapitalanlagevertrieb.de", "Aufteilung und Vertrieb von Mehrfamilienhäusern"),
+        ("wod", "wiroptimierendeinhaus.de", "Projektentwicklung als Service"),
+        ("wmd", "wirmietendeinhaus.de", "Anmietung und möblierte Vermietung"),
+        (None, "Hanseatische Hausverwaltung", "Verwaltung von Wohnimmobilien"),
+        ("monteur", "Monteurhero", "Möblierte Monteurswohnungen"),
+    ]),
+    ("Netzwerk &amp; Engagement", [
+        ("club", "Club der Kapitalanleger", "Netzwerk für Immobilieninvestoren"),
+        (None, "GIG Akademie", "Wissen rund um Immobilien"),
+        ("sponsor", "wirsponserndeinteam.de", "Sportsponsoring in der Region"),
+    ]),
+]
+
+
+def arch():
+    cols = []
+    for title, items in ARCH:
+        lis = []
+        for key, name, line in items:
+            inner = f"<span>{name}<small>{line}</small></span>"
+            lis.append(f'<li><a href="{URL[key]}" rel="noopener" target="_blank">{inner}</a></li>' if key
+                       else f"<li><div>{inner}</div></li>")
+        cols.append(f'      <div class="arch-col reveal"><h3>{title}</h3><ul>{"".join(lis)}</ul></div>')
+    return f"""<div class="arch-top reveal"><strong>Gerlach Immobilien Gruppe</strong><span>Strategie, Steuerung und gemeinsame Werte</span></div>
+    <div class="arch">
+{chr(10).join(cols)}
+    </div>"""
+
+
+PROJECTS = {
+    "borgfelde": dict(
+        img=("projekt-borgfelde.jpg", "Sanierter Altbau in Hamburg-Borgfelde", 1200, 754),
+        badge=("Verkauft", True), title="Hamburg-Borgfelde",
+        sub="Mehrfamilienhaus, saniert, aufgeteilt und vollständig verkauft",
+        kv=[("Wohnungen", "20"), ("Vertriebszeit", "7 Monate"), ("Gesamtinvestition", "4,75 Mio. €"),
+            ("Verkaufserlös", "6,55 Mio. €")]),
+    "pinneberg": dict(
+        img=("projekt-pinneberg.jpg", "Mehrfamilienhaus in Pinneberg", 1200, 763),
+        badge=("Im Vertrieb", False), title="Pinneberg",
+        sub="Bestandsobjekt, modernisiert und in Wohnungseigentum aufgeteilt",
+        kv=[("Wohnungen", "18"), ("Status", "Vertrieb läuft")]),
+    "kiel": dict(
+        img=("projekt-kiel.jpg", "Visualisierung des Projekts Kiel, Mühlenweg", 1240, 471),
+        badge=("Verkauf abgeschlossen", True), title="Kiel, Mühlenweg",
+        sub="Wohnanlage mit Garagen (Visualisierung)",
+        kv=[("Wohnungen", "21"), ("Garagen", "6")]),
+}
+
+
+def project_card(key, link=True):
+    p = PROJECTS[key]
+    f, alt, w, h = p["img"]
+    label, gold = p["badge"]
+    kv = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in p["kv"])
+    more = f'<a class="more" href="{B}projekte/#{key}">Zum Projekt</a>' if link else ""
+    return f"""<article class="project reveal" id="{key}">
+        <div class="project-img">{img(f, alt, w, h)}<span class="badge{' badge--gold' if gold else ''}">{label}</span></div>
+        <div class="project-body">
+          <h3>{p['title']}</h3>
+          <p class="muted">{p['sub']}</p>
+          <dl class="kv">{kv}</dl>
+          {more}
+        </div>
+      </article>"""
+
+
+TEAM = [
+    ("team-stephan-gerlach.jpg", "Stephan Gerlach", "Gründer &amp; CEO"),
+    ("team-sophia-dobuch.jpg", "Sophia Dobuch", "COO"),
+    ("team-rainer-bartlau.jpg", "Rainer Bartlau", "Chief Rental Officer"),
+    ("team-kai-raila.jpg", "Kai Raila", "CCO"),
+    ("team-clemens-loescher.jpg", "Clemens Löscher", "CFO"),
+    ("team-falk-ostermann.jpg", "Falk Ostermann", "Director Relationship Management"),
+]
+
+
+def team(compact=False, skip_founder=False):
+    rows = TEAM[1:] if skip_founder else TEAM
+    cards = "\n".join(f"""      <article class="member reveal">
+        <div class="photo">{img(f, 'Porträt ' + n, 640, 800)}</div>
+        <div class="body"><h3>{n}</h3><p>{r}</p></div>
+      </article>""" for f, n, r in rows)
+    cls = "team team--compact" if compact else "team"
+    return f'<div class="{cls}">\n{cards}\n    </div>'
+
+
+def founder():
+    return f"""<div class="founder">
+      <div class="photo reveal">{img('stephan-gerlach.jpg', 'Stephan Gerlach, Gründer der Gerlach Immobilien Gruppe', 700, 1048)}</div>
+      <div class="reveal">
+        <p class="kicker">Gründer</p>
+        <h2>Stephan Gerlach</h2>
+        <p class="lead" style="margin-bottom:24px">Gründer der Gerlach Immobilien Gruppe und Experte für Kapitalanlage-Immobilien.
+        Sein Buch „Immobilien Investitionen leicht gemacht“ wurde zum SPIEGEL-Bestseller.</p>
+        <blockquote>Unser Ansatz: Wertschöpfung entsteht durch operative Immobilienarbeit. Kaufen, modernisieren, vermieten, verkaufen.</blockquote>
+        <div class="btn-row" style="margin-top:0">
+          <a class="btn btn--navy" href="{B}unternehmen/#team">Team kennenlernen</a>
+          <a class="more" href="{B}insights/#buch">Zum Buch</a>
+        </div>
+      </div>
+    </div>"""
+
+
+AWARDS = [
+    ("siegel-top-100-unternehmer-2024.png", "Top 100 Unternehmer 2024, ERFOLG Magazin", 224, 360),
+    ("siegel-top-100-coaches-berater-2024.png", "Top 100 Coaches &amp; Berater 2024, ERFOLG Magazin", 224, 360),
+    ("siegel-top-100-coaches-berater-2025.png", "Top 100 Coaches &amp; Berater 2025, ERFOLG Magazin", 224, 360),
+    ("siegel-top-experte-2026.png", "Top Experte 2026", 228, 354),
+]
+
+
+def awards():
+    return '<div class="awards">' + "".join(img(f, a.replace("&amp;", "&"), w, h) for f, a, w, h in AWARDS) + "</div>"
+
+
+FAQ = [
+    ("Was macht die Gerlach Immobilien Gruppe?",
+     "Die Gerlach Immobilien Gruppe (GIG) aus Hamburg kauft Wohnimmobilien an, entwickelt und saniert sie, teilt sie auf, "
+     "vermarktet sie und betreut sie anschließend. Über die Unternehmen der Gruppe bietet sie außerdem Investmentlösungen "
+     "für private und institutionelle Anleger."),
+    ("In welchen Regionen ist die GIG tätig?",
+     "Unser Schwerpunkt liegt in Norddeutschland, insbesondere in Hamburg und Schleswig-Holstein. Darüber hinaus sind wir "
+     "in Nordrhein-Westfalen aktiv. Unser Hauptsitz ist in Hamburg-Langenhorn."),
+    ("Kauft die GIG Mehrfamilienhäuser an?",
+     "Ja. Wir prüfen Mehrfamilienhäuser, Wohnungspakete und Bestandsobjekte mit Modernisierungsbedarf. Senden Sie uns die "
+     "Eckdaten über das Kontaktformular mit dem Anliegen „Immobilie verkaufen“; wir melden uns zeitnah zurück."),
+    ("Wie kann ich über die GIG eine Kapitalanlagewohnung kaufen?",
+     "Kapitalanlagewohnungen bietet die Hanseatische Wohnungsgenossenschaft eG im Full-Service an: von der Auswahl über die "
+     "Finanzierung bis zur Vermietung und Verwaltung."),
+    ("Welche Möglichkeiten gibt es, sich zu beteiligen?",
+     "Die Hanseatische Invest eG ermöglicht eine genossenschaftliche Beteiligung an Immobilien. Mit Hansea Grow ist ein "
+     "monatlicher Vermögensaufbau ab 100 € möglich. Maßgeblich sind allein die jeweiligen Vertrags- und "
+     "Beitrittsunterlagen; jede Beteiligung ist mit Risiken verbunden."),
+    ("Was bedeutet die Aufteilung eines Mehrfamilienhauses?",
+     "Bei der Aufteilung wird ein Mehrfamilienhaus rechtlich in einzelne Eigentumswohnungen geteilt. Die Wohnungen können "
+     "dann einzeln an Selbstnutzer oder Kapitalanleger verkauft werden."),
+    ("Arbeitet die GIG mit Vertriebspartnern und Maklern zusammen?",
+     "Ja. Wir arbeiten mit Vertriebspartnern, Maklern, Projektentwicklern und institutionellen Investoren zusammen. "
+     "Die Konditionen besprechen wir im persönlichen Gespräch."),
+    ("Wer steht hinter der Gerlach Immobilien Gruppe?",
+     "Gegründet wurde die Gruppe von Stephan Gerlach, Experte für Kapitalanlage-Immobilien und Autor des "
+     "SPIEGEL-Bestsellers „Immobilien Investitionen leicht gemacht“."),
+]
+
+
+def faq(items=FAQ):
+    half = (len(items) + 1) // 2
+    cols = []
+    for part in (items[:half], items[half:]):
+        cols.append("<div>" + "".join(
+            f"<details><summary>{q}</summary><div>{a}</div></details>" for q, a in part) + "</div>")
+    return f'<div class="faq">{"".join(cols)}</div>'
+
+
+def faq_ld(items=FAQ):
+    return {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in items]}
+
+
+ORG_LD = {
+    "@context": "https://schema.org", "@type": "Organization", "name": "Gerlach Immobilien Gruppe",
+    "alternateName": "GIG", "url": SITE_URL, "logo": f"{SITE_URL}/assets/img/logo-gig-mark.png",
+    "email": EMAIL, "telephone": PHONE,
+    "address": {"@type": "PostalAddress", "streetAddress": STREET, "postalCode": "22415",
+                "addressLocality": "Hamburg", "addressCountry": "DE"},
+    "founder": {"@type": "Person", "name": "Stephan Gerlach"},
+    "areaServed": ["Hamburg", "Schleswig-Holstein", "Norddeutschland", "Nordrhein-Westfalen"],
+    "sameAs": [LINKEDIN],
+}
+
+ANLIEGEN = [
+    ("verkauf", "Ich möchte eine Immobilie verkaufen"),
+    ("wohnung", "Ich interessiere mich für eine Kapitalanlagewohnung"),
+    ("beteiligung", "Ich interessiere mich für eine genossenschaftliche Beteiligung"),
+    ("vermoegensaufbau", "Ich möchte monatlich Vermögen aufbauen"),
+    ("zusammenarbeit", "Ich möchte mit der GIG zusammenarbeiten"),
+    ("anderes", "Ich habe ein anderes Anliegen"),
+]
+
+
+def contact_form():
+    choices = "\n".join(
+        f'            <label class="choice"><input type="radio" name="anliegen" value="{v}"{" required" if i == 0 else ""}><span>{t}</span></label>'
+        for i, (v, t) in enumerate(ANLIEGEN))
+    return f"""<form class="form" data-mailto="{EMAIL}" data-hs-portal="{HUBSPOT_PORTAL_ID}" data-hs-form="{HUBSPOT_FORM_ID}" data-hs-subscription="{HUBSPOT_MARKETING_SUBSCRIPTION_ID}" novalidate>
+        <fieldset class="full">
+          <legend>Worum geht es?*</legend>
+          <div class="choices">
+{choices}
+          </div>
+        </fieldset>
+        <div class="field"><label for="vorname">Vorname*</label><input id="vorname" name="firstname" autocomplete="given-name" required></div>
+        <div class="field"><label for="nachname">Nachname*</label><input id="nachname" name="lastname" autocomplete="family-name" required></div>
+        <div class="field"><label for="email">E-Mail*</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="telefon">Telefon</label><input id="telefon" name="phone" type="tel" autocomplete="tel"></div>
+        <div class="field full"><label for="nachricht">Ihre Nachricht*</label><textarea id="nachricht" name="message" required></textarea></div>
+        <label class="consent full"><input type="checkbox" name="consent_processing" required>
+          <span>Ich bin einverstanden, dass die Gerlach Immobilien Gruppe meine Angaben zur Bearbeitung meiner Anfrage speichert und verarbeitet. Details in der <a href="{LEGAL['Datenschutz']}">Datenschutzerklärung</a>.*</span></label>
+        <label class="consent full"><input type="checkbox" name="consent_marketing">
+          <span>Optional: Ich möchte gelegentlich Informationen zu Immobilien, Projekten und Veranstaltungen der Gruppe per E-Mail erhalten. Die Einwilligung kann ich jederzeit widerrufen.</span></label>
+        <div class="full"><button class="btn btn--navy" type="submit">Anfrage senden</button></div>
+        <p class="form-status full" role="status" hidden></p>
+      </form>"""
+
+
+def contact_card():
+    return f"""<aside class="contact-card reveal" aria-label="Kontaktdaten">
+      <p class="kicker">Gerlach Immobilien Gruppe</p>
+      <h3>So erreichen Sie uns</h3>
+      <ul class="contact-list">
+        <li><span>Telefon</span><a href="{PHONE_HREF}">{PHONE}</a></li>
+        <li><span>E-Mail</span><a href="mailto:{EMAIL}">{EMAIL}</a></li>
+        <li><span>Hauptsitz</span><a href="{MAPS}" rel="noopener" target="_blank">{STREET}<br>{CITY}</a></li>
+        <li><span>LinkedIn</span><a href="{LINKEDIN}" rel="noopener" target="_blank">Gerlach Immobilien Gruppe</a></li>
+      </ul>
+    </aside>"""
+
+
+def contact_section(heading="Sprechen Sie mit uns.", intro=None):
+    intro = intro or "Wählen Sie Ihr Anliegen, damit Ihre Anfrage direkt beim richtigen Team ankommt."
+    return f"""<section class="section section--soft" id="kontakt">
+  <div class="wrap contact">
+    <div class="reveal">
+      <p class="kicker">Kontakt</p>
+      <h2>{heading}</h2>
+      <p class="lead" style="margin-bottom:36px">{intro}</p>
+      {contact_form()}
     </div>
-    <div class="btn-row" style="justify-content:flex-end">
-      <a class="btn btn--gold" href="mailto:{EMAIL}?subject=Presseanfrage">Presseanfrage senden</a>
-      <a class="link-arrow" href="{{{{BASE}}}}kontakt/">Kontakt</a>
+    {contact_card()}
+  </div>
+</section>"""
+
+
+def cta(title, text, href, label):
+    return f"""<section class="section--tight">
+  <div class="wrap">
+    <div class="cta reveal">
+      <div><h2>{title}</h2><p class="muted" style="color:var(--on-navy-muted)">{text}</p></div>
+      <a class="btn btn--gold" href="{B}{href}">{label}</a>
     </div>
   </div>
 </section>"""
-    page("oeffentlichkeitsarbeit/", "Öffentlichkeitsarbeit | Gerlach Immobilien Gruppe",
-         "Presseartikel, Interviews und Auszeichnungen der Gerlach Immobilien Gruppe und von Stephan Gerlach.", body)
 
 
-# ------------------------------------------------------------------ Karriere
+# ------------------------------------------------------------------ pages
+
+def home():
+    body = f"""<section class="hero">
+  <div class="hero-media">{img('hero-hamburg.jpg', 'Hamburger Altbauten an der Alster', 1209, 768, lazy=False)}</div>
+  <div class="wrap">
+    <div class="hero-copy">
+      <p class="kicker">Gerlach Immobilien Gruppe · Hamburg</p>
+      <h1>Wir entwickeln Werte. <em>Wir schaffen Perspektiven.</em></h1>
+      <p class="lead">Als Hamburger Immobiliengruppe verbinden wir den Ankauf, die Entwicklung, die Vermarktung und die
+      Bewirtschaftung von Wohnimmobilien mit individuellen Investmentlösungen für private und institutionelle Anleger.</p>
+      <div class="btn-row">
+        <a class="btn btn--gold" href="{B}geschaeftsbereiche/">Unsere Geschäftsbereiche</a>
+        <a class="btn btn--line-light" href="{B}unternehmen/">Unternehmen kennenlernen</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section--tight">
+  <div class="wrap">
+    {figures()}
+  </div>
+</section>
+
+<section class="section section--grey">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">Ihr Einstieg</p>
+      <h2>Immobilienlösungen für unterschiedliche Ziele.</h2>
+      <p class="lead">Ob Sie verkaufen, investieren oder mit uns zusammenarbeiten möchten: Wählen Sie Ihren Weg.</p>
+    </div>
+    {paths()}
+  </div>
+</section>
+
+<section class="section section--navy">
+  <div class="wrap">
+    <div class="head head--row">
+      <div>
+        <p class="kicker">Wertschöpfungskette</p>
+        <h2>Immobilienkompetenz aus einer Hand.</h2>
+        <p class="lead">Sechs Schritte, ein Team: Wir begleiten Wohnimmobilien vom Ankauf bis zur langfristigen Bewirtschaftung.</p>
+      </div>
+      <a class="more" href="{B}geschaeftsbereiche/">Alle Geschäftsbereiche</a>
+    </div>
+    {chain()}
+  </div>
+</section>
+
+<section class="section section--soft">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">Die Gruppe</p>
+      <h2>Unsere Unternehmensgruppe und Marken</h2>
+      <p class="lead">Spezialisierte Unternehmen und Marken unter einem Dach, jeweils mit klarem Auftrag.</p>
+    </div>
+    {arch()}
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="split">
+      <div class="reveal">
+        <p class="kicker">Hanseatische Wohnungsgenossenschaft eG</p>
+        <h2>Immobilien sollen für Sie arbeiten, nicht Sie für Ihre Immobilien.</h2>
+        <p class="lead">Kapitalanlagewohnungen im Full-Service: von der Auswahl über die Finanzierung bis zur Vermietung
+        und Verwaltung, alles aus einer Hand.</p>
+        {ticks(["Geprüfte Bestandswohnungen", "Begleitung bei der Finanzierung", "Abwicklung bis zur Übergabe",
+                "Vermietung und Verwaltung", "10 Jahre Mietausfallgarantie gemäß den jeweiligen Vertragsbedingungen"])}
+        <div class="btn-row">
+          <a class="btn btn--navy" href="{B}geschaeftsbereiche/#hswg">Mehr zum Full-Service</a>
+          <a class="more" href="{URL['hswg']}" rel="noopener" target="_blank">hanseatische-wohnungsgenossenschaft.de</a>
+        </div>
+      </div>
+      <div class="photo ar-4-5 reveal">{img('wohnung-wohnraum.jpg', 'Modernisierte Wohnung mit Wohnbereich', 1400, 945)}</div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--grey">
+  <div class="wrap">
+    <div class="head head--row">
+      <div>
+        <p class="kicker">Projekte</p>
+        <h2>Wir sprechen nicht nur über Immobilien. Wir entwickeln sie.</h2>
+      </div>
+      <a class="more" href="{B}projekte/">Alle Projekte</a>
+    </div>
+    <div class="projects">
+      {project_card('borgfelde')}
+      {project_card('pinneberg')}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">Menschen</p>
+      <h2>Die Menschen hinter unseren Werten.</h2>
+    </div>
+    {founder()}
+    <div style="margin-top:72px">
+    {team(compact=True)}
+    </div>
+  </div>
+</section>
+
+<section class="section section--soft">
+  <div class="wrap">
+    <div class="head head--row">
+      <div>
+        <p class="kicker">Insights &amp; Wissen</p>
+        <h2>Wissen, das Entscheidungen leichter macht.</h2>
+      </div>
+      <a class="more" href="{B}insights/">Zu Insights &amp; Wissen</a>
+    </div>
+    <div class="book reveal">
+      <div class="photo">{img('buch-spiegel-bestseller.jpg', 'Buch „Immobilien Investitionen leicht gemacht“ von Stephan Gerlach', 1600, 554)}</div>
+      <div>
+        <p class="kicker">SPIEGEL-Bestseller</p>
+        <h3>Immobilien Investitionen leicht gemacht</h3>
+        <p style="color:var(--on-navy-muted)">Stephan Gerlach zeigt, wie Vermögensaufbau mit Immobilien funktioniert, verständlich und aus der Praxis.</p>
+        <div class="btn-row"><a class="btn btn--gold" href="{B}insights/#buch">Mehr zum Buch</a></div>
+      </div>
+    </div>
+    <div class="press" style="margin-top:32px">
+{press_cards(PRESS[:3])}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="head center">
+      <p class="kicker">Häufige Fragen</p>
+      <h2>Fragen und Antworten</h2>
+    </div>
+    {faq()}
+  </div>
+</section>
+
+{contact_section()}"""
+    page("", "Gerlach Immobilien Gruppe | Immobilien entwickeln, investieren, verwalten",
+         "Die Gerlach Immobilien Gruppe aus Hamburg verbindet Ankauf, Entwicklung, Vermarktung und Bewirtschaftung "
+         "von Wohnimmobilien mit Investmentlösungen für private und institutionelle Anleger.",
+         body, jsonld=[ORG_LD, faq_ld()])
+
+
+def unternehmen():
+    mosaic = "".join(f'<div class="photo" style="aspect-ratio:1">{img(f"sponsoring-{i}.jpg", alt, 700, 700)}</div>' for i, alt in [
+        (1, "Gerahmtes Trikot mit GIG-Logo"), (2, "Banner von wirmietendeinhaus.de am Spielfeldrand"),
+        (3, "Teamjacke mit Sponsorenlogo"), (4, "Spieler in Teamjacken mit Sponsorenlogo")])
+    body = f"""{page_hero("Unternehmen", "Eine Gruppe. Ein Anspruch: Werte schaffen.", "Die Gerlach Immobilien Gruppe ist die Dachgesellschaft eines Immobilien-Ökosystems aus Hamburg.", "hero-ueber-uns.jpg")}
+
+<section class="section" id="ueber-die-gig">
+  <div class="wrap split">
+    <div class="reveal">
+      <p class="kicker">Über die GIG</p>
+      <h2>Vom Bestandshaus zur werthaltigen Kapitalanlage.</h2>
+      <p>Die Gerlach Immobilien Gruppe (GIG) steht für nachhaltige Immobilienentwicklung mit Schwerpunkt in
+      Norddeutschland und Aktivitäten in Nordrhein-Westfalen. Wir kaufen Mehrfamilienhäuser an, modernisieren sie,
+      teilen sie auf und vermarkten die Wohnungen an Selbstnutzer und Kapitalanleger.</p>
+      <p>Mit spezialisierten Unternehmen und Marken decken wir die gesamte Wertschöpfungskette ab: von der Auswahl und
+      Entwicklung über Vertrieb und Investment bis zu Vermietung und Verwaltung. Unser Fokus liegt auf der nachhaltigen
+      Transformation sanierungsbedürftiger Häuser, mit effizienter Umsetzung und einem Beitrag zur Klimawende.</p>
+      <div class="btn-row"><a class="btn btn--navy" href="{B}geschaeftsbereiche/">Unsere Geschäftsbereiche</a></div>
+    </div>
+    <div class="photo ar-4-5 reveal">{img('ueber-uns-buero.jpg', 'Zwei Mitarbeitende der GIG im Büro am Bildschirm', 1000, 1497)}</div>
+  </div>
+</section>
+
+<section class="section--tight">
+  <div class="wrap">
+    {figures()}
+  </div>
+</section>
+
+<section class="section section--grey">
+  <div class="wrap">
+    <div class="head"><p class="kicker">Wofür wir stehen</p><h2>Drei Grundsätze</h2></div>
+    <div class="grid-3">
+      <div class="card reveal"><h3>Nachhaltig</h3><p>Wir sanieren Bestand statt neu zu bauen und machen sanierungsbedürftige Häuser fit für die Zukunft.</p></div>
+      <div class="card reveal"><h3>Aus einer Hand</h3><p>Ankauf, Entwicklung, Vertrieb, Investment und Verwaltung: Unsere Unternehmen decken die ganze Kette ab.</p></div>
+      <div class="card reveal"><h3>Regional verwurzelt</h3><p>Wir kennen unsere Märkte in Norddeutschland, erkennen Potenziale früh und setzen Projekte effizient um.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="team">
+  <div class="wrap">
+    <div class="head"><p class="kicker">Geschäftsführung &amp; Team</p><h2>Die Menschen hinter unseren Werten.</h2></div>
+    {founder()}
+    <div style="margin-top:80px">
+      <h3 style="margin-bottom:24px">Führungsteam</h3>
+      {team(skip_founder=True)}
+    </div>
+  </div>
+</section>
+
+<section class="section section--navy" id="verantwortung">
+  <div class="wrap split">
+    <div class="reveal">
+      <p class="kicker">Verantwortung &amp; Engagement</p>
+      <h2>Wir übernehmen Verantwortung, für Gebäude und für die Region.</h2>
+      <p>Wer Bestand saniert statt neu zu bauen, spart Fläche und Ressourcen. Bei jeder Modernisierung verbessern wir
+      Wohnqualität und Energieeffizienz und erhalten gewachsene Quartiere.</p>
+      <p>Über <strong>wirsponserndeinteam.de</strong> unterstützen wir mehr als ein Dutzend Sportmannschaften. Für neue
+      Anfragen freuen wir uns über eine kurze Bewerbung, wie beide Seiten von einer Partnerschaft profitieren können.</p>
+      <div class="btn-row">
+        <a class="btn btn--gold" href="{B}kontakt/?anliegen=anderes">Sponsoring anfragen</a>
+        <a class="more" href="{URL['sponsor']}" rel="noopener" target="_blank">wirsponserndeinteam.de</a>
+      </div>
+    </div>
+    <div class="grid-2 reveal" style="gap:12px">{mosaic}</div>
+  </div>
+</section>
+
+<section class="section" id="auszeichnungen">
+  <div class="wrap split">
+    <div class="reveal">
+      <p class="kicker">Auszeichnungen</p>
+      <h2>Anerkennung für unsere Arbeit.</h2>
+      <p class="muted">Auszeichnungen für Stephan Gerlach, unter anderem durch das ERFOLG Magazin.</p>
+    </div>
+    <div class="reveal">{awards()}</div>
+  </div>
+</section>
+
+{cta("Lernen Sie uns persönlich kennen.", "Wir freuen uns auf Ihre Nachricht.", "kontakt/", "Kontakt aufnehmen")}"""
+    page("unternehmen/", "Unternehmen | Gerlach Immobilien Gruppe",
+         "Über die Gerlach Immobilien Gruppe: Haltung, Führungsteam, Verantwortung und Engagement des Hamburger "
+         "Immobilien-Ökosystems.", body, jsonld=[ORG_LD])
+
+
+AREAS = [
+    ("ankauf", "Immobilienankauf", "Wir kaufen Mehrfamilienhäuser und Wohnungspakete.",
+     "Ob gepflegter Bestand oder Haus mit Sanierungsstau: Wir prüfen Objekte schnell, entscheiden verbindlich und "
+     "wickeln den Kauf diskret ab. Eigentümer, Erbengemeinschaften und Makler erhalten eine klare Einschätzung.",
+     ["Mehrfamilienhäuser und Wohnungspakete", "Auch mit Modernisierungsbedarf", "Schwerpunkt Norddeutschland und NRW", "Diskrete, zügige Abwicklung"],
+     [("wod", "wiroptimierendeinhaus.de")], ("kontakt/?anliegen=verkauf", "Objekt anbieten"), "altbau-hamburg.jpg", 500, 340),
+    ("entwicklung", "Projektentwicklung &amp; Sanierung", "Wir modernisieren Bestand und steigern seinen Wert.",
+     "Unser Team bringt Erfahrung aus mehreren hundert Transaktionen ein. Wir planen Modernisierungen, steuern Handwerk "
+     "und Bauleitung und verbessern Grundrisse, Ausstattung und Energieeffizienz.",
+     ["Analyse von Lage, Substanz und Mieten", "Energetische Modernisierung", "Neue Grundrisse und Ausstattung", "Projektentwicklung als Service für Eigentümer"],
+     [("wod", "wiroptimierendeinhaus.de")], None, "projekt-eilbek-vorher-nachher.jpg", 1600, 900),
+    ("vertrieb", "Aufteilung &amp; Immobilienvertrieb", "Wir teilen Häuser auf und verkaufen Wohnungen einzeln.",
+     "Nach der Aufteilung in Wohnungseigentum vermarkten wir die Einheiten an Selbstnutzer und Kapitalanleger: "
+     "mit eigenem Vertrieb, Partnernetzwerk und professioneller Aufbereitung.",
+     ["Aufteilung nach Wohnungseigentumsgesetz", "Vermarktung an Selbstnutzer und Anleger", "Eigener Vertrieb und Partnernetzwerk", "Begleitung bis zur Übergabe"],
+     [("kav", "Kapitalanlagevertrieb.de"), ("hswg", "Hanseatische Wohnungsgenossenschaft eG")], None, "projekt-borgfelde.jpg", 1200, 754),
+    ("investments", "Investments &amp; Vermögensaufbau", "Lösungen für private und institutionelle Anleger.",
+     "Über die Unternehmen der Gruppe können Anleger auf unterschiedlichen Wegen an Wohnimmobilien teilhaben: mit einer "
+     "eigenen Kapitalanlagewohnung, einer genossenschaftlichen Beteiligung oder einem monatlichen Sparplan.",
+     ["Kapitalanlagewohnungen im Full-Service", "Genossenschaftliche Beteiligung", "Monatlicher Vermögensaufbau", "Kooperationen für institutionelle Investoren"],
+     [("hswg", "Hanseatische Wohnungsgenossenschaft eG"), ("invest", "Hanseatische Invest eG"), ("grow", "Hansea Grow")],
+     ("kontakt/?anliegen=beteiligung", "Beratung anfragen"), "wohnung-essbereich.jpg", 1400, 933),
+    ("vermietung", "Vermietung &amp; Verwaltung", "Wir betreuen Bestände langfristig.",
+     "Vermietung, Mieterbetreuung und Verwaltung sichern Erträge und Werterhalt. Für Eigentümer mieten wir Immobilien "
+     "auch an und vermieten sie möbliert als WG-Zimmer, Business Apartments oder Monteurswohnungen.",
+     ["Vermietung und Mieterbetreuung", "Haus- und WEG-Verwaltung", "Möblierte Vermietung", "Monteurswohnungen"],
+     [("wmd", "wirmietendeinhaus.de"), ("monteur", "Monteurhero")], None, "wohnung-schlafzimmer.jpg", 1400, 940),
+]
+
+BRAND_CARDS = [
+    ("hswg", "logo-hwg.png", 700, 300, "Hanseatische Wohnungsgenossenschaft eG", "Full-Service für Kapitalanlagewohnungen",
+     "Immobilien sollen für Sie arbeiten, nicht Sie für Ihre Immobilien. Die Hanseatische Wohnungsgenossenschaft begleitet "
+     "Käufer gemäß ihrer Lebensplanung, von der Auswahl über die Finanzierung bis zur Bewirtschaftung und zum Aufbau eines Portfolios.",
+     ["Geprüfte Bestandswohnungen", "Begleitung bei der Finanzierung", "Vermietung und Verwaltung aus einer Hand",
+      "10 Jahre Mietausfallgarantie gemäß den jeweiligen Vertragsbedingungen"], None),
+    ("invest", "logo-hanseainvest.png", 438, 282, "Hanseatische Invest eG", "Genossenschaftliche Immobilienbeteiligung",
+     "Mitglieder beteiligen sich über die Genossenschaft an Wohnimmobilien, die die Gruppe ankauft, entwickelt und vermarktet. "
+     "Konditionen und Details stellt ausschließlich die Hanseatische Invest eG bereit.", [],
+     "Eine Beteiligung ist mit Risiken verbunden, bis hin zum Verlust des eingesetzten Kapitals. Maßgeblich sind allein Satzung und Beitrittsunterlagen."),
+    ("grow", "logo-hansea-grow.png", 500, 398, "Hansea Grow", "Monatlicher Vermögensaufbau",
+     "Digital und flexibel: Mit Hansea Grow beteiligen sich Anleger an der Hanseatischen Wohnungsgenossenschaft eG, "
+     "monatlich ab 100 € oder mit einer Einmalzahlung, verwaltet über ein digitales Mitgliederportal.",
+     ["Ab 100 € monatlich", "Einmalzahlung möglich", "Digitales Mitgliederportal"],
+     "Eine Beteiligung ist mit Risiken verbunden. Maßgeblich sind allein die Beitrittsunterlagen."),
+    ("kav", "logo-kapitalanlagevertrieb.png", 700, 195, "Kapitalanlagevertrieb.de", "Ihr Mehrfamilienhaus. Aufgeteilt verkauft.",
+     "Für Eigentümer von Mehrfamilienhäusern: Aufteilung in Wohnungseigentum und Einzelvertrieb der Wohnungen an Kapitalanleger "
+     "und Selbstnutzer.", [], None),
+    ("wod", "logo-wiroptimierendeinhaus.png", 465, 112, "wiroptimierendeinhaus.de", "Projektentwicklung als Service",
+     "Ob Mehrfamilienhaus, Wohnung oder Einfamilienhaus: Das Expertenteam bringt das Wissen aus mehreren hundert Transaktionen "
+     "ein, um den Wert von Immobilien nachhaltig zu erhöhen.", [], None),
+    ("wmd", "logo-wirmietendeinhaus.png", 471, 120, "wirmietendeinhaus.de", "Anmieten, renovieren, möbliert vermieten",
+     "Wir mieten Immobilien unkompliziert an, renovieren sie und vermieten sie möbliert als WGs und Business Apartments weiter. "
+     "Für Eigentümer heißt das: verlässliche Einnahmen und weniger Verwaltungsaufwand.", [], None),
+    ("monteur", None, 0, 0, "Monteurhero", "Möblierte Monteurswohnungen",
+     "Die Anlaufstelle für komfortable und gemütliche Monteurswohnungen, für Unternehmen und ihre Teams auf Montage.", [], None),
+    (None, "logo-hausverwaltung.png", 452, 163, "Hanseatische Hausverwaltung", "Verwaltung von Wohnimmobilien",
+     "Kaufmännische und technische Betreuung von Wohnimmobilien und Eigentümergemeinschaften.", [], None),
+    ("club", "logo-club.png", 418, 225, "Club der Kapitalanleger", "Netzwerk für Immobilieninvestoren",
+     "Zugang zu Immobilieninvestitionen, einem Netzwerk von Experten sowie Events und Ressourcen rund um die Kapitalanlage.", [], None),
+    (None, "logo-gig-akademie.png", 277, 247, "GIG Akademie", "Wissen rund um Immobilien",
+     "Schulungen und Wissen zu Immobilien als Kapitalanlage, für Anleger, Partner und Mitarbeitende.", [], None),
+]
+
+
+def brand_cards():
+    out = []
+    for key, logo, w, h, name, tag, text, bullets, risk in BRAND_CARDS:
+        logo_html = img(logo, f"Logo {name}", w, h) if logo else f'<span class="wordmark">{name}</span>'
+        link = f'<a class="more" href="{URL[key]}" rel="noopener" target="_blank">{URL[key].split("//")[1].strip("/").replace("www.", "")}</a>' if key else ""
+        anchor = ' id="hswg"' if key == "hswg" else ""
+        out.append(f"""      <article class="brand-card reveal"{anchor}>
+        <div class="logo">{logo_html}</div>
+        <div>
+          <h3>{name}</h3>
+          <p class="tag">{tag}</p>
+          <p>{text}</p>
+          {ticks(bullets) if bullets else ""}
+          {f'<p class="note" style="margin-top:12px">{risk}</p>' if risk else ""}
+          <div style="margin-top:16px">{link}</div>
+        </div>
+      </article>""")
+    return "\n".join(out)
+
+
+def geschaeftsbereiche():
+    sections = []
+    for i, (aid, title, claim, text, bullets, brands, action, image, w, h) in enumerate(AREAS):
+        brand_links = " · ".join(f'<a href="{URL[k]}" rel="noopener" target="_blank">{n}</a>' for k, n in brands)
+        btn = f'<a class="btn btn--navy" href="{B}{action[0]}">{action[1]}</a>' if action else ""
+        grey = " section--soft" if i % 2 else ""
+        photo = f'<div class="photo ar-3-2 reveal">{img(image, title.replace("&amp;", "&"), w, h)}</div>'
+        copy = f"""<div class="reveal">
+      <p class="kicker">0{i + 1} · {title}</p>
+      <h2>{claim}</h2>
+      <p>{text}</p>
+      {ticks(bullets)}
+      <p class="small muted" style="margin-top:20px">Unternehmen: {brand_links}</p>
+      <div class="btn-row" style="margin-top:20px">{btn}</div>
+    </div>"""
+        inner = f"{copy}\n    {photo}" if i % 2 == 0 else f"{photo}\n    {copy}"
+        sections.append(f'<section class="section{grey}" id="{aid}">\n  <div class="wrap split">\n    {inner}\n  </div>\n</section>')
+    quotes = "\n".join(f"""      <figure class="card reveal" style="margin:0">
+        <blockquote style="margin:0 0 16px;color:var(--navy)">„{q}“</blockquote>
+        <figcaption class="small muted"><strong style="color:var(--navy)">{n}</strong>, {meta}</figcaption>
+      </figure>""" for _, q, n, meta in QUOTES)
+    body = f"""{page_hero("Geschäftsbereiche", "Immobilienkompetenz aus einer Hand.", "Ankauf, Entwicklung, Vertrieb, Investment und Verwaltung: Sechs Geschäftsbereiche, die ineinandergreifen.", "wohnung-wohnraum.jpg")}
+
+<section class="section section--navy">
+  <div class="wrap">
+    <div class="head"><p class="kicker">Wertschöpfungskette</p><h2>So entsteht Wert.</h2></div>
+    {chain()}
+  </div>
+</section>
+
+{chr(10).join(sections)}
+
+<section class="section section--grey" id="marken">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">Unsere Unternehmen &amp; Marken</p>
+      <h2>Unsere Unternehmensgruppe und Marken</h2>
+      <p class="lead">Jedes Unternehmen hat einen klaren Auftrag. Gemeinsam bilden sie das Immobilien-Ökosystem der GIG.</p>
+    </div>
+    {arch()}
+    <div class="grid-2" style="margin-top:48px">
+{brand_cards()}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="head"><p class="kicker">Stimmen unserer Kunden</p><h2>Was Käufer über uns sagen.</h2></div>
+    <div class="grid-3">
+{quotes}
+    </div>
+  </div>
+</section>
+
+{contact_section("Welcher Bereich passt zu Ihrem Vorhaben?")}"""
+    page("geschaeftsbereiche/", "Geschäftsbereiche | Gerlach Immobilien Gruppe",
+         "Immobilienankauf, Projektentwicklung, Aufteilung und Vertrieb, Investments und Vermögensaufbau, Vermietung "
+         "und Verwaltung: die Geschäftsbereiche und Marken der Gerlach Immobilien Gruppe.", body, jsonld=[ORG_LD])
+
+
+def projekte():
+    body = f"""{page_hero("Projekte", "Wir sprechen nicht nur über Immobilien. Wir entwickeln sie.", "Ausgewählte Projekte aus Hamburg und Schleswig-Holstein: angekauft, modernisiert, aufgeteilt und vermarktet.", "projekt-borgfelde.jpg")}
+
+<section class="section">
+  <div class="wrap">
+    <div class="projects">
+      {project_card('borgfelde', link=False)}
+      {project_card('pinneberg', link=False)}
+      {project_card('kiel', link=False)}
+      <article class="project reveal" id="eilbek">
+        <div class="project-img">{img('projekt-eilbek-vorher-nachher.jpg', 'Bestandsgebäude in Hamburg-Eilbek vor und nach der Modernisierung', 1600, 900)}<span class="badge">Vorher / Nachher</span></div>
+        <div class="project-body">
+          <h3>Hamburg-Eilbek</h3>
+          <p class="muted">Modernisierung eines Bestandsgebäudes: So verändert eine Sanierung Fassade und Wirkung eines Hauses.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section--grey">
+  <div class="wrap split">
+    <div class="reveal">
+      <p class="kicker">Fallstudie Borgfelde</p>
+      <h2>20 Wohnungen in 7 Monaten verkauft.</h2>
+      <p>Das Mehrfamilienhaus in Hamburg-Borgfelde haben wir angekauft, modernisiert und in Wohnungseigentum aufgeteilt.
+      Alle 20 Wohnungen wurden innerhalb von sieben Monaten verkauft.</p>
+      <table class="table">
+        <tr><th>Gesamtinvestition</th><td>4,75 Mio. €</td></tr>
+        <tr><th>Verkaufserlös</th><td>6,55 Mio. €</td></tr>
+        <tr><th>Wertsteigerung</th><td>rund 38 %</td></tr>
+      </table>
+    </div>
+    <div class="photo ar-4-5 reveal">{img('altbau-hamburg.jpg', 'Altbaufassade in Hamburg', 500, 340)}</div>
+  </div>
+</section>
+
+{cta("Sie haben ein Objekt mit Potenzial?", "Wir prüfen Mehrfamilienhäuser und Wohnungspakete schnell und diskret.", "kontakt/?anliegen=verkauf", "Objekt anbieten")}"""
+    page("projekte/", "Projekte | Gerlach Immobilien Gruppe",
+         "Referenzprojekte der Gerlach Immobilien Gruppe: Hamburg-Borgfelde, Pinneberg, Kiel und Hamburg-Eilbek.", body)
+
+
+PARTNERS = [
+    ("vertriebspartner", "Vertriebspartner", "Für Finanz- und Immobilienberater, die ihren Kunden geprüfte Kapitalanlagen anbieten möchten.",
+     ["Geprüfte Wohnimmobilien aus eigener Entwicklung", "Unterlagen und Schulungen", "Persönliche Ansprechpartner"]),
+    ("affiliate", "Affiliate-Partner", "Für Medien, Communities und Unternehmen, die Interessenten an die Gruppe empfehlen möchten.",
+     ["Einfacher Einstieg", "Transparente Zusammenarbeit", "Inhalte rund um Immobilien als Kapitalanlage"]),
+    ("makler", "Makler &amp; Projektentwickler", "Sie haben ein Mehrfamilienhaus im Angebot oder ein Projekt, das einen starken Partner braucht?",
+     ["Schnelle Prüfung angebotener Objekte", "Verbindliche Entscheidungen", "Gemeinsame Projektentwicklung"]),
+    ("institutionell", "Institutionelle Investoren", "Für Family Offices, Fonds und Unternehmen, die in Wohnimmobilien investieren möchten.",
+     ["Zugang zu Ankaufs- und Entwicklungsprojekten", "Erfahrung entlang der gesamten Wertschöpfungskette", "Individuelle Kooperationsmodelle"]),
+]
+
+
+def partner():
+    cards = "\n".join(f"""      <article class="card reveal" id="{pid}">
+        <h3>{t}</h3>
+        <p>{txt}</p>
+        {ticks(b)}
+      </article>""" for pid, t, txt, b in PARTNERS)
+    body = f"""{page_hero("Partnerschaften", "Gemeinsam mehr erreichen.", "Wir arbeiten mit Vertriebspartnern, Maklern, Projektentwicklern und Investoren zusammen, langfristig und auf Augenhöhe.", "karriere-team.jpg")}
+
+<section class="section">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">Zusammenarbeit</p>
+      <h2>Vier Wege zur Partnerschaft.</h2>
+      <p class="lead">Die Konditionen der Zusammenarbeit besprechen wir im persönlichen Gespräch.</p>
+    </div>
+    <div class="grid-2">
+{cards}
+    </div>
+  </div>
+</section>
+
+<section class="section section--navy">
+  <div class="wrap">
+    <div class="head"><p class="kicker">Warum mit der GIG</p><h2>Was Partner von uns erwarten können.</h2></div>
+    {figures().replace('class="figures', 'class="figures figures--navy')}
+  </div>
+</section>
+
+{contact_section("Partner werden", "Wählen Sie „Ich möchte mit der GIG zusammenarbeiten“ und beschreiben Sie kurz Ihr Vorhaben.")}"""
+    page("partner/", "Partnerschaften | Gerlach Immobilien Gruppe",
+         "Zusammenarbeit mit der Gerlach Immobilien Gruppe für Vertriebspartner, Affiliate-Partner, Makler, "
+         "Projektentwickler und institutionelle Investoren.", body)
+
+
+def press_cards(items):
+    return "\n".join(f"""      <a class="press-item reveal" href="{url}" rel="noopener" target="_blank">
+        <div class="press-thumb">{img(f'presse-{key}.jpg', 'Artikel in ' + src, 640, 420)}</div>
+        <div class="press-body"><span class="press-source">{src}</span><h3>{title}</h3><span class="more">Artikel lesen</span></div>
+      </a>""" for key, src, url, title, _ in items)
+
+
+def insights():
+    body = f"""{page_hero("Insights &amp; Wissen", "Wissen, das Entscheidungen leichter macht.", "Bücher, Presse und Hintergründe rund um Immobilien als Kapitalanlage.", "hero-presse.jpg")}
+
+<section class="section" id="buch">
+  <div class="wrap">
+    <div class="book reveal">
+      <div class="photo">{img('buch-spiegel-bestseller.jpg', 'Buch „Immobilien Investitionen leicht gemacht“ von Stephan Gerlach', 1600, 554)}</div>
+      <div>
+        <p class="kicker">Bücher &amp; Hörbücher · SPIEGEL-Bestseller</p>
+        <h3>Immobilien Investitionen leicht gemacht</h3>
+        <p style="color:var(--on-navy-muted)">Im SPIEGEL-Bestseller zeigt Stephan Gerlach, wie Vermögensaufbau mit Immobilien funktioniert:
+        von der Auswahl der richtigen Wohnung über die Finanzierung bis zur Vermietung.</p>
+        <div class="btn-row"><a class="btn btn--gold" href="{B}kontakt/?anliegen=anderes">Buch anfragen</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--soft" id="presse">
+  <div class="wrap">
+    <div class="head"><p class="kicker">Presse &amp; News</p><h2>Die GIG in den Medien.</h2></div>
+    <div class="press">
+{press_cards(PRESS)}
+    </div>
+  </div>
+</section>
+
+<section class="section" id="themen">
+  <div class="wrap">
+    <div class="head"><p class="kicker">In Vorbereitung</p><h2>Reports, Blog und Videos.</h2>
+      <p class="lead">Leitfäden, Marktberichte, Fachbeiträge und Videos bauen wir hier Schritt für Schritt auf.</p></div>
+    <div class="grid-3">
+      <div class="card reveal"><h3>Reports &amp; Leitfäden</h3><p>Praxiswissen zu Kapitalanlage, Aufteilung und Sanierung zum Download.</p></div>
+      <div class="card reveal"><h3>Blog</h3><p>Beiträge zu Markt, Finanzierung und Vermögensaufbau mit Immobilien.</p></div>
+      <div class="card reveal"><h3>Videos &amp; Podcasts</h3><p>Gespräche und Erklärstücke aus der Gruppe.</p></div>
+    </div>
+  </div>
+</section>"""
+    page("insights/", "Insights & Wissen | Gerlach Immobilien Gruppe",
+         "SPIEGEL-Bestseller von Stephan Gerlach, Presseberichte und Wissen rund um Immobilien als Kapitalanlage.", body)
+
 
 def karriere():
-    body = f"""{page_hero("Karriere", "Dein Einstieg in eine Branche voller Chancen.", "Karriere bei der Gerlach Immobilien GmbH.", "wohnung-wohnraum.jpg")}
+    body = f"""{page_hero("Karriere", "Dein Einstieg in eine Branche voller Chancen.", "Gestalte mit uns die Zukunft des Wohnens, in einer wachsenden Immobiliengruppe in Hamburg.", "karriere-team.jpg")}
 
 <section class="section">
   <div class="wrap split">
     <div class="reveal">
-      <span class="eyebrow">Du suchst mehr als nur einen Job?</span>
+      <p class="kicker">Du suchst mehr als nur einen Job?</p>
       <h2>Gestalten, Verantwortung übernehmen, Teil des Teams werden.</h2>
       <p>Du willst gestalten, Verantwortung übernehmen und Teil eines dynamischen Teams werden, das Immobilien liebt
-      und lebt? Dann bist du bei der Gerlach Immobilien GmbH genau richtig. Wir stehen für Wachstum, Qualität und
+      und lebt? Dann bist du bei der Gerlach Immobilien Gruppe genau richtig. Wir stehen für Wachstum, Qualität und
       Leidenschaft und suchen Menschen, die genauso ticken wie wir.</p>
       <p>Ganz gleich, ob du erste Erfahrungen mitbringst oder Profi bist: Bei uns bekommst du die Chance, dich fachlich
       und persönlich weiterzuentwickeln.</p>
       <div class="btn-row">
-        <a class="btn btn--gold" href="{JOBS}" rel="noopener" target="_blank">Offene Stellen ansehen</a>
-        <a class="link-arrow" href="{JOBS_INITIATIV}" rel="noopener" target="_blank">Initiativ bewerben</a>
+        <a class="btn btn--navy" href="{JOBS}" rel="noopener" target="_blank">Offene Stellen ansehen</a>
+        <a class="more" href="{JOBS_INITIATIV}" rel="noopener" target="_blank">Initiativ bewerben</a>
       </div>
     </div>
-    <div class="photo photo--tall reveal">{img('karriere-team.jpg', 'Drei Kolleginnen und Kollegen der GIG am Schreibtisch', 1000, 1333)}</div>
+    <div class="photo ar-4-5 reveal">{img('karriere-team.jpg', 'Drei Kolleginnen und Kollegen der GIG am Schreibtisch', 1000, 1333)}</div>
   </div>
 </section>
 
 <section class="section section--grey">
   <div class="wrap">
-    <div class="section-head">
-      <span class="eyebrow">Wen wir suchen</span>
-      <h2>Wir wachsen weiter.</h2>
-      <p class="lead">Wir suchen motivierte Persönlichkeiten in unterschiedlichen Bereichen.</p>
-    </div>
-    <div class="job-roles">
-      <div class="job-role reveal"><h3>Immobilienexperten &amp; Kapitalberater</h3><p>Beratung, Vertrieb und Begleitung unserer Kunden und Anleger.</p></div>
-      <div class="job-role reveal"><h3>Einkäufer, Finanzierungsberater &amp; Setter/Closer</h3><p>Ankauf, Finanzierung und Abschluss: vom ersten Gespräch bis zur Unterschrift.</p></div>
-      <div class="job-role reveal"><h3>Hausmeister, Handwerker &amp; technische Allrounder</h3><p>Sanierung und Betreuung unserer Häuser in Norddeutschland.</p></div>
-    </div>
-    <div class="grid-3" style="margin-top:56px">
-      <div class="value"><h3>Wachstum</h3><p>Eine Unternehmensgruppe mit vielen Marken, in der du Neues aufbauen kannst.</p></div>
-      <div class="value"><h3>Qualität</h3><p>Wir modernisieren Häuser nachhaltig und stehen für das, was wir bauen.</p></div>
-      <div class="value"><h3>Leidenschaft</h3><p>Ein Team, das Immobilien liebt und lebt, mit kurzen Wegen in Hamburg.</p></div>
+    <div class="head"><p class="kicker">Wen wir suchen</p><h2>Wir wachsen weiter.</h2>
+      <p class="lead">Wir suchen motivierte Persönlichkeiten in unterschiedlichen Bereichen.</p></div>
+    <div class="grid-3">
+      <div class="card reveal"><h3>Immobilienexperten &amp; Kapitalberater</h3><p>Beratung, Vertrieb und Begleitung unserer Kunden und Anleger.</p></div>
+      <div class="card reveal"><h3>Einkäufer, Finanzierungsberater &amp; Setter/Closer</h3><p>Ankauf, Finanzierung und Abschluss: vom ersten Gespräch bis zur Unterschrift.</p></div>
+      <div class="card reveal"><h3>Hausmeister, Handwerker &amp; technische Allrounder</h3><p>Sanierung und Betreuung unserer Häuser.</p></div>
     </div>
   </div>
 </section>
 
-<section class="section section--navy on-navy">
-  <div class="wrap split">
-    <div>
-      <span class="eyebrow">Bewerbung</span>
-      <h2>Bereit für den nächsten Schritt?</h2>
-      <p>Bewirb dich auf eine ausgeschriebene Stelle oder schick uns deine Initiativbewerbung. Wir freuen uns auf dich.</p>
+<section class="section">
+  <div class="wrap">
+    <div class="grid-3">
+      <div class="reveal"><h3>Wachstum</h3><p class="muted">Eine Unternehmensgruppe mit vielen Marken, in der du Neues aufbauen kannst.</p></div>
+      <div class="reveal"><h3>Qualität</h3><p class="muted">Wir modernisieren Häuser nachhaltig und stehen für das, was wir bauen.</p></div>
+      <div class="reveal"><h3>Leidenschaft</h3><p class="muted">Ein Team, das Immobilien liebt und lebt, mit kurzen Wegen in Hamburg.</p></div>
     </div>
-    <div class="card" style="color:var(--navy-text)">
-      <ul class="arrow-list" style="margin:0">
-        <li><a href="{JOBS}" rel="noopener" target="_blank">Ausgeschriebene Stellen</a></li>
-        <li><a href="{JOBS_INITIATIV}" rel="noopener" target="_blank">Initiativbewerbung</a></li>
-        <li><a href="mailto:{EMAIL}?subject=Frage%20zur%20Bewerbung">Fragen zur Bewerbung: {EMAIL}</a></li>
-      </ul>
+  </div>
+</section>
+
+<section class="section--tight">
+  <div class="wrap">
+    <div class="cta reveal">
+      <div><h2>Bereit für den nächsten Schritt?</h2><p style="color:var(--on-navy-muted)">Bewirb dich auf eine Stelle oder schick uns deine Initiativbewerbung. Fragen: <a style="color:#fff" href="mailto:{EMAIL}?subject=Frage%20zur%20Bewerbung">{EMAIL}</a></p></div>
+      <a class="btn btn--gold" href="{JOBS}" rel="noopener" target="_blank">Zu den Stellen</a>
     </div>
   </div>
 </section>"""
     page("karriere/", "Karriere | Gerlach Immobilien Gruppe",
-         "Karriere bei der Gerlach Immobilien GmbH: offene Stellen und Initiativbewerbung für Immobilienexperten, "
-         "Berater, Einkäufer und Handwerker.", body)
+         "Karriere bei der Gerlach Immobilien Gruppe: offene Stellen und Initiativbewerbung für Immobilienexperten, "
+         "Berater, Einkäufer und Handwerker in Hamburg.", body)
+
+
+def kontakt():
+    body = f"""{page_hero("Kontakt", "Wir freuen uns auf Ihre Nachricht.", "Ob Verkauf, Kapitalanlage, Beteiligung oder Zusammenarbeit: Wir melden uns zeitnah bei Ihnen.", "hero-kontakt.jpg")}
+
+{contact_section("Wie können wir helfen?")}"""
+    page("kontakt/", "Kontakt | Gerlach Immobilien Gruppe",
+         "Kontakt zur Gerlach Immobilien Gruppe in Hamburg: Telefon, E-Mail und Kontaktformular für Verkauf, "
+         "Kapitalanlage, Beteiligung und Zusammenarbeit.", body, jsonld=[ORG_LD])
+
+
+REDIRECTS = {"ueber-uns/": "unternehmen/", "oeffentlichkeitsarbeit/": "insights/"}
+
+
+def extras():
+    for old, new in REDIRECTS.items():
+        out = ROOT / old / "index.html"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(f"""<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><title>Weiterleitung</title>
+<meta name="robots" content="noindex"><link rel="canonical" href="{SITE_URL}/{new}">
+<meta http-equiv="refresh" content="0; url=../{new}"></head>
+<body><p>Diese Seite ist umgezogen: <a href="../{new}">weiter</a>.</p></body></html>
+""", encoding="utf-8")
+    rules = "\n".join(f"RedirectMatch 301 ^/{old.rstrip('/')}/?$ /{new}" for old, new in REDIRECTS.items())
+    robots_header = '<IfModule mod_headers.c>\n  Header set X-Robots-Tag "noindex, nofollow"\n</IfModule>\n' if PREVIEW else ""
+    (ROOT / ".htaccess").write_text(f"""# Generated by scripts/build-gig-site.py
+{robots_header}ErrorDocument 404 /index.html
+{rules}
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType font/woff2 "access plus 1 year"
+</IfModule>
+""", encoding="utf-8")
+    robots = "User-agent: *\nDisallow: /\n" if PREVIEW else f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n"
+    (ROOT / "robots.txt").write_text(robots, encoding="utf-8")
+    urls = ["", "unternehmen/", "geschaeftsbereiche/", "projekte/", "partner/", "insights/", "karriere/", "kontakt/"]
+    (ROOT / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "".join(f"  <url><loc>{SITE_URL}/{u}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
+    print("wrote redirects, .htaccess, robots.txt, sitemap.xml")
 
 
 if __name__ == "__main__":
     home()
-    ueber_uns()
-    kontakt()
-    oeffentlichkeitsarbeit()
+    unternehmen()
+    geschaeftsbereiche()
+    projekte()
+    partner()
+    insights()
     karriere()
+    kontakt()
+    extras()
