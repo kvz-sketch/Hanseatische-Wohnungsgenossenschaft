@@ -82,3 +82,17 @@ document.querySelectorAll('[data-yt]').forEach(function (box) {
     f.focus();
   });
 });
+
+// Poll "100 € im Monat – was machst du damit?"
+document.querySelectorAll('[data-poll]').forEach(function (card) {
+  card.querySelectorAll('.poll__opt').forEach(function (btn) {
+    btn.setAttribute('aria-pressed', 'false');
+    btn.addEventListener('click', function () {
+      card.querySelectorAll('.poll__opt').forEach(function (b) { b.classList.remove('is-picked'); b.setAttribute('aria-pressed', 'false'); });
+      btn.classList.add('is-picked'); btn.setAttribute('aria-pressed', 'true');
+      var a = btn.getAttribute('data-answer');
+      card.querySelectorAll('.poll__res p').forEach(function (p) { p.style.display = p.getAttribute('data-for') === a ? 'block' : 'none'; });
+      card.classList.add('has-answer');
+    });
+  });
+});
