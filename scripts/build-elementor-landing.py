@@ -477,7 +477,7 @@ def link_button(label, url, external=False):
     })
 
 
-VIDEO_URL = "https://www.youtube.com/watch?v=LN4jH5tXYwk"
+VIDEO_URL = "https://www.youtube.com/watch?v=wj6RIZHIldA"
 
 
 def video_box():
