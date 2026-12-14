@@ -2,6 +2,11 @@
 <IfModule mod_headers.c>
   Header set X-Robots-Tag "noindex, nofollow"
 </IfModule>
+<IfModule mod_headers.c>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
 ErrorDocument 404 /index.html
 RedirectMatch 301 ^/ueber-uns/?$ /unternehmen/
 RedirectMatch 301 ^/oeffentlichkeitsarbeit/?$ /insights/
