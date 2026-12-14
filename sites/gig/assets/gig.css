@@ -52,7 +52,6 @@ h3 { font-size: 21px; font-weight: 650; line-height: 1.25; letter-spacing: -0.01
 h4 { font-size: 16px; font-weight: 650; letter-spacing: 0; }
 .section--navy h1, .section--navy h2, .section--navy h3, .section--navy h4 { color: #fff; }
 .kicker { display: flex; align-items: center; gap: 12px; margin: 0 0 18px; font: 600 14px/1.4 var(--ui); color: var(--gold-700); }
-.kicker::before { content: ""; width: 28px; height: 2px; background: var(--gold); }
 .section--navy .kicker, .on-navy .kicker { color: var(--gold); }
 .lead { font-size: 20px; line-height: 1.55; max-width: 680px; color: var(--muted); }
 .section--navy .lead { color: var(--on-navy-muted); }
