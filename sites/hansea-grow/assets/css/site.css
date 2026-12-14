@@ -337,7 +337,7 @@ strong { font-weight: 650; }
 .hA::before{content:"";position:absolute;inset:auto -10% -40% auto;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,rgba(208,142,2,.22),rgba(208,142,2,0) 65%)}
 .hA__grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding:56px 0 64px;min-height:calc(100svh - var(--header-h));max-height:900px}
 .hA .pill{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#fff}
-.hA h1{margin:22px 0 20px;font-size:clamp(2.5rem,4.6vw,4rem);font-weight:700;letter-spacing:-.035em;line-height:1.02}
+.hA h1{margin:0 0 20px;font-size:clamp(2.5rem,4.6vw,4rem);font-weight:700;letter-spacing:-.035em;line-height:1.02}
 .hA h1 em{font-style:normal;background:linear-gradient(90deg,#f2b632,#d08e02);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hA__lead{font-size:1.15rem;line-height:1.55;color:rgba(255,255,255,.78);max-width:34ch}
 .hA__ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
