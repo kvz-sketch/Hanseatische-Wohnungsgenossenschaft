@@ -546,17 +546,32 @@ def team(compact=False, skip_founder=False):
     return f'<div class="{cls}">\n{cards}\n    </div>'
 
 
+FOUNDER_VIDEO = "stephan-gerlach-gig-v1.mp4"   # später durch den ausführlichen Gründerfilm ersetzen
+FOUNDER_POSTER = "stephan-gerlach-video-v1.jpg"
+
+
 def founder():
-    return f"""<div class="founder">
-      <div class="photo reveal">{img('stephan-gerlach.jpg', 'Stephan Gerlach, Gründer der Gerlach Immobilien Gruppe', 700, 1048)}</div>
+    return f"""<div class="founder founder--video" id="gruender">
+      <div class="founder-video reveal">
+        <video playsinline preload="none" poster="{IMG}{FOUNDER_POSTER}" width="720" height="1280"
+          aria-label="Video: Stephan Gerlach stellt die Gerlach Immobilien Gruppe vor">
+          <source src="{B}assets/video/{FOUNDER_VIDEO}" type="video/mp4">
+        </video>
+        <button class="founder-play" type="button" aria-label="Video abspielen">
+          <span class="video-play-icon" aria-hidden="true"></span>
+          <span class="founder-play-text"><b>Stephan Gerlach im Video</b><small>Mit Untertiteln</small></span>
+        </button>
+      </div>
       <div class="reveal">
-        <p class="kicker">Gründer</p>
+        <p class="kicker">Gründer &amp; CEO</p>
         <h2>Stephan Gerlach</h2>
-        <p class="lead" style="margin-bottom:24px">Gründer der Gerlach Immobilien Gruppe und Experte für Kapitalanlage-Immobilien.
+        <p class="lead" style="margin-bottom:20px">Gründer und CEO der Gerlach Immobilien Gruppe. Im Video erzählt er, wofür die Gruppe steht
+        und wie wir Altersvorsorge mit Immobilien einfacher machen.</p>
+        <p style="margin-bottom:24px">Als Experte für Kapitalanlage-Immobilien hat er die Gruppe in Hamburg aufgebaut.
         Sein Buch „Immobilien Investitionen leicht gemacht“ wurde zum SPIEGEL-Bestseller.</p>
         <blockquote>Unser Ansatz: Wertschöpfung entsteht durch operative Immobilienarbeit. Kaufen, modernisieren, vermieten, verkaufen.</blockquote>
         <div class="btn-row" style="margin-top:0">
-          <a class="btn btn--navy" href="{B}unternehmen/#team">Team kennenlernen</a>
+          <a class="btn btn--navy" href="{B}kontakt/">Beratungsgespräch anfragen</a>
           <a class="more" href="{B}insights/#buch">Zum Buch</a>
         </div>
       </div>

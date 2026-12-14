@@ -151,3 +151,13 @@ document.querySelectorAll(".video[data-yt]").forEach((box) => {
     box.replaceChildren(f);
   });
 });
+
+// Gründer-Video: lädt erst beim Klick, dann mit nativen Bedienelementen.
+document.querySelectorAll(".founder-video").forEach((box) => {
+  const v = box.querySelector("video");
+  box.querySelector(".founder-play")?.addEventListener("click", () => {
+    box.classList.add("is-playing");
+    v.controls = true;
+    v.play().catch(() => {});
+  });
+});
