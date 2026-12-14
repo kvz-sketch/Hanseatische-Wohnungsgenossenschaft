@@ -583,14 +583,14 @@ ORG_LD = {
     "sameAs": [LINKEDIN],
 }
 
-VIDEO_ID = "LN4jH5tXYwk"   # Hanseatische Invest eG explainer film
+VIDEO_ID = "wj6RIZHIldA"   # Hanseatische Invest eG explainer film
 
 
 def video_section():
     return f"""<section class="video-band" id="video">
   <div class="video-media">
     <div class="video reveal" data-yt="{VIDEO_ID}">
-      {img('hansea-invest-video.jpg', 'Erklärfilm der Hanseatischen Invest eG: Was passiert mit Ihrem Geld?', 1280, 720)}
+      {img('hansea-invest-video-wj6r.jpg', 'Erklärfilm der Hanseatischen Invest eG: Was passiert mit Ihrem Geld?', 1280, 720)}
       <button class="video-play" type="button" aria-label="Video abspielen: Was passiert mit Ihrem Geld?">
         <svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
       </button>
