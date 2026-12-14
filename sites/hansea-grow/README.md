@@ -26,4 +26,7 @@ Preview: `cd sites/hansea-grow && php -S 127.0.0.1:8099`.
 Deploy: upload the folder's contents (without `_pages/`, `_build.py`,
 `README.md`) to the web root. Staging: hanseagrow.gerlach-group.de (Hostinger,
 next to an unused WordPress install; `.htaccess` starts with
-`DirectoryIndex index.html index.php` so the static homepage wins).
+`DirectoryIndex index.html index.php` so the static homepage wins, plus
+`no-cache` for HTML so updates show at once; WordPress's own block caches
+everything else for a week or more, so bump the `?v=` on CSS/JS links when
+changing them).
