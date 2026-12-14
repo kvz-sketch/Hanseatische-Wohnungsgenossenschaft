@@ -789,37 +789,85 @@ def cta(title, text, href, label):
 
 # ------------------------------------------------------------------ pages
 
+def hero_stats():
+    items = "\n".join(
+        f'      <div><b data-count="{n}" data-suffix="{escape(suf)}">{shown}{escape(suf)}</b><span>{label}</span></div>'
+        for n, suf, shown, label, sub in FIGURES)
+    return f"""<div class="herox-stats reveal">
+{items}
+    </div>
+    <p class="herox-note">Angaben der Gerlach Immobilien Gruppe. Stand und Zeiträume werden vor Veröffentlichung bestätigt.</p>"""
+
+
+# Einstieg nach Zielgruppe: Reiter, Bild, Text, Link
+CHOOSER = [
+    ("anlegen", "Ich möchte anlegen", "wohnung-wohnraum.jpg", "center",
+     "Kapital investieren", "Genossenschaftliche Beteiligungen und monatlicher Vermögensaufbau über die Unternehmen unserer Gruppe.",
+     "geschaeftsbereiche/#investments", "Investmentlösungen"),
+    ("wohnung", "Ich suche eine Wohnung", "wohnung-essbereich.jpg", "center",
+     "Eine Kapitalanlagewohnung finden", "Geprüfte Bestandswohnungen mit Begleitung von der Auswahl über die Finanzierung bis zur Vermietung.",
+     "geschaeftsbereiche/#hswg", "Full-Service entdecken"),
+    ("verkauf", "Ich verkaufe ein Haus", "projekt-pinneberg.jpg", "center",
+     "Ihre Immobilie verkaufen", "Mehrfamilienhaus, Wohnungspaket oder Bestand mit Sanierungsbedarf: Wir prüfen Ihr Objekt schnell und diskret.",
+     "kontakt/?anliegen=verkauf", "Objekt anbieten"),
+    ("partner", "Ich bin Partner", "ueber-uns-buero.jpg", "center 30%",
+     "Mit uns zusammenarbeiten", "Für Vertriebspartner, Makler, Projektentwickler und institutionelle Investoren.",
+     "partner/", "Partner werden"),
+    ("job", "Ich suche einen Job", "karriere-team.jpg", "center 25%",
+     "Arbeiten bei der GIG", "Werden Sie Teil eines Teams von 45 Menschen in Hamburg und an weiteren Standorten.",
+     "karriere/", "Offene Stellen"),
+]
+
+
+def chooser():
+    tabs = "\n".join(
+        f'        <button role="tab" type="button" id="tab-{k}" aria-controls="panel-{k}" aria-selected="{str(i == 0).lower()}"'
+        f'{"" if i == 0 else " tabindex=\"-1\""}>{label}</button>'
+        for i, (k, label, *_r) in enumerate(CHOOSER))
+    imgs = "\n".join(
+        f'      <img class="{"on" if i == 0 else ""}" src="{IMG}{im}" alt="" loading="lazy" style="object-position:{pos}">'
+        for i, (k, label, im, pos, *_r) in enumerate(CHOOSER))
+    panels = "\n".join(
+        f'      <div class="chooser-panel" role="tabpanel" id="panel-{k}" aria-labelledby="tab-{k}"{"" if i == 0 else " hidden"}>'
+        f'<b>{t}</b><p>{txt}</p><a class="more" href="{B}{href}">{cta}</a></div>'
+        for i, (k, label, im, pos, t, txt, href, cta) in enumerate(CHOOSER))
+    return f"""<div class="chooser">
+      <div class="chooser-head reveal">
+        <p class="kicker">Ihr Einstieg</p>
+        <h2>Wofür interessieren Sie sich?</h2>
+        <p class="lead">Eine Gruppe, die den ganzen Weg einer Wohnimmobilie begleitet. Wählen Sie Ihren Weg.</p>
+        <div class="chooser-tabs" role="tablist" aria-label="Ihr Anliegen">
+{tabs}
+        </div>
+      </div>
+      <div class="chooser-card reveal">
+{imgs}
+{panels}
+      </div>
+    </div>"""
+
+
 def home():
-    body = f"""<section class="hero">
-  <div class="hero-media">{img('hero-hamburg.jpg', 'Hamburger Altbauten an der Alster', 1209, 768, lazy=False)}</div>
+    body = f"""<section class="herox">
+  <div class="herox-media">{img('hero-hamburg.jpg', 'Hamburg aus der Luft mit Rathaus und Binnenalster', 1209, 768, lazy=False)}</div>
   <div class="wrap">
-    <div class="hero-copy">
-      <p class="kicker">Gerlach Immobilien Gruppe · Hamburg</p>
-      <h1><span>Wir entwickeln Werte.</span> <em>Wir schaffen Perspektiven.</em></h1>
-      <p class="lead">Als Hamburger Immobiliengruppe verbinden wir den Ankauf, die Entwicklung, die Vermarktung und die
-      Bewirtschaftung von Wohnimmobilien mit individuellen Investmentlösungen für private und institutionelle Anleger.</p>
+    <span class="herox-eyebrow"><i></i>Gerlach Immobilien Gruppe · Hamburg</span>
+    <h1><span>Wir entwickeln Werte.</span> <em>Wir schaffen Perspektiven.</em></h1>
+    <div class="herox-row">
+      <p>Ankauf, Entwicklung, Vermarktung und Bewirtschaftung von Wohnimmobilien, verbunden mit Investmentlösungen
+      für private und institutionelle Anleger.</p>
       <div class="btn-row">
         <a class="btn btn--gold" href="{B}geschaeftsbereiche/">Unsere Geschäftsbereiche</a>
-        <a class="btn btn--line-light" href="{B}unternehmen/">Unternehmen kennenlernen</a>
+        <a class="btn btn--line-light" href="{B}unternehmen/#oekosystem">So arbeiten wir</a>
       </div>
     </div>
+    {hero_stats()}
   </div>
 </section>
 
-<section class="section--tight">
+<section class="section chooser-section" id="einstieg">
   <div class="wrap">
-    {figures()}
-  </div>
-</section>
-
-<section class="section section--grey">
-  <div class="wrap">
-    <div class="head">
-      <p class="kicker">Ihr Einstieg</p>
-      <h2>Immobilienlösungen für unterschiedliche Ziele.</h2>
-      <p class="lead">Ob Sie verkaufen, investieren oder mit uns zusammenarbeiten möchten: Wählen Sie Ihren Weg.</p>
-    </div>
-    {paths()}
+    {chooser()}
   </div>
 </section>
 

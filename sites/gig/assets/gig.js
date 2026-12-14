@@ -161,3 +161,24 @@ document.querySelectorAll(".founder-video").forEach((box) => {
     v.play().catch(() => {});
   });
 });
+
+// Einstieg nach Zielgruppe: Reiter wechseln Bild und Text (Pfeiltasten werden unterstützt).
+document.querySelectorAll(".chooser").forEach((box) => {
+  const tabs = [...box.querySelectorAll('[role="tab"]')];
+  const imgs = [...box.querySelectorAll(".chooser-card img")];
+  const panels = [...box.querySelectorAll('[role="tabpanel"]')];
+  const show = (i, focus) => {
+    tabs.forEach((t, k) => { t.setAttribute("aria-selected", k === i); t.tabIndex = k === i ? 0 : -1; });
+    imgs.forEach((im, k) => im.classList.toggle("on", k === i));
+    panels.forEach((p, k) => { p.hidden = k !== i; });
+    if (focus) tabs[i].focus();
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => show(i));
+    t.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") show((i + 1) % tabs.length, true);
+      if (e.key === "ArrowLeft") show((i - 1 + tabs.length) % tabs.length, true);
+    });
+  });
+});
+document.querySelectorAll('.chooser [role="tab"]').forEach((t) => t.addEventListener("click", () => t.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" })));
