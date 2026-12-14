@@ -12,7 +12,28 @@
       range.value = Math.max(0, Math.min(100, ((e.clientX - r.left) / r.width) * 100));
       set();
     }
+    function touched() { ba.classList.add("is-touched"); }
+    range.addEventListener("keydown", touched);
+    // Short sweep once the slider scrolls into view, so visitors see it moves.
+    if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      var io = new IntersectionObserver(function (es) {
+        if (!es[0].isIntersecting) return;
+        io.disconnect();
+        var t0 = null, keys = [50, 22, 78, 50];
+        function step(t) {
+          if (ba.classList.contains("is-touched")) return;
+          if (!t0) t0 = t;
+          var p = Math.min(1, (t - t0) / 2600), seg = Math.min(2, Math.floor(p * 3)), f = p * 3 - seg;
+          f = f < 0.5 ? 2 * f * f : 1 - Math.pow(-2 * f + 2, 2) / 2;
+          range.value = keys[seg] + (keys[seg + 1] - keys[seg]) * f; set();
+          if (p < 1) requestAnimationFrame(step);
+        }
+        setTimeout(function () { requestAnimationFrame(step); }, 500);
+      }, { threshold: 0.6 });
+      io.observe(ba);
+    }
     ba.addEventListener("pointerdown", function (e) {
+      touched();
       dragging = true;
       ba.setPointerCapture(e.pointerId);
       fromPointer(e);

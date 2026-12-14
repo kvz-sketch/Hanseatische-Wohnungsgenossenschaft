@@ -17,7 +17,7 @@
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/img/hero.webp" as="image" fetchpriority="high">
-  <link rel="stylesheet" href="assets/css/site.css?v=4">
+  <link rel="stylesheet" href="assets/css/site.css?v=6">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -32,8 +32,8 @@
     "sameAs": ["https://www.instagram.com/gig.hansea/", "https://www.facebook.com/profile.php?id=61586793939078", "https://www.linkedin.com/company/93640700"]
   }
   </script>
-  <script defer src="assets/js/site.js?v=4"></script>
-  <script defer src="assets/js/calc.js?v=4"></script>
+  <script defer src="assets/js/site.js?v=6"></script>
+  <script defer src="assets/js/calc.js?v=6"></script>
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -85,9 +85,39 @@
     </div>
   </section>
 
-  <section class="section section--light" id="wohnraum">
-    <div class="wrap split split--reverse split--tall reveal">
-      <div class="split__media">
+  <section class="section vid" id="video">
+    <div class="wrap">
+      <div class="vid__head reveal">
+        <span class="eyebrow">Das Konzept im Video</span>
+        <h2>Mit 100&nbsp;€ im Monat in Immobilien investieren – so funktioniert’s</h2>
+      </div>
+      <div class="vid__grid">
+        <div class="vid__player reveal" data-yt="BD1qS53FdrE">
+          <button class="vid__poster" type="button" aria-label="Erklärvideo abspielen: Mit 100 € im Monat in Immobilien investieren">
+            <img src="assets/img/video-erklaerung.webp" alt="" width="1280" height="720" loading="lazy">
+            <span class="vid__play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>
+            <span class="vid__label">Erklärvideo ansehen</span>
+          </button>
+          <p class="vid__privacy">Beim Abspielen wird das Video von YouTube geladen und dabei eine Verbindung zu Google hergestellt. Mehr dazu in der <a href="datenschutz/">Datenschutzerklärung</a>.</p>
+        </div>
+        <div class="vid__cta reveal">
+          <h3>Überzeugt? Starte heute deinen Vermögensaufbau.</h3>
+          <ul class="vid__checks">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Schon ab 100&nbsp;€ im Monat dabei</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Angestrebte 7&nbsp;% Zinsen pro Jahr*</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Echte Wohnimmobilien statt Spekulation</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Beitritt digital per Online-Formular</li>
+          </ul>
+          <a class="btn btn--gold btn--lg vid__btn" href="https://powerforms.docusign.net/76eab2c5-8e72-4bb3-95d3-e7336488c94f?env=eu&amp;acct=c6682570-a52d-4503-ab48-9453e2669601&amp;accountId=c6682570-a52d-4503-ab48-9453e2669601" target="_blank" rel="noopener">Jetzt Mitglied werden</a>
+          <a class="vid__alt" href="#kapitalrechner">Erst mal durchrechnen → Kapitalrechner</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--light wr" id="wohnraum">
+    <div class="wrap wr__grid">
+      <figure class="wr__media reveal">
         <div class="ba" style="--pos:50%">
           <img src="assets/img/sanierung-nachher.webp" alt="Dasselbe Mehrfamilienhaus nach der Sanierung mit frisch verputzter, grauer Fassade" width="900" height="1243" loading="lazy">
           <div class="ba__before" aria-hidden="true"><img src="assets/img/sanierung-vorher.webp" alt="" width="900" height="1243" loading="lazy"></div>
@@ -95,25 +125,62 @@
           <span class="ba__tag ba__tag--after" aria-hidden="true">Nachher</span>
           <div class="ba__handle" aria-hidden="true"><span></span></div>
           <input class="ba__range" type="range" min="0" max="100" value="50" aria-label="Vergleich vorher und nachher: Regler nach links zeigt den sanierten Zustand, nach rechts den unsanierten">
+          <span class="ba__hint" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>
+            Regler ziehen
+          </span>
         </div>
-        <p class="ba__caption">Mehrfamilienhaus der Genossenschaft vor und nach der Sanierung</p>
-      </div>
-      <div>
+        <figcaption>Mehrfamilienhaus der Genossenschaft vor und nach der Sanierung</figcaption>
+      </figure>
+      <div class="wr__text reveal">
+        <span class="eyebrow">Vorher · Nachher</span>
         <h2>In Wohnraum investieren, der bleibt</h2>
-        <p>Die Hanseatische Wohnungsgenossenschaft eG modernisiert und renoviert Wohnungen in ganz Norddeutschland. Speziell in den Städten Hamburg, Köln und Leipzig. So entsteht energieeffizienter und bezahlbarer Wohnraum dort, wo er dringend gebraucht wird. Mit Hansea Grow, dem Beteiligungsplan unserer Genossenschaft, beteiligst du dich als Mitglied direkt an realen, nachvollziehbaren Werten. Wir arbeiten mit regionalen Handwerksbetrieben zusammen und stützen uns auf die langjährige Erfahrung der Gerlach Immobilien Gruppe. Uns geht es um langfristigen Werterhalt statt kurzfristiger Gewinne. Werde Teil von Hansea Grow und gestalte die Zukunft des Wohnens mit.</p>
+        <p class="wr__lead">Die Hanseatische Wohnungsgenossenschaft eG modernisiert und renoviert Wohnungen in ganz Norddeutschland. Speziell in den Städten Hamburg, Köln und Leipzig. So entsteht energieeffizienter und bezahlbarer Wohnraum dort, wo er dringend gebraucht wird.</p>
+        <p>Mit Hansea Grow, dem Beteiligungsplan unserer Genossenschaft, beteiligst du dich als Mitglied direkt an realen, nachvollziehbaren Werten. Wir arbeiten mit regionalen Handwerksbetrieben zusammen und stützen uns auf die langjährige Erfahrung der Gerlach Immobilien Gruppe. Uns geht es um langfristigen Werterhalt statt kurzfristiger Gewinne. Werde Teil von Hansea Grow und gestalte die Zukunft des Wohnens mit.</p>
+        <ul class="wr__facts">
+          <li><b>3</b><span>Städte: Hamburg, Köln, Leipzig</span></li>
+          <li><b>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>
+          </b><span>Regionale Handwerksbetriebe</span></li>
+          <li><b>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+          </b><span>Werterhalt statt Spekulation</span></li>
+        </ul>
+        <div class="btn-row"><a class="btn btn--navy btn--lg" href="#kapitalrechner">Beteiligung berechnen&nbsp;→</a></div>
       </div>
     </div>
   </section>
 
-  <section class="section section--navy">
-    <div class="wrap hwg reveal">
-      <div>
-        <img class="hwg__logo" src="assets/img/logo-hwg-weiss.png" alt="Hanseatische Wohnungsgenossenschaft" width="400" height="400" loading="lazy">
-        <p class="hwg__text">Beteilige dich mit Hansea Grow digital an einem wachsenden Immobilienbestand.</p>
-        <p class="hwg__text">Als Mitglied der <strong>Hanseatischen Wohnungsgenossenschaft&nbsp;eG.</strong></p>
-        <div class="btn-row"><a class="btn btn--gold" href="https://www.diefamiliengenossenschaft.de/" target="_blank" rel="noopener">Zur Hanseatischen Wohnungsgenossenschaft</a></div>
+  <section class="section section--navy hg" id="genossenschaft">
+    <div class="wrap">
+      <div class="hg__head">
+        <div class="reveal">
+          <img class="hg__logo" src="assets/img/logo-hwg-weiss.png" alt="Hanseatische Wohnungsgenossenschaft" width="400" height="400" loading="lazy">
+          <span class="eyebrow">Die Genossenschaft hinter Hansea Grow</span>
+          <h2>Hanseatische Wohnungs&shy;genossenschaft&nbsp;eG</h2>
+          <p class="hg__lead">Mit Hansea Grow wirst du Mitglied der Hanseatischen Wohnungsgenossenschaft eG aus Hamburg. Die Genossenschaft kauft sanierungsbedürftige Mehrfamilienhäuser, modernisiert sie mit regionalen Handwerksbetrieben und macht daraus lebenswerten Wohnraum. Du bist dabei nicht Kunde, sondern Mitglied – mit eigenen Geschäftsanteilen.</p>
+          <blockquote class="hg__quote">„Privatanlegern helfen, systematisch Vermögen im Immobilienmarkt aufzubauen und gleichzeitig den Bestand an renovierten und lebenswerten Objekten zu erweitern.“<cite>Mission der Genossenschaft</cite></blockquote>
+        </div>
+        <figure class="hg__media reveal">
+          <img src="assets/img/kaminzimmer.webp" alt="Modernisierte Wohnung mit Backsteinwand und Kamin" width="1000" height="667" loading="lazy">
+          <figcaption class="hg__badge"><b>eG</b><span>Eingetragene Genossenschaft<br>Amtsgericht Hamburg, GnR&nbsp;1175</span></figcaption>
+        </figure>
       </div>
-      <div class="hwg__media"><img src="assets/img/kaminzimmer.webp" alt="Modernisierte Wohnung mit Backsteinwand und Kamin" width="1000" height="667" loading="lazy"></div>
+
+      <h3 class="hg__sub reveal">Was die Genossenschaft macht</h3>
+      <ol class="hg__cards">
+        <li class="reveal"><span class="hg__num">01</span><h4>Häuser kaufen und modernisieren</h4><p>Die Genossenschaft erwirbt Mehrfamilienhäuser mit Sanierungsbedarf, unter anderem in Hamburg, Köln und Leipzig, und bringt sie technisch, energetisch und optisch auf einen zeitgemäßen Stand.</p></li>
+        <li class="reveal"><span class="hg__num">02</span><h4>Wohnungen als Kapitalanlage</h4><p>Die modernisierten Wohnungen gehen an Kapitalanleger – mit Begleitung von der Finanzierung über den Notartermin bis zur Vermietung über den Partner wirmietendeinhaus.de, inklusive Mietgarantie.</p></li>
+        <li class="reveal"><span class="hg__num">03</span><h4>Mitglieder beteiligen</h4><p>Über Hansea Grow beteiligst du dich ab 100&nbsp;€ im Monat mit Genossenschaftsanteilen. Dein Kapital arbeitet in diesen Projekten; ihre Erträge sind die Grundlage der angestrebten 7&nbsp;% p.a.*</p></li>
+      </ol>
+
+      <dl class="hg__facts reveal">
+        <div><dt>Rechtsform</dt><dd>Eingetragene Genossenschaft (eG)</dd></div>
+        <div><dt>Register</dt><dd>Amtsgericht Hamburg, GnR&nbsp;1175</dd></div>
+        <div><dt>Pflichtprüfung</dt><dd>DIVK Prüfungsverband, Hildesheim</dd></div>
+        <div><dt>Sitz</dt><dd>Langenhorner Chaussee 155, Hamburg</dd></div>
+      </dl>
+      <div class="btn-row reveal"><a class="btn btn--gold" href="https://www.diefamiliengenossenschaft.de/" target="_blank" rel="noopener">Zur Hanseatischen Wohnungsgenossenschaft <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
     </div>
   </section>
 
@@ -222,23 +289,80 @@
     </div>
   </section>
 
-  <section class="section section--light" id="ueber-uns">
+  <section class="section hi" id="hansea-invest">
     <div class="wrap">
-      <div class="about__banner reveal">
-        <img src="assets/img/ueber-uns.webp" alt="" width="1104" height="245" loading="lazy">
-        <h2>Über uns</h2>
+      <div class="hi__intro reveal">
+        <span class="eyebrow">Größere Beträge anlegen</span>
+        <h2>Du möchtest mit einem größeren Betrag einsteigen?</h2>
+        <p class="lead">Dann ist unsere Schwestergenossenschaft, die <strong>Hanseatische Invest eG</strong>, die passende Ergänzung. Sie bündelt Einmalbeträge ab 10.000&nbsp;€ und finanziert damit die Immobilienprojekte der Gruppe: Bestandshäuser kaufen, sanieren, in einzelne Wohnungen aufteilen und verkaufen.</p>
       </div>
-      <div class="about__cols">
-        <div class="reveal">
-          <p><strong>Hansea Grow</strong> ermöglicht dir die Beteiligung an realen Wohnimmobilien – ganz ohne eine eigene Wohnung zu kaufen, ohne einen Kredit aufzunehmen und ohne spekulatives Trading. Stattdessen partizipierst du strukturiert und langfristig an einem nachhaltigen Immobilienbestand.</p>
-          <p><strong>Digital. Strukturiert. Transparent.</strong></p>
-        </div>
-        <div class="reveal">
-          <img class="about__gig" src="assets/img/logo-gig.png" alt="GIG – Gerlach Immobilien Gruppe" width="540" height="281" loading="lazy">
-          <p><strong>Hansea Grow</strong> ist Teil der Gerlach Immobilien Gruppe.<br>Gemeinsam schaffen wir einen modernen, digitalen Zugang zu genossenschaftlichem Vermögensaufbau – transparent, langfristig und substanzbasiert.</p>
-          <div class="btn-row"><a class="btn btn--navy" href="https://gerlachgroup.de/" target="_blank" rel="noopener">Mehr über die GIG erfahren</a></div>
-        </div>
+      <div class="hi__grid">
+        <article class="hi__card reveal">
+          <p class="hi__tag">Sparplan</p>
+          <h3>Hansea Grow</h3>
+          <p>Schritt für Schritt Vermögen aufbauen – mit festen monatlichen Beträgen.</p>
+          <ul class="hi__list">
+            <li><span>Einstieg</span><b>ab 100&nbsp;€ / Monat</b></li>
+            <li><span>Zusätzlich</span><b>Einmalzahlungen ab 500&nbsp;€</b></li>
+            <li><span>Angestrebte Verzinsung</span><b>7&nbsp;% p.a.*</b></li>
+            <li><span>Auszahlung</span><b>jährlich</b></li>
+          </ul>
+          <a class="btn btn--navy" href="#kapitalrechner">Sparrate berechnen</a>
+        </article>
+        <article class="hi__card hi__card--feature reveal">
+          <p class="hi__tag">Einmalanlage</p>
+          <h3>Hanseatische Invest eG</h3>
+          <p>Kapital auf einmal anlegen und quartalsweise an den Erträgen der Projekte teilhaben.</p>
+          <ul class="hi__list">
+            <li><span>Einstieg</span><b>ab 10.000&nbsp;€ einmalig</b></li>
+            <li><span>Angestrebte Verzinsung</span><b>7&nbsp;% p.a.*</b></li>
+            <li><span>Auszahlung</span><b>quartalsweise</b></li>
+            <li><span>Laufzeit</span><b>mind. 12 Monate, danach 9 Monate Kündigungsfrist</b></li>
+          </ul>
+          <a class="btn btn--gold" href="https://www.hanseainvest.de/" target="_blank" rel="noopener">Zur Hanseatischen Invest eG <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </article>
       </div>
+      <p class="hi__note reveal">Beide Angebote sind unternehmerische Beteiligungen an einer Genossenschaft, keine Festzinsprodukte. Eine Nachschusspflicht besteht nicht. Du kannst beides auch kombinieren.</p>
+    </div>
+  </section>
+
+  <section class="section section--light gig" id="ueber-uns">
+    <div class="wrap">
+      <div class="gig__head">
+        <div class="reveal">
+          <span class="eyebrow">Über uns</span>
+          <h2>Teil der Gerlach Immobilien Gruppe</h2>
+          <p class="lead"><strong>Hansea Grow</strong> ermöglicht dir die Beteiligung an realen Wohnimmobilien – ganz ohne eine eigene Wohnung zu kaufen, ohne einen Kredit aufzunehmen und ohne spekulatives Trading.</p>
+          <p>Dahinter steht die <strong>Gerlach Immobilien Gruppe (GIG)</strong> aus Hamburg. Sie ist auf den Erwerb und die Entwicklung von Mehrfamilienhäusern in Norddeutschland spezialisiert und verfolgt die Vision, sanierungsbedürftige Häuser nachhaltig zu gestalten. Mit ihren Tochterunternehmen deckt sie die gesamte Wertschöpfungskette ab – vom Ankauf des Bestandshauses bis zur fertigen Kapitalanlage.</p>
+          <p class="gig__claim">Digital. Strukturiert. Transparent.</p>
+        </div>
+        <aside class="gig__card reveal">
+          <img class="gig__logo" src="assets/img/logo-gig.png" alt="GIG – Gerlach Immobilien Gruppe" width="540" height="281" loading="lazy">
+          <dl class="gig__stats">
+            <div><dt>15</dt><dd>Häuser seit April 2025 entwickelt</dd></div>
+            <div><dt>13</dt><dd>davon vollständig verkauft</dd></div>
+            <div><dt>13.269&nbsp;m²</dt><dd>Wohnfläche in Norddeutschland</dd></div>
+            <div><dt>4</dt><dd>Bundesländer mit Projekten</dd></div>
+          </dl>
+          <a class="btn btn--navy" href="https://gerlachgroup.de/" target="_blank" rel="noopener">Mehr über die GIG erfahren <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </aside>
+      </div>
+
+      <h3 class="gig__sub reveal">Alles aus einer Hand: so greifen die Unternehmen ineinander</h3>
+      <ol class="gig__chain">
+        <li class="reveal"><span class="gig__step">1</span><h4>Ankauf &amp; Projekt&shy;entwicklung</h4><p>Die GIG erkennt Potenziale über ihr Netzwerk und kauft Bestandshäuser mit Sanierungsbedarf.</p><small>GIG · wiroptimierendeinhaus.de</small></li>
+        <li class="reveal"><span class="gig__step">2</span><h4>Modernisierung</h4><p>Die Häuser werden energetisch und optisch modernisiert – mit regionalen Handwerksbetrieben.</p><small>GIG · regionale Partner</small></li>
+        <li class="reveal"><span class="gig__step">3</span><h4>Vermietung</h4><p>Die Wohnungen werden dauerhaft vermietet und professionell bewirtschaftet.</p><small>wirmietendeinhaus.de</small></li>
+        <li class="reveal"><span class="gig__step">4</span><h4>Verkauf &amp; Beteiligung</h4><p>Wohnungen gehen an Kapitalanleger; Mitglieder finanzieren die Projekte mit und sind an den Erträgen beteiligt.</p><small>Hanseatische Wohnungsgenossenschaft eG · Hansea Grow · Hanseatische Invest eG</small></li>
+      </ol>
+
+      <h3 class="gig__sub reveal">Ausgewählte Projekte der Gruppe</h3>
+      <ul class="gig__refs">
+        <li class="reveal"><span class="gig__status">Verkauft · Apr 2026</span><b>Borgfelder Straße 52, Hamburg</b><span>20 Wohnungen, Baujahr 1955 – saniert, aufgeteilt und vermietet</span></li>
+        <li class="reveal"><span class="gig__status">Verkauft · Okt 2025</span><b>Mühlenweg 176, Kiel</b><span>Mehrfamilienhaus mit 21 Wohnungen und 6 Garagen, Baujahr 1930</span></li>
+        <li class="reveal"><span class="gig__status">Verkauft · Apr 2026</span><b>Diestelkamp 43–45, Eckernförde</b><span>Mehrfamilienhaus mit 16 Wohnungen, Verkauf als Kapitalanlage</span></li>
+        <li class="reveal"><span class="gig__status">Verkauft · Aug 2025</span><b>Marienthaler Straße 91, Hamburg</b><span>8 Wohnungen, Baujahr 1956, mit Dachausbau und Balkonen</span></li>
+      </ul>
     </div>
   </section>
 
@@ -389,7 +513,13 @@
 
   <section class="section" id="faq">
     <div class="wrap faq">
-      <h2>Häufig gestellte Fragen</h2>
+      <div class="faq__aside reveal">
+        <span class="eyebrow">FAQ</span>
+        <h2>Häufig gestellte Fragen</h2>
+        <p class="lead">Die wichtigsten Antworten auf einen Blick. Weitere Fragen beantworten wir dir gern persönlich.</p>
+        <div class="btn-row"><a class="btn btn--navy" href="assets/docs/hansea-grow-faq.pdf" target="_blank" rel="noopener">Ausführliche FAQ (PDF)</a><a class="btn btn--line" href="#kontakt">Frage stellen</a></div>
+      </div>
+      <div class="faq__list reveal">
       <details>
         <summary>Was ist der „Hansea Grow“ Beteiligungsplan?</summary>
         <div class="faq__body">
@@ -423,7 +553,7 @@
           <p>Die Projekte laufen meist 6–12 Monate, dein Kapital ist parallel in mehrere Projekte investiert.</p>
         </div>
       </details>
-      <p class="faq__more">Weitere Antworten findest du in unseren <a href="assets/docs/hansea-grow-faq.pdf" target="_blank" rel="noopener">ausführlichen FAQ (PDF)</a>.</p>
+      </div>
     </div>
   </section>
 

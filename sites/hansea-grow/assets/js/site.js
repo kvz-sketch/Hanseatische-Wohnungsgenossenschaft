@@ -66,3 +66,19 @@
     document.getElementById("kontakt").scrollIntoView();
   }
 })();
+
+// Erklärvideo: load the YouTube player only after a click (privacy-friendly)
+document.querySelectorAll('[data-yt]').forEach(function (box) {
+  var btn = box.querySelector('.vid__poster');
+  if (!btn) return;
+  btn.addEventListener('click', function () {
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + box.getAttribute('data-yt') + '?autoplay=1&rel=0&modestbranding=1';
+    f.title = 'Erklärvideo: Mit 100 € im Monat in Immobilien investieren';
+    f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    f.allowFullscreen = true;
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    btn.replaceWith(f);
+    f.focus();
+  });
+});
