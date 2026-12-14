@@ -41,8 +41,8 @@ def build(slug: str) -> None:
         + '  <meta name="theme-color" content="#141a45">\n'
         + '  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">\n'
         + '  <link rel="preload" href="../assets/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>\n'
-        + '  <link rel="stylesheet" href="../assets/css/site.css?v=9">\n'
-        + '  <script defer src="../assets/js/site.js?v=9"></script>\n'
+        + '  <link rel="stylesheet" href="../assets/css/site.css?v=10">\n'
+        + '  <script defer src="../assets/js/site.js?v=10"></script>\n'
         + "</head>\n<body>\n"
         + nav
         + '<main id="inhalt">\n'

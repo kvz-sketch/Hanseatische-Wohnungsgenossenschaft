@@ -811,3 +811,7 @@ strong { font-weight: 650; }
 .hX__tag { left: auto; right: 20px; }
 @media (max-width: 960px) { .hX__card { left: 12px; bottom: 80px; } .hX__tag { right: auto; left: 16px; bottom: 16px; } }
 @media (max-width: 560px) { .hX__card { display: none; } }
+
+/* endcard quote as one line */
+.endcard__quote { font-size: clamp(1.25rem, 3vw, 2.8rem); }
+@media (min-width: 821px) { .endcard__quote span { white-space: nowrap; } }
