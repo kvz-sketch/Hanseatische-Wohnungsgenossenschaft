@@ -17,7 +17,7 @@
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/img/hero.webp" as="image" fetchpriority="high">
-  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/site.css?v=2">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -32,7 +32,8 @@
     "sameAs": ["https://www.instagram.com/gig.hansea/", "https://www.facebook.com/profile.php?id=61586793939078", "https://www.linkedin.com/company/93640700"]
   }
   </script>
-  <script defer src="assets/js/site.js"></script>
+  <script defer src="assets/js/site.js?v=2"></script>
+  <script defer src="assets/js/calc.js?v=2"></script>
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -70,30 +71,30 @@
 
   <section class="section">
     <div class="wrap split reveal">
-      <div class="split__media"><img src="assets/img/arbeitsort.webp" alt="Frau arbeitet am Laptop an einem Tisch am Strand" width="1200" height="655" loading="lazy"></div>
-      <div>
-        <h2>Dein Arbeitsort?<br>Deine Entscheidung!</h2>
-        <p>Wahre Freiheit beginnt, wenn dein Einkommen nicht mehr nur von deiner Zeit abhängt. Durch kluge Investments kann dein Geld für dich wachsen und Erträge erzielen, sodass nicht mehr du für dein Geld arbeitest, sondern dein Geld für dich. Das bedeutet mehr Flexibilität, mehr Unabhängigkeit und die Möglichkeit, deinen Alltag selbstbestimmt zu gestalten.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--light">
-    <div class="wrap split split--reverse reveal">
-      <div class="split__media"><img src="assets/img/familie.webp" alt="Familie mit Kindern beim Picknick im Park" width="1200" height="1202" loading="lazy"></div>
-      <div>
-        <h2>Mehr Zeit fürs<br>Wesentliche.</h2>
-        <p>Finanzielle Freiheit ist mehr als nur ein Kontostand. Wer heute investiert, schafft sich langfristig mehr Zeit für Familie, persönliche Ziele und die Menschen, die am wichtigsten sind. Gleichzeitig baust du eine sichere Zukunft auf und investierst in die Chancen der nächsten Generation.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap split reveal">
       <div class="split__media"><img src="assets/img/schluesseluebergabe.webp" alt="Übergabe von Wohnungsschlüsseln an einem Schreibtisch" width="1200" height="641" loading="lazy"></div>
       <div>
         <h2>Früh investiert.<br>Zukunft gebaut.</h2>
         <p>Wenn du heute in Immobilien investierst, lässt du dein Geld für dich arbeiten. So baust du Schritt für Schritt Vermögen auf und schaffst dir eine starke finanzielle Basis für deine Zukunft. Gleichzeitig profitierst du von langfristigem Wertzuwachs und stabilen Einnahmen, die dir mehr finanzielle Freiheit ermöglichen.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--light" id="wohnraum">
+    <div class="wrap split split--reverse split--tall reveal">
+      <div class="split__media">
+        <div class="ba" style="--pos:50%">
+          <img src="assets/img/sanierung-nachher.webp" alt="Dasselbe Mehrfamilienhaus nach der Sanierung mit frisch verputzter, grauer Fassade" width="900" height="1243" loading="lazy">
+          <div class="ba__before" aria-hidden="true"><img src="assets/img/sanierung-vorher.webp" alt="" width="900" height="1243" loading="lazy"></div>
+          <span class="ba__tag ba__tag--before" aria-hidden="true">Vorher</span>
+          <span class="ba__tag ba__tag--after" aria-hidden="true">Nachher</span>
+          <div class="ba__handle" aria-hidden="true"><span></span></div>
+          <input class="ba__range" type="range" min="0" max="100" value="50" aria-label="Vergleich vorher und nachher: Regler nach links zeigt den sanierten Zustand, nach rechts den unsanierten">
+        </div>
+        <p class="ba__caption">Mehrfamilienhaus der Genossenschaft vor und nach der Sanierung</p>
+      </div>
+      <div>
+        <h2>In Wohnraum investieren, der bleibt</h2>
+        <p>Die Hanseatische Wohnungsgenossenschaft eG modernisiert und renoviert Wohnungen in ganz Norddeutschland. Speziell in den Städten Hamburg, Köln und Leipzig. So entsteht energieeffizienter und bezahlbarer Wohnraum dort, wo er dringend gebraucht wird. Mit Hansea Grow, dem Beteiligungsplan unserer Genossenschaft, beteiligen Sie sich als Mitglied direkt an realen, nachvollziehbaren Werten. Wir arbeiten mit regionalen Handwerksbetrieben zusammen und stützen uns auf die langjährige Erfahrung der Gerlach Immobilien Gruppe. Uns geht es um langfristigen Werterhalt statt kurzfristiger Gewinne. Werden Sie Teil von Hansea Grow und gestalten Sie die Zukunft des Wohnens mit.</p>
       </div>
     </div>
   </section>
@@ -152,6 +153,66 @@
           <p>Vermögensaufbau + Unterstützung von bezahlbarem Wohnraum.</p>
         </article>
       </div>
+    </div>
+  </section>
+
+  <section class="section section--navy" id="kapitalrechner">
+    <div class="wrap">
+      <div class="calc__intro reveal">
+        <h2>Kapitalrechner</h2>
+        <p>Was wird aus Startkapital und monatlicher Sparrate in bis zu fünf Jahren? Sparrate in 100-Euro-Schritten wählen, Jahr auf dem Zeitstrahl antippen.</p>
+      </div>
+      <div class="calc reveal" data-rate="0.07">
+        <form class="calc__inputs" onsubmit="return false">
+          <div class="calc__field">
+            <label for="calc-start">Startkapital</label>
+            <div class="calc__money"><input id="calc-start" type="number" inputmode="numeric" min="0" max="1000000" step="100" value="5000"><span>€</span></div>
+            <small>Einmalzahlung zum Start, ab 500&nbsp;€ möglich.</small>
+          </div>
+          <div class="calc__field">
+            <label for="calc-rate">Monatliche Sparrate</label>
+            <div class="calc__stepper">
+              <button type="button" data-step="-100" aria-label="Sparrate um 100 € verringern">−</button>
+              <output id="calc-rate-out" for="calc-rate">100 €</output>
+              <button type="button" data-step="100" aria-label="Sparrate um 100 € erhöhen">+</button>
+            </div>
+            <input id="calc-rate" class="calc__slider" type="range" min="100" max="1000" step="100" value="100">
+            <div class="calc__scale"><span>100 €</span><span>550 €</span><span>1.000 €</span></div>
+            <small>Betrag pro Monat, jeweils zum Monatsanfang eingezahlt.</small>
+          </div>
+          <div class="calc__field">
+            <span class="calc__label">Vorgesehene Zinsen</span>
+            <div class="calc__fixed">7,0&nbsp;% p.a.*</div>
+            <small>Gemäß Allgemeiner Geschäftsordnung; nicht garantiert.</small>
+          </div>
+          <fieldset class="calc__field calc__years">
+            <legend>Laufzeit</legend>
+            <div class="calc__yearbtns">
+              <label><input type="radio" name="calc-years" value="1"><span>1 J.</span></label>
+              <label><input type="radio" name="calc-years" value="2"><span>2 J.</span></label>
+              <label><input type="radio" name="calc-years" value="3"><span>3 J.</span></label>
+              <label><input type="radio" name="calc-years" value="4"><span>4 J.</span></label>
+              <label><input type="radio" name="calc-years" value="5" checked><span>5 J.</span></label>
+            </div>
+          </fieldset>
+        </form>
+        <div class="calc__results" aria-live="polite">
+          <div class="calc__card">
+            <span class="calc__kicker">Kapital nach <span data-out="years">5 Jahren</span></span>
+            <div class="calc__total" data-out="total">14.173 €</div>
+            <div class="calc__row calc__row--paid"><span>Eingezahlt</span><strong data-out="paid">11.000 €</strong></div>
+            <div class="calc__row calc__row--gain"><span>Ertrag</span><strong data-out="gain">3.173 €</strong></div>
+            <div class="calc__row"><span>Ertrag auf Einzahlung</span><strong data-out="pct">28,8 %</strong></div>
+          </div>
+          <div class="calc__card">
+            <span class="calc__kicker">Kapitalverlauf über 5 Jahre</span>
+            <div class="calc__legend"><span class="is-paid">Eingezahlt</span><span class="is-gain">Ertrag</span></div>
+            <svg class="calc__chart" viewBox="0 0 600 260" role="img" aria-label="Diagramm: eingezahltes Kapital und Ertrag pro Jahr"></svg>
+          </div>
+          <a class="btn btn--gold" href="https://powerforms.docusign.net/76eab2c5-8e72-4bb3-95d3-e7336488c94f?env=eu&amp;acct=c6682570-a52d-4503-ab48-9453e2669601&amp;accountId=c6682570-a52d-4503-ab48-9453e2669601" target="_blank" rel="noopener">Jetzt Mitglied werden</a>
+        </div>
+      </div>
+      <p class="calc__note">Hinweis: Rechenmodell: Einzahlung jeweils zum Monatsanfang, Zinseszins monatlich aus der Jahresrendite. Alle Werte vor Steuern, Gebühren und Inflation. Beispielrechnung, keine Anlageberatung und keine Renditeprognose. * Die Zinsen von 7&nbsp;% p.a. sind rechtlich nicht garantiert; sie hängen vom wirtschaftlichen Erfolg der Genossenschaft ab.</p>
     </div>
   </section>
 

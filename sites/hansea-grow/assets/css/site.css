@@ -256,3 +256,71 @@ strong { font-weight: 650; }
 .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
 .js .reveal.is-in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transform: none; } }
+
+/* Vorher/Nachher slider */
+.split--tall .split__media { max-width: 480px; justify-self: center; width: 100%; }
+.ba { position: relative; overflow: hidden; border-radius: var(--radius); aspect-ratio: 900 / 1243; touch-action: pan-y; user-select: none; }
+.ba > img, .ba__before img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; aspect-ratio: auto; border-radius: 0; }
+.ba__before { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+.ba__handle { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; margin-left: -1px; background: var(--white); box-shadow: 0 0 8px rgba(0, 0, 0, 0.35); pointer-events: none; }
+.ba__handle span { position: absolute; top: 50%; left: 50%; width: 46px; height: 46px; transform: translate(-50%, -50%); border-radius: 50%; background: var(--white); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3); }
+.ba__handle span::before, .ba__handle span::after { content: ""; position: absolute; top: 50%; width: 9px; height: 9px; border-top: 2px solid var(--navy); border-left: 2px solid var(--navy); }
+.ba__handle span::before { left: 11px; transform: translateY(-50%) rotate(-45deg); }
+.ba__handle span::after { right: 11px; transform: translateY(-50%) rotate(135deg); }
+.ba { cursor: ew-resize; }
+.ba__range { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; }
+.ba__range:focus-visible ~ .ba__handle span, .ba:has(.ba__range:focus-visible) .ba__handle span { outline: 3px solid var(--gold); outline-offset: 2px; }
+.ba__tag { position: absolute; top: 14px; padding: 4px 10px; border-radius: 2px; background: rgba(20, 26, 69, 0.82); color: var(--white); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.04em; pointer-events: none; }
+.ba__tag--before { left: 14px; }
+.ba__tag--after { right: 14px; background: var(--gold); color: var(--navy); }
+.ba__caption { margin-top: 10px; font-size: 0.85rem; color: var(--muted); text-align: center; }
+
+/* Kapitalrechner */
+.calc__intro { max-width: 640px; }
+.calc__intro h2 { margin-bottom: 14px; }
+.calc { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 24px; margin-top: 40px; align-items: start; }
+.calc__inputs, .calc__card { padding: 26px 28px; border-radius: 6px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12); }
+.calc__inputs { display: grid; gap: 26px; }
+.calc__field { border: 0; margin: 0; padding: 0; min-width: 0; }
+.calc__field label, .calc__label, .calc__field legend { display: block; margin-bottom: 10px; padding: 0; font-size: 0.92rem; font-weight: 600; color: var(--white); }
+.calc__field small { display: block; margin-top: 8px; font-size: 0.8rem; color: rgba(255, 255, 255, 0.6); }
+.calc__money { display: flex; align-items: center; border: 1px solid rgba(255, 255, 255, 0.3); border-radius: var(--radius); background: rgba(0, 0, 0, 0.15); }
+.calc__money input { flex: 1; min-width: 0; min-height: 46px; padding: 10px 12px; border: 0; background: none; color: var(--white); font: inherit; font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+.calc__money input:focus { outline: none; }
+.calc__money:focus-within { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold); }
+.calc__money span { padding: 0 14px; color: rgba(255, 255, 255, 0.6); }
+.calc__stepper { display: grid; grid-template-columns: 46px 1fr 46px; gap: 8px; }
+.calc__stepper button { min-height: 46px; border: 1px solid rgba(255, 255, 255, 0.3); border-radius: var(--radius); background: rgba(0, 0, 0, 0.15); color: var(--white); font: inherit; font-size: 1.3rem; cursor: pointer; }
+.calc__stepper button:hover:not(:disabled) { border-color: var(--gold); color: var(--gold); }
+.calc__stepper button:disabled { opacity: 0.35; cursor: default; }
+.calc__stepper output { display: grid; place-items: center; border: 1px solid rgba(255, 255, 255, 0.3); border-radius: var(--radius); background: rgba(0, 0, 0, 0.15); font-size: 1.05rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.calc__slider { width: 100%; margin: 16px 0 4px; accent-color: var(--gold); height: 24px; cursor: pointer; }
+.calc__scale { display: flex; justify-content: space-between; font-size: 0.75rem; color: rgba(255, 255, 255, 0.6); font-variant-numeric: tabular-nums; }
+.calc__fixed { font-size: 1.6rem; font-weight: 700; color: var(--gold); }
+.calc__yearbtns { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.calc__yearbtns label { margin: 0; }
+.calc__yearbtns input { position: absolute; opacity: 0; pointer-events: none; }
+.calc__yearbtns span { display: grid; place-items: center; min-height: 42px; border: 1px solid rgba(255, 255, 255, 0.3); border-radius: var(--radius); font-weight: 600; font-size: 0.9rem; cursor: pointer; transition: background-color .15s, color .15s; }
+.calc__yearbtns input:checked + span { background: var(--gold); border-color: var(--gold); color: var(--navy); }
+.calc__yearbtns input:focus-visible + span { outline: 3px solid var(--gold); outline-offset: 2px; }
+.calc__results { display: grid; gap: 16px; }
+.calc__results .btn { justify-self: start; }
+.calc__kicker { display: block; font-size: 0.78rem; font-weight: 650; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255, 255, 255, 0.65); }
+.calc__total { margin: 6px 0 14px; font-size: clamp(2.2rem, 4.5vw, 3rem); font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.calc__row { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-top: 1px solid rgba(255, 255, 255, 0.15); font-variant-numeric: tabular-nums; }
+.calc__row span { color: rgba(255, 255, 255, 0.75); }
+.calc__row--paid { border-top: 3px solid #9aa3d6; }
+.calc__row--gain { border-top: 3px solid var(--gold); }
+.calc__row--gain strong { color: var(--gold); }
+.calc__legend { display: flex; gap: 18px; margin: 8px 0 6px; font-size: 0.82rem; color: rgba(255, 255, 255, 0.75); }
+.calc__legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 2px; vertical-align: -1px; }
+.calc__legend .is-paid::before { background: #9aa3d6; }
+.calc__legend .is-gain::before { background: var(--gold); }
+.calc__chart { display: block; width: 100%; height: auto; overflow: visible; }
+.calc__chart text { fill: rgba(255, 255, 255, 0.6); font-size: 13px; font-family: inherit; font-variant-numeric: tabular-nums; }
+.calc__chart .grid { stroke: rgba(255, 255, 255, 0.1); }
+.calc__chart .pt { cursor: pointer; }
+.calc__chart .pt:focus { outline: none; }
+.calc__chart .pt:focus-visible circle.hit { stroke: var(--gold); stroke-width: 2; }
+.calc__note { margin-top: 28px; max-width: 900px; font-size: 0.8rem; color: rgba(255, 255, 255, 0.6) !important; }
+@media (max-width: 900px) { .calc { grid-template-columns: 1fr; } }
