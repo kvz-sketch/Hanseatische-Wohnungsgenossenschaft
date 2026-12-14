@@ -139,3 +139,15 @@ document.querySelectorAll("form[data-mailto]").forEach((form) => {
     show("info", "Ihr E-Mail-Programm öffnet sich mit der vorbereiteten Nachricht. Bitte senden Sie sie dort ab.");
   });
 });
+
+// YouTube in privacy mode, loaded only after a click on the preview image.
+document.querySelectorAll(".video[data-yt]").forEach((box) => {
+  box.querySelector(".video-play")?.addEventListener("click", () => {
+    const f = document.createElement("iframe");
+    f.src = `https://www.youtube-nocookie.com/embed/${box.dataset.yt}?autoplay=1&rel=0`;
+    f.title = "Was passiert mit Ihrem Geld? Erklärfilm der Hanseatischen Invest eG";
+    f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    f.allowFullscreen = true;
+    box.replaceChildren(f);
+  });
+});

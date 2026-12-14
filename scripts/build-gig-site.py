@@ -424,19 +424,42 @@ PROJECTS = {
         img=("projekt-borgfelde.jpg", "Sanierter Altbau in Hamburg-Borgfelde", 1200, 754),
         badge=("Verkauft", True), title="Hamburg-Borgfelde",
         sub="Mehrfamilienhaus, saniert, aufgeteilt und vollständig verkauft",
-        kv=[("Wohnungen", "20"), ("Vertriebszeit", "7 Monate"), ("Gesamtinvestition", "4,75 Mio. €"),
-            ("Verkaufserlös", "6,55 Mio. €")]),
+        headline="Alle 20 Wohnungen in 7 Monaten verkauft", big="+38 %",
+        big_caption="Verkaufserlös über der Gesamtinvestition",
+        rows=[("Kapital der Mitglieder", "1,0 Mio. €"), ("Gesamtinvestition", "4,75 Mio. €"),
+              ("Verkaufserlös", "6,55 Mio. €"), ("Dauer", "7 Monate")],
+        kv=[("Wohnungen", "20"), ("Vertriebszeit", "7 Monate")]),
     "pinneberg": dict(
         img=("projekt-pinneberg.jpg", "Mehrfamilienhaus in Pinneberg", 1200, 763),
         badge=("Im Vertrieb", False), title="Pinneberg",
         sub="Bestandsobjekt, modernisiert und in Wohnungseigentum aufgeteilt",
-        kv=[("Wohnungen", "18"), ("Status", "Vertrieb läuft")]),
+        headline="15 von 18 Wohnungen verkauft", big="+27 %",
+        big_caption="Kalkulierter Verkaufserlös über der Gesamtinvestition",
+        rows=[("Kapital der Mitglieder", "950.000 €"), ("Gesamtinvestition", "3,3 Mio. €"),
+              ("Verkaufserlös", "4,2 Mio. €"), ("Dauer", "8 Monate, läuft")],
+        kv=[("Wohnungen", "18"), ("Verkauft", "15")]),
     "kiel": dict(
         img=("projekt-kiel.jpg", "Visualisierung des Projekts Kiel, Mühlenweg", 1240, 471),
         badge=("Verkauf abgeschlossen", True), title="Kiel, Mühlenweg",
         sub="Wohnanlage mit Garagen (Visualisierung)",
         kv=[("Wohnungen", "21"), ("Garagen", "6")]),
 }
+
+
+def project_feature(key, flip=False):
+    p = PROJECTS[key]
+    f, alt, w, h = p["img"]
+    rows = "".join(f"<tr><th>{k}</th><td>{v}</td></tr>" for k, v in p["rows"])
+    copy = f"""<div class="pf-copy reveal">
+      <p class="pf-place">{p['title']}</p>
+      <h3 class="pf-title">{p['headline']}</h3>
+      <p class="pf-big">{p['big']}</p>
+      <p class="pf-caption">{p['big_caption']}</p>
+      <table class="pf-table">{rows}</table>
+    </div>"""
+    media = f'<div class="pf-media"><div class="pf-photo reveal">{img(f, alt, w, h)}</div></div>'
+    inner = f"{media}\n    {copy}" if flip else f"{copy}\n    {media}"
+    return f'<article class="pf{" pf--flip" if flip else ""}" id="{key}">\n    {inner}\n  </article>'
 
 
 def project_card(key, link=True):
@@ -560,6 +583,34 @@ ORG_LD = {
     "sameAs": [LINKEDIN],
 }
 
+VIDEO_ID = "LN4jH5tXYwk"   # Hanseatische Invest eG explainer film
+
+
+def video_section():
+    return f"""<section class="video-band" id="video">
+  <div class="video-media">
+    <div class="video reveal" data-yt="{VIDEO_ID}">
+      {img('hansea-invest-video.jpg', 'Erklärfilm der Hanseatischen Invest eG: Was passiert mit Ihrem Geld?', 1280, 720)}
+      <button class="video-play" type="button" aria-label="Video abspielen: Was passiert mit Ihrem Geld?">
+        <svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="video-copy">
+    <div class="reveal">
+      <p class="kicker">Hanseatische Invest eG</p>
+      <h2>Was passiert mit Ihrem Geld?</h2>
+      <p class="lead">Wie Ihr Geld in echte Häuser fließt: vom Ankauf bis zum Verkauf.</p>
+      <p class="note">Das Video wird erst beim Abspielen von YouTube geladen.</p>
+      <div class="btn-row">
+        <a class="btn btn--gold" href="{B}kontakt/?anliegen=beteiligung">Persönlich beraten lassen</a>
+        <a class="more" href="{URL['invest']}" rel="noopener" target="_blank">hanseainvest.de</a>
+      </div>
+    </div>
+  </div>
+</section>"""
+
+
 ANLIEGEN = [
     ("verkauf", "Ich möchte eine Immobilie verkaufen"),
     ("wohnung", "Ich interessiere mich für eine Kapitalanlagewohnung"),
@@ -642,7 +693,7 @@ def home():
   <div class="wrap">
     <div class="hero-copy">
       <p class="kicker">Gerlach Immobilien Gruppe · Hamburg</p>
-      <h1>Wir entwickeln Werte. <em>Wir schaffen Perspektiven.</em></h1>
+      <h1><span>Wir entwickeln Werte.</span> <em>Wir schaffen Perspektiven.</em></h1>
       <p class="lead">Als Hamburger Immobiliengruppe verbinden wir den Ankauf, die Entwicklung, die Vermarktung und die
       Bewirtschaftung von Wohnimmobilien mit individuellen Investmentlösungen für private und institutionelle Anleger.</p>
       <div class="btn-row">
@@ -695,6 +746,8 @@ def home():
   </div>
 </section>
 
+{video_section()}
+
 <section class="section">
   <div class="wrap">
     <div class="split">
@@ -715,20 +768,21 @@ def home():
   </div>
 </section>
 
-<section class="section section--grey">
+<section class="section" style="padding-bottom:48px">
   <div class="wrap">
-    <div class="head head--row">
+    <div class="head head--row" style="margin-bottom:0">
       <div>
         <p class="kicker">Projekte</p>
-        <h2>Wir sprechen nicht nur über Immobilien. Wir entwickeln sie.</h2>
+        <h2>Vom Ankauf bis zur letzten verkauften Wohnung</h2>
+        <p class="lead">Zwei Projekte der Gerlach Immobilien Gruppe, mit allen Zahlen.</p>
       </div>
       <a class="more" href="{B}projekte/">Alle Projekte</a>
     </div>
-    <div class="projects">
-      {project_card('borgfelde')}
-      {project_card('pinneberg')}
-    </div>
   </div>
+</section>
+<section class="pf-list">
+  {project_feature('borgfelde')}
+  {project_feature('pinneberg', flip=True)}
 </section>
 
 <section class="section">
@@ -1019,11 +1073,24 @@ def geschaeftsbereiche():
 def projekte():
     body = f"""{page_hero("Projekte", "Wir sprechen nicht nur über Immobilien. Wir entwickeln sie.", "Ausgewählte Projekte aus Hamburg und Schleswig-Holstein: angekauft, modernisiert, aufgeteilt und vermarktet.", "projekt-borgfelde.jpg")}
 
-<section class="section">
+<section class="section" style="padding-bottom:48px">
   <div class="wrap">
+    <div class="head" style="margin-bottom:0">
+      <p class="kicker">Ausgewählte Projekte</p>
+      <h2>Vom Ankauf bis zur letzten verkauften Wohnung</h2>
+      <p class="lead">Zwei Projekte der Gerlach Immobilien Gruppe, mit allen Zahlen.</p>
+    </div>
+  </div>
+</section>
+<section class="pf-list">
+  {project_feature('borgfelde')}
+  {project_feature('pinneberg', flip=True)}
+</section>
+
+<section class="section section--grey">
+  <div class="wrap">
+    <div class="head"><p class="kicker">Weitere Projekte</p><h2>Aus unserem Portfolio</h2></div>
     <div class="projects">
-      {project_card('borgfelde', link=False)}
-      {project_card('pinneberg', link=False)}
       {project_card('kiel', link=False)}
       <article class="project reveal" id="eilbek">
         <div class="project-img">{img('projekt-eilbek-vorher-nachher.jpg', 'Bestandsgebäude in Hamburg-Eilbek vor und nach der Modernisierung', 1600, 900)}<span class="badge">Vorher / Nachher</span></div>
@@ -1033,23 +1100,6 @@ def projekte():
         </div>
       </article>
     </div>
-  </div>
-</section>
-
-<section class="section section--grey">
-  <div class="wrap split">
-    <div class="reveal">
-      <p class="kicker">Fallstudie Borgfelde</p>
-      <h2>20 Wohnungen in 7 Monaten verkauft.</h2>
-      <p>Das Mehrfamilienhaus in Hamburg-Borgfelde haben wir angekauft, modernisiert und in Wohnungseigentum aufgeteilt.
-      Alle 20 Wohnungen wurden innerhalb von sieben Monaten verkauft.</p>
-      <table class="table">
-        <tr><th>Gesamtinvestition</th><td>4,75 Mio. €</td></tr>
-        <tr><th>Verkaufserlös</th><td>6,55 Mio. €</td></tr>
-        <tr><th>Wertsteigerung</th><td>rund 38 %</td></tr>
-      </table>
-    </div>
-    <div class="photo ar-4-5 reveal">{img('altbau-hamburg.jpg', 'Altbaufassade in Hamburg', 500, 340)}</div>
   </div>
 </section>
 

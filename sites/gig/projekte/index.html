@@ -16,8 +16,8 @@
   <meta name="theme-color" content="#141a46">
   <link rel="icon" type="image/png" href="../assets/img/logo-gig-mark.png">
   <link rel="preload" href="../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/gig.css?v=4ae152f9">
-  <script src="../assets/gig.js?v=28cde685" defer></script>
+  <link rel="stylesheet" href="../assets/gig.css?v=e6a13924">
+  <script src="../assets/gig.js?v=6a801b06" defer></script>
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -119,27 +119,42 @@
   </div>
 </section>
 
-<section class="section">
+<section class="section" style="padding-bottom:48px">
   <div class="wrap">
+    <div class="head" style="margin-bottom:0">
+      <p class="kicker">Ausgewählte Projekte</p>
+      <h2>Vom Ankauf bis zur letzten verkauften Wohnung</h2>
+      <p class="lead">Zwei Projekte der Gerlach Immobilien Gruppe, mit allen Zahlen.</p>
+    </div>
+  </div>
+</section>
+<section class="pf-list">
+  <article class="pf" id="borgfelde">
+    <div class="pf-copy reveal">
+      <p class="pf-place">Hamburg-Borgfelde</p>
+      <h3 class="pf-title">Alle 20 Wohnungen in 7 Monaten verkauft</h3>
+      <p class="pf-big">+38 %</p>
+      <p class="pf-caption">Verkaufserlös über der Gesamtinvestition</p>
+      <table class="pf-table"><tr><th>Kapital der Mitglieder</th><td>1,0 Mio. €</td></tr><tr><th>Gesamtinvestition</th><td>4,75 Mio. €</td></tr><tr><th>Verkaufserlös</th><td>6,55 Mio. €</td></tr><tr><th>Dauer</th><td>7 Monate</td></tr></table>
+    </div>
+    <div class="pf-media"><div class="pf-photo reveal"><img src="../assets/img/projekt-borgfelde.jpg" alt="Sanierter Altbau in Hamburg-Borgfelde" width="1200" height="754" loading="lazy" decoding="async"></div></div>
+  </article>
+  <article class="pf pf--flip" id="pinneberg">
+    <div class="pf-media"><div class="pf-photo reveal"><img src="../assets/img/projekt-pinneberg.jpg" alt="Mehrfamilienhaus in Pinneberg" width="1200" height="763" loading="lazy" decoding="async"></div></div>
+    <div class="pf-copy reveal">
+      <p class="pf-place">Pinneberg</p>
+      <h3 class="pf-title">15 von 18 Wohnungen verkauft</h3>
+      <p class="pf-big">+27 %</p>
+      <p class="pf-caption">Kalkulierter Verkaufserlös über der Gesamtinvestition</p>
+      <table class="pf-table"><tr><th>Kapital der Mitglieder</th><td>950.000 €</td></tr><tr><th>Gesamtinvestition</th><td>3,3 Mio. €</td></tr><tr><th>Verkaufserlös</th><td>4,2 Mio. €</td></tr><tr><th>Dauer</th><td>8 Monate, läuft</td></tr></table>
+    </div>
+  </article>
+</section>
+
+<section class="section section--grey">
+  <div class="wrap">
+    <div class="head"><p class="kicker">Weitere Projekte</p><h2>Aus unserem Portfolio</h2></div>
     <div class="projects">
-      <article class="project reveal" id="borgfelde">
-        <div class="project-img"><img src="../assets/img/projekt-borgfelde.jpg" alt="Sanierter Altbau in Hamburg-Borgfelde" width="1200" height="754" loading="lazy" decoding="async"><span class="badge badge--gold">Verkauft</span></div>
-        <div class="project-body">
-          <h3>Hamburg-Borgfelde</h3>
-          <p class="muted">Mehrfamilienhaus, saniert, aufgeteilt und vollständig verkauft</p>
-          <dl class="kv"><div><dt>Wohnungen</dt><dd>20</dd></div><div><dt>Vertriebszeit</dt><dd>7 Monate</dd></div><div><dt>Gesamtinvestition</dt><dd>4,75 Mio. €</dd></div><div><dt>Verkaufserlös</dt><dd>6,55 Mio. €</dd></div></dl>
-          
-        </div>
-      </article>
-      <article class="project reveal" id="pinneberg">
-        <div class="project-img"><img src="../assets/img/projekt-pinneberg.jpg" alt="Mehrfamilienhaus in Pinneberg" width="1200" height="763" loading="lazy" decoding="async"><span class="badge">Im Vertrieb</span></div>
-        <div class="project-body">
-          <h3>Pinneberg</h3>
-          <p class="muted">Bestandsobjekt, modernisiert und in Wohnungseigentum aufgeteilt</p>
-          <dl class="kv"><div><dt>Wohnungen</dt><dd>18</dd></div><div><dt>Status</dt><dd>Vertrieb läuft</dd></div></dl>
-          
-        </div>
-      </article>
       <article class="project reveal" id="kiel">
         <div class="project-img"><img src="../assets/img/projekt-kiel.jpg" alt="Visualisierung des Projekts Kiel, Mühlenweg" width="1240" height="471" loading="lazy" decoding="async"><span class="badge badge--gold">Verkauf abgeschlossen</span></div>
         <div class="project-body">
@@ -157,23 +172,6 @@
         </div>
       </article>
     </div>
-  </div>
-</section>
-
-<section class="section section--grey">
-  <div class="wrap split">
-    <div class="reveal">
-      <p class="kicker">Fallstudie Borgfelde</p>
-      <h2>20 Wohnungen in 7 Monaten verkauft.</h2>
-      <p>Das Mehrfamilienhaus in Hamburg-Borgfelde haben wir angekauft, modernisiert und in Wohnungseigentum aufgeteilt.
-      Alle 20 Wohnungen wurden innerhalb von sieben Monaten verkauft.</p>
-      <table class="table">
-        <tr><th>Gesamtinvestition</th><td>4,75 Mio. €</td></tr>
-        <tr><th>Verkaufserlös</th><td>6,55 Mio. €</td></tr>
-        <tr><th>Wertsteigerung</th><td>rund 38 %</td></tr>
-      </table>
-    </div>
-    <div class="photo ar-4-5 reveal"><img src="../assets/img/altbau-hamburg.jpg" alt="Altbaufassade in Hamburg" width="500" height="340" loading="lazy" decoding="async"></div>
   </div>
 </section>
 
