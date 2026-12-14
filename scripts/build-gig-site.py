@@ -382,6 +382,52 @@ def chain():
     return f'<ol class="chain">\n{items}\n    </ol>'
 
 
+# How the companies work together: (stage, what happens, [(url key or None, name)])
+ECOSYSTEM = [
+    ("Kapital", "Anleger beteiligen sich an der Genossenschaft, einmalig oder monatlich.",
+     [("invest", "Hanseatische Invest eG"), ("grow", "Hansea Grow")]),
+    ("Ankauf &amp; Entwicklung", "Die Gruppe kauft Mehrfamilienhäuser an und modernisiert sie.",
+     [(None, "Gerlach Immobilien Gruppe"), ("wod", "wiroptimierendeinhaus.de")]),
+    ("Aufteilung &amp; Verkauf", "Die Häuser werden aufgeteilt, die Wohnungen an Kapitalanleger und Selbstnutzer verkauft.",
+     [("kav", "Kapitalanlagevertrieb.de"), ("hswg", "Hanseatische Wohnungsgenossenschaft eG")]),
+    ("Vermietung &amp; Verwaltung", "Die Wohnungen werden vermietet und langfristig betreut.",
+     [(None, "Hanseatische Hausverwaltung"), ("wmd", "wirmietendeinhaus.de"), ("monteur", "Monteurhero")]),
+]
+
+
+def ecosystem():
+    cards = []
+    for i, (stage, text, cos) in enumerate(ECOSYSTEM, 1):
+        tags = "".join(
+            f'<a class="eco-tag" href="{URL[k]}" rel="noopener" target="_blank">{n}</a>' if k
+            else f'<span class="eco-tag">{n}</span>' for k, n in cos)
+        cards.append(f"""      <li class="eco-step reveal">
+        <span class="eco-num">{i}</span>
+        <h3>{stage}</h3>
+        <p>{text}</p>
+        <div class="eco-tags">{tags}</div>
+      </li>""")
+    return f"""<section class="section" id="oekosystem">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">Das Ökosystem</p>
+      <h2>So greifen unsere Unternehmen ineinander.</h2>
+      <p class="lead">Jedes Unternehmen der Gruppe übernimmt eine Aufgabe. Zusammen bilden sie einen Kreislauf:
+      Kapital wird zu Wohnraum, Wohnraum zu Wert, und der Wert fließt in neue Projekte.</p>
+    </div>
+    <ol class="eco">
+{chr(10).join(cards)}
+    </ol>
+    <div class="eco-return reveal"><span>Die Verkaufserlöse fließen zurück an die Genossenschaft und in neue Projekte.</span></div>
+    <div class="eco-base reveal">
+      <strong>Wissen &amp; Netzwerk</strong>
+      <span><a href="{URL['club']}" rel="noopener" target="_blank">Club der Kapitalanleger</a> · GIG Akademie ·
+      <a href="{URL['sponsor']}" rel="noopener" target="_blank">wirsponserndeinteam.de</a></span>
+    </div>
+  </div>
+</section>"""
+
+
 # Brand architecture: group -> [(key in URL or None, name, short line)]
 ARCH = [
     ("Investments &amp; Vermögensaufbau", [
@@ -601,12 +647,52 @@ def video_section():
       <p class="kicker">Hanseatische Invest eG</p>
       <h2>Was passiert mit Ihrem Geld?</h2>
       <p class="lead">Wie Ihr Geld in echte Häuser fließt: vom Ankauf bis zum Verkauf.</p>
-      <p class="note">Das Video wird erst beim Abspielen von YouTube geladen.</p>
+      <p>Bestandshäuser kaufen, sanieren, in einzelne Wohnungen aufteilen und verkaufen: Dieses Geschäft war
+      bisher Profis mit viel Kapital vorbehalten. Die Hanseatische Invest eG bündelt das Kapital vieler Mitglieder
+      und investiert es in Wohnprojekte der Gerlach Immobilien Gruppe.</p>
+      <ol class="video-steps">
+        <li><strong>Beteiligen</strong><span>Mitglieder zeichnen Genossenschaftsanteile.</span></li>
+        <li><strong>Investieren</strong><span>Das Kapital fließt in Ankauf und Sanierung von Mehrfamilienhäusern.</span></li>
+        <li><strong>Wert schaffen</strong><span>Die Wohnungen werden aufgeteilt und verkauft, die Erlöse fließen zurück in die Genossenschaft.</span></li>
+      </ol>
+      <p>Ihr Geld bleibt im Unternehmen und fließt direkt in eigene Projekte. Die Wertschöpfung entsteht durch
+      Arbeit an Häusern, nicht durch Finanzprodukte.</p>
+      <p class="note">Genossenschaftsanteile sind eine unternehmerische Beteiligung, keine Einlage mit gesetzlicher
+      Einlagensicherung; ein Verlust bis zum Totalverlust ist möglich. Maßgeblich sind allein Satzung und
+      Beitrittsunterlagen. Das Video wird erst beim Abspielen von YouTube geladen.</p>
       <div class="btn-row">
         <a class="btn btn--gold" href="{B}kontakt/?anliegen=beteiligung">Persönlich beraten lassen</a>
         <a class="more" href="{URL['invest']}" rel="noopener" target="_blank">hanseainvest.de</a>
       </div>
     </div>
+  </div>
+</section>"""
+
+
+HANDBALL_SVG = (
+    '<svg class="sponsor-wm" viewBox="0 0 400 520" aria-hidden="true" focusable="false">'
+    '<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">'
+    '<path d="M-40 500 Q200 380 440 500" stroke-width="6" stroke-dasharray="2 22"/>'
+    '<g stroke-width="34"><path d="M196 168 L176 288"/><path d="M196 178 L262 120 L300 58"/>'
+    '<path d="M190 186 L132 214 L104 182"/><path d="M176 288 L230 338 L212 420"/>'
+    '<path d="M176 288 L134 360 L72 386"/></g></g>'
+    '<g fill="currentColor"><circle cx="214" cy="120" r="30"/>'
+    '<circle cx="318" cy="34" r="26" fill="none" stroke="currentColor" stroke-width="8"/>'
+    '<path d="M296 26 Q318 46 340 26 M318 8 L318 60" fill="none" stroke="currentColor" stroke-width="5"/></g>'
+    '</svg>'
+)
+
+
+def sponsor_section():
+    return f"""<section class="section section--navy sponsor-band" id="sponsoring">
+  {HANDBALL_SVG}
+  <div class="wrap split">
+    <div class="reveal">
+      <p class="kicker">Hansea Invest Sponsoring</p>
+      <h2>Wir sind stolzer Sponsor des HSV Handball Hamburg</h2>
+      <p class="lead">Teamgeist, Fairness und Leistung: Werte, die auch unsere Genossenschaft tragen.</p>
+    </div>
+    <div class="photo sponsor-photo reveal">{img('sponsoring-hsv-handball.jpg', 'Übergabe eines signierten Trikots des HSV Handball Hamburg mit Hansea-Invest-Logo', 900, 1200)}</div>
   </div>
 </section>"""
 
@@ -735,6 +821,8 @@ def home():
   </div>
 </section>
 
+{ecosystem()}
+
 <section class="section section--soft">
   <div class="wrap">
     <div class="head">
@@ -747,6 +835,8 @@ def home():
 </section>
 
 {video_section()}
+
+{sponsor_section()}
 
 <section class="section">
   <div class="wrap">
@@ -1038,6 +1128,8 @@ def geschaeftsbereiche():
     {chain()}
   </div>
 </section>
+
+{ecosystem()}
 
 {chr(10).join(sections)}
 
