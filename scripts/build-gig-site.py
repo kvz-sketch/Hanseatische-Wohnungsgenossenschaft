@@ -62,6 +62,7 @@ URL = {
 NAV = [
     ("unternehmen/", "Unternehmen",
      "Die Gerlach Immobilien Gruppe aus Hamburg: Menschen, Haltung und Verantwortung.", [
+         ("unternehmen/#oekosystem", "Unser Ökosystem", "So greifen unsere Unternehmen ineinander"),
          ("unternehmen/#ueber-die-gig", "Über die GIG", "Wer wir sind und wofür wir stehen"),
          ("unternehmen/#team", "Geschäftsführung &amp; Team", "Die Menschen hinter unseren Werten"),
          ("unternehmen/#verantwortung", "Verantwortung &amp; Engagement", "Nachhaltigkeit und Sponsoring"),
@@ -935,7 +936,9 @@ def unternehmen():
         (3, "Teamjacke mit Sponsorenlogo"), (4, "Spieler in Teamjacken mit Sponsorenlogo")])
     body = f"""{page_hero("Unternehmen", "Eine Gruppe. Ein Anspruch: Werte schaffen.", "Die Gerlach Immobilien Gruppe ist die Dachgesellschaft eines Immobilien-Ökosystems aus Hamburg.", "hero-ueber-uns.jpg")}
 
-<section class="section" id="ueber-die-gig">
+{ecosystem()}
+
+<section class="section section--soft" id="ueber-die-gig">
   <div class="wrap split">
     <div class="reveal">
       <p class="kicker">Über die GIG</p>
