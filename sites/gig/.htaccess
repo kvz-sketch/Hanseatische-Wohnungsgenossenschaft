@@ -9,6 +9,7 @@
 </IfModule>
 ErrorDocument 404 /index.html
 RedirectMatch 301 ^/oeffentlichkeitsarbeit/?$ /insights/
+RedirectMatch 301 ^/hero-optionen/?$ /
 <IfModule mod_expires.c>
   ExpiresActive On
   ExpiresByType image/jpeg "access plus 30 days"

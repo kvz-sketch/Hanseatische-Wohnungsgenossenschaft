@@ -1642,7 +1642,7 @@ def datenschutz():
          "Datenschutzerklärung der Gerlach Immobilien Gruppe: Informationen zur Verarbeitung personenbezogener Daten und zu Ihren Rechten.", body)
 
 
-REDIRECTS = {"oeffentlichkeitsarbeit/": "insights/"}
+REDIRECTS = {"oeffentlichkeitsarbeit/": "insights/", "hero-optionen/": ""}
 
 
 def extras():
