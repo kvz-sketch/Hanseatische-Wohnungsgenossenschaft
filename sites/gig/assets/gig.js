@@ -182,3 +182,11 @@ document.querySelectorAll(".chooser").forEach((box) => {
   });
 });
 document.querySelectorAll('.chooser [role="tab"]').forEach((t) => t.addEventListener("click", () => t.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" })));
+
+// Header bekommt beim Scrollen einen Schatten.
+(() => {
+  const h = document.querySelector(".site-header");
+  if (!h) return;
+  const on = () => h.classList.toggle("is-scrolled", window.scrollY > 8);
+  on(); window.addEventListener("scroll", on, { passive: true });
+})();
