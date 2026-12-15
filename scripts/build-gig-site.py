@@ -38,12 +38,11 @@ LINKEDIN = "https://de.linkedin.com/company/gerlach-immobilien-gruppe"
 JOBS = "https://gerlach-immobilien-gruppe.jobs.personio.de/?language=de"
 JOBS_INITIATIV = "https://gerlach-immobilien-gruppe.jobs.personio.de/job/1789032?display=de"
 MAPS = "https://www.openstreetmap.org/search?query=Langenhorner%20Chaussee%20155%2C%2022415%20Hamburg"
-LEGAL = {
-    "Impressum": "https://gerlachgroup.de/impressum/",
-    "Datenschutz": "https://gerlachgroup.de/datenschutzerklarung/",
-    "Cookie-Richtlinie": "https://gerlachgroup.de/cookie-richtlinie-eu/",
-}
 B = "{{BASE}}"          # replaced per page with the relative path to the site root
+LEGAL = {
+    "Impressum": B + "impressum/",
+    "Datenschutz": B + "datenschutz/",
+}
 IMG = B + "assets/img/"
 
 URL = {
@@ -139,7 +138,7 @@ def page(slug, title, description, body, jsonld=None):
     ld = ""
     for block in jsonld or []:
         ld += f'\n  <script type="application/ld+json">{json.dumps(block, ensure_ascii=False)}</script>'
-    legal = "".join(f'<a href="{u}">{l}</a>' for l, u in LEGAL.items())
+    legal = "".join(f'<a href="{u.replace(B, base)}">{l}</a>' for l, u in LEGAL.items())
 
     def col(title, rows):
         lis = "\n".join(f"          <li>{r}</li>" for r in rows)
@@ -1441,6 +1440,84 @@ def kontakt():
          "Kapitalanlage, Beteiligung und Zusammenarbeit.", body, jsonld=[ORG_LD])
 
 
+def impressum():
+    body = f"""{page_hero("Rechtliches", "Impressum", "Angaben gemäß § 5 TMG und Hinweise zur Haftung.", crumb="Impressum")}
+
+<section class="section legal">
+  <div class="wrap legal-grid">
+    <aside class="legal-cards">
+      <div class="legal-card legal-card--navy">
+        <p class="kicker">Anbieter</p>
+        <h2>Gerlach Verwaltungs- und Beteiligungsges.mbH</h2>
+        <p>Langenhorner Chaussee 155<br>22415 Hamburg</p>
+      </div>
+      <div class="legal-card">
+        <p class="kicker">Kontakt</p>
+        <dl class="legal-dl">
+          <dt>Telefon</dt><dd><a href="tel:+4940228623720">+49 40 22862372-0</a></dd>
+          <dt>E-Mail</dt><dd><a href="mailto:info@gerlachgroup.de">info@gerlachgroup.de</a></dd>
+        </dl>
+      </div>
+      <div class="legal-card">
+        <p class="kicker">Register &amp; Vertretung</p>
+        <dl class="legal-dl">
+          <dt>Handelsregister</dt><dd>HRB 153780</dd>
+          <dt>Registergericht</dt><dd>Amtsgericht Hamburg</dd>
+          <dt>USt-IdNr.</dt><dd>DE320623851</dd>
+          <dt>Geschäftsführer</dt><dd>Stephan Hilmar Gerlach</dd>
+        </dl>
+      </div>
+    </aside>
+    <div class="legal-text">
+      <h2>Streitschlichtung</h2>
+      <p>Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung (OS) bereit:
+      <a href="https://ec.europa.eu/consumers/odr" rel="noopener" target="_blank">https://ec.europa.eu/consumers/odr</a>.
+      Unsere E-Mail-Adresse finden Sie oben im Impressum.</p>
+      <p>Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+      <h2>Haftung für Inhalte</h2>
+      <p>Als Diensteanbieter sind wir gemäß § 7 Abs.1 TMG für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Nach §§ 8 bis 10 TMG sind wir als Diensteanbieter jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen oder nach Umständen zu forschen, die auf eine rechtswidrige Tätigkeit hinweisen.</p>
+      <p>Verpflichtungen zur Entfernung oder Sperrung der Nutzung von Informationen nach den allgemeinen Gesetzen bleiben hiervon unberührt. Eine diesbezügliche Haftung ist jedoch erst ab dem Zeitpunkt der Kenntnis einer konkreten Rechtsverletzung möglich. Bei Bekanntwerden von entsprechenden Rechtsverletzungen werden wir diese Inhalte umgehend entfernen.</p>
+      <h2>Haftung für Links</h2>
+      <p>Unser Angebot enthält Links zu externen Websites Dritter, auf deren Inhalte wir keinen Einfluss haben. Deshalb können wir für diese fremden Inhalte auch keine Gewähr übernehmen. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber der Seiten verantwortlich. Die verlinkten Seiten wurden zum Zeitpunkt der Verlinkung auf mögliche Rechtsverstöße überprüft. Rechtswidrige Inhalte waren zum Zeitpunkt der Verlinkung nicht erkennbar.</p>
+      <p>Eine permanente inhaltliche Kontrolle der verlinkten Seiten ist jedoch ohne konkrete Anhaltspunkte einer Rechtsverletzung nicht zumutbar. Bei Bekanntwerden von Rechtsverletzungen werden wir derartige Links umgehend entfernen.</p>
+      <h2>Urheberrecht</h2>
+      <p>Die durch die Seitenbetreiber erstellten Inhalte und Werke auf diesen Seiten unterliegen dem deutschen Urheberrecht. Die Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der Grenzen des Urheberrechtes bedürfen der schriftlichen Zustimmung des jeweiligen Autors bzw. Erstellers. Downloads und Kopien dieser Seite sind nur für den privaten, nicht kommerziellen Gebrauch gestattet.</p>
+      <p>Soweit die Inhalte auf dieser Seite nicht vom Betreiber erstellt wurden, werden die Urheberrechte Dritter beachtet. Insbesondere werden Inhalte Dritter als solche gekennzeichnet. Sollten Sie trotzdem auf eine Urheberrechtsverletzung aufmerksam werden, bitten wir um einen entsprechenden Hinweis. Bei Bekanntwerden von Rechtsverletzungen werden wir derartige Inhalte umgehend entfernen.</p>
+    </div>
+  </div>
+</section>"""
+    page("impressum/", "Impressum | Gerlach Immobilien Gruppe",
+         "Impressum der Gerlach Immobilien Gruppe: Anbieterkennzeichnung, Kontakt, Registerangaben und Haftungshinweise.", body)
+
+
+def datenschutz():
+    from gig_legal_data import DATENSCHUTZ_TOC, DATENSCHUTZ_HTML
+    toc = "\n".join(f'          <li><a href="#{sid}">{t}</a></li>' for sid, t in DATENSCHUTZ_TOC)
+    body = f"""{page_hero("Rechtliches", "Datenschutz&shy;erklärung", "Wie wir mit Ihren personenbezogenen Daten umgehen und welche Rechte Sie haben.", crumb="Datenschutz")}
+
+<section class="section legal">
+  <div class="wrap legal-grid">
+    <aside class="legal-toc">
+      <nav aria-label="Inhalt">
+        <p class="kicker">Inhalt</p>
+        <ol>
+{toc}
+        </ol>
+      </nav>
+      <div class="legal-card legal-card--navy">
+        <p class="kicker">Fragen zum Datenschutz?</p>
+        <p><a href="mailto:info@gerlachgroup.de">info@gerlachgroup.de</a><br><a href="tel:+4940228623720">+49 40 22862372-0</a></p>
+      </div>
+    </aside>
+    <div class="legal-text">
+{DATENSCHUTZ_HTML}
+    </div>
+  </div>
+</section>"""
+    page("datenschutz/", "Datenschutzerklärung | Gerlach Immobilien Gruppe",
+         "Datenschutzerklärung der Gerlach Immobilien Gruppe: Informationen zur Verarbeitung personenbezogener Daten und zu Ihren Rechten.", body)
+
+
 REDIRECTS = {"ueber-uns/": "unternehmen/", "oeffentlichkeitsarbeit/": "insights/"}
 
 
@@ -1473,7 +1550,7 @@ ErrorDocument 404 /index.html
 """, encoding="utf-8")
     robots = "User-agent: *\nDisallow: /\n" if PREVIEW else f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n"
     (ROOT / "robots.txt").write_text(robots, encoding="utf-8")
-    urls = ["", "unternehmen/", "geschaeftsbereiche/", "projekte/", "partner/", "insights/", "karriere/", "kontakt/"]
+    urls = ["", "unternehmen/", "geschaeftsbereiche/", "projekte/", "partner/", "insights/", "karriere/", "kontakt/", "impressum/", "datenschutz/"]
     (ROOT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"  <url><loc>{SITE_URL}/{u}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
@@ -1489,4 +1566,6 @@ if __name__ == "__main__":
     insights()
     karriere()
     kontakt()
+    impressum()
+    datenschutz()
     extras()
