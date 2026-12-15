@@ -62,7 +62,7 @@ NAV = [
     ("unternehmen/", "Unternehmen",
      "Die Gerlach Immobilien Gruppe aus Hamburg: Menschen, Haltung und Verantwortung.", [
          ("unternehmen/#oekosystem", "Unser Ökosystem", "So greifen unsere Unternehmen ineinander"),
-         ("unternehmen/#ueber-die-gig", "Über die GIG", "Wer wir sind und wofür wir stehen"),
+         ("ueber-uns/", "Über uns", "Abteilungen, Team und Standorte"),
          ("unternehmen/#team", "Geschäftsführung &amp; Team", "Die Menschen hinter unseren Werten"),
          ("unternehmen/#verantwortung", "Verantwortung &amp; Engagement", "Nachhaltigkeit und Sponsoring"),
          ("unternehmen/#auszeichnungen", "Auszeichnungen", "Siegel und Anerkennung"),
@@ -150,7 +150,7 @@ def page(slug, title, description, body, jsonld=None):
         ("grow", "Hansea Grow"), ("kav", "Kapitalanlagevertrieb.de"), ("wod", "wiroptimierendeinhaus.de"),
         ("wmd", "wirmietendeinhaus.de")]] + [f'<a href="{base}geschaeftsbereiche/#marken">Alle Marken</a>']
     company = [f'<a href="{base}{p}">{l}</a>' for p, l in [
-        ("unternehmen/", "Über die GIG"), ("projekte/", "Projekte"), ("partner/", "Partnerschaften"),
+        ("ueber-uns/", "Über uns"), ("projekte/", "Projekte"), ("partner/", "Partnerschaften"),
         ("insights/", "Insights &amp; Wissen"), ("karriere/", "Karriere"), ("kontakt/", "Kontakt")]]
     contact = [f"{STREET}<br>{CITY}", f'<a href="{PHONE_HREF}">{PHONE}</a>', f'<a href="mailto:{EMAIL}">{EMAIL}</a>',
                f'<a href="{LINKEDIN}" rel="noopener" target="_blank">LinkedIn</a>']
@@ -329,6 +329,12 @@ def figures():
 
 
 ICON = {
+    "compass": '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
+    "gear": '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/>',
+    "building": '<path d="M4 21V5l8-2v18M12 8h8v13M8 8h.01M8 12h.01M8 16h.01M16 12h.01M16 16h.01M2 21h20"/>',
+    "euro": '<path d="M17 6.5A7 7 0 1 0 17 17.5M4 10h9M4 14h9"/>',
+    "users": '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/>',
+    "globe": '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
     "house": '<path d="M3 11 12 4l9 7M5 10v10h14V10" />',
     "chart": '<path d="M4 19h16M7 15l4-4 3 3 5-6" />',
     "key": '<circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l2 2M14 9l2 2"/>',
@@ -1440,6 +1446,124 @@ def kontakt():
          "Kapitalanlage, Beteiligung und Zusammenarbeit.", body, jsonld=[ORG_LD])
 
 
+# Über uns: Abteilungen und Standorte. ENTWURF, Abteilungen aus den Rollen der Geschäftsführung abgeleitet.
+DEPARTMENTS = [
+    ("compass", "Geschäftsführung &amp; Strategie", "Stephan Gerlach", "Gründer &amp; CEO",
+     "Setzt die Richtung der Gruppe, verantwortet Ankauf­entscheidungen und hält die Unternehmen des Ökosystems zusammen."),
+    ("gear", "Operations &amp; Projektsteuerung", "Sophia Dobuch", "COO",
+     "Steuert Abläufe, Projekte und Prozesse, damit vom Ankauf bis zur Übergabe alles ineinandergreift."),
+    ("building", "Vermietung &amp; Bestands­management", "Rainer Bartlau", "Chief Rental Officer",
+     "Kümmert sich um Vermietung, Mieterbetreuung und den langfristigen Werterhalt der Wohnungen."),
+    ("chart", "Vertrieb", "Kai Raila", "CCO",
+     "Bringt Wohnungen und Beteiligungen mit den passenden Anlegern und Selbstnutzern zusammen."),
+    ("euro", "Finanzen &amp; Controlling", "Clemens Löscher", "CFO",
+     "Verantwortet Finanzierung, Controlling und die wirtschaftliche Planung jedes Projekts."),
+    ("users", "Relationship Management", "Falk Ostermann", "Director Relationship Management",
+     "Pflegt die Beziehungen zu Partnern, Investoren und Mitgliedern der Genossenschaft."),
+]
+
+# Standorte für die Weltkarte: (Stadt, Land, Breite, Länge, Rolle). Remote-Standorte bitte ergänzen.
+LOCATIONS = [
+    ("Hamburg", "Deutschland", 53.55, 9.99, "Hauptsitz"),
+]
+MAP_LAT0, MAP_LAT1 = 80, -58
+
+
+def world_map():
+    pins = []
+    for city, country, lat, lon, role in LOCATIONS:
+        x = (lon + 180) / 360 * 100
+        y = (MAP_LAT0 - lat) / (MAP_LAT0 - MAP_LAT1) * 100
+        hq = " pin--hq" if role == "Hauptsitz" else ""
+        pins.append(f'<li class="pin{hq}" style="left:{x:.2f}%;top:{y:.2f}%"><span class="pin-dot"></span>'
+                    f'<span class="pin-label"><b>{city}</b>{role if hq else country}</span></li>')
+    countries = len({c for _, c, *_ in LOCATIONS})
+    return f"""<div class="world reveal">
+      <img src="{IMG}world-dots.svg" alt="" width="1000" height="383" loading="lazy">
+      <ul class="world-pins" aria-label="Standorte">{''.join(pins)}</ul>
+    </div>
+    <div class="world-facts">
+      <div><b>{len(LOCATIONS)}</b><span>{'Standort' if len(LOCATIONS) == 1 else 'Standorte'}</span></div>
+      <div><b>{countries}</b><span>{'Land' if countries == 1 else 'Länder'}</span></div>
+      <div><b>45</b><span>Mitarbeitende</span></div>
+    </div>"""
+
+
+def departments():
+    return '<div class="depts">' + "".join(f"""
+      <article class="dept reveal">
+        {icon(ic)}
+        <h3>{name}</h3>
+        <p>{text}</p>
+        <div class="dept-lead"><span>Leitung</span><b>{lead}</b><small>{role}</small></div>
+      </article>""" for ic, name, lead, role, text in DEPARTMENTS) + "\n    </div>"
+
+
+def ueber_uns():
+    body = f"""{page_hero("Über uns", "Die Menschen und Strukturen hinter der GIG.", "Eine Hamburger Immobiliengruppe mit klaren Zuständigkeiten, erfahrener Führung und einem Team, das über Hamburg hinaus zusammenarbeitet.", "ueber-uns-buero.jpg")}
+
+<section class="section">
+  <div class="wrap split">
+    <div class="reveal">
+      <p class="kicker">Wer wir sind</p>
+      <h2>Eine Gruppe, die den ganzen Weg kennt.</h2>
+      <p class="lead">Die Gerlach Immobilien Gruppe kauft Mehrfamilienhäuser an, modernisiert sie, teilt sie auf und vermarktet die Wohnungen an Selbstnutzer und Kapitalanleger.</p>
+      <p>Dafür arbeiten spezialisierte Teams und Unternehmen eng zusammen: vom Ankauf über die Projektsteuerung und den Vertrieb bis zur Vermietung und Verwaltung. Jede Abteilung hat eine klare Verantwortung, und alle greifen auf gemeinsame Werte und Prozesse zurück.</p>
+      <div class="btn-row"><a class="btn btn--navy" href="{B}unternehmen/#oekosystem">Unser Ökosystem</a><a class="more" href="{B}karriere/">Karriere bei der GIG</a></div>
+    </div>
+    <div>
+      {figures().replace('class="figures', 'class="figures figures--2')}
+    </div>
+  </div>
+</section>
+
+<section class="section section--soft" id="abteilungen">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">Abteilungen</p>
+      <h2>Klare Zuständigkeiten, ein gemeinsames Ziel.</h2>
+      <p class="lead">Jede Abteilung verantwortet einen Teil der Wertschöpfung und wird von einem Mitglied der Geschäftsführung geleitet.</p>
+    </div>
+    {departments()}
+  </div>
+</section>
+
+<section class="section section--navy" id="standorte">
+  <div class="wrap">
+    <div class="head head--row">
+      <div>
+        <p class="kicker">Standorte &amp; Remote-Team</p>
+        <h2>Zuhause in Hamburg. Vernetzt in aller Welt.</h2>
+        <p class="lead">Unser Hauptsitz ist in Hamburg. Viele Kolleginnen und Kollegen arbeiten remote und bringen ihre Erfahrung von verschiedenen Orten aus ein, digital vernetzt und eng abgestimmt.</p>
+      </div>
+    </div>
+    {world_map()}
+    <p class="world-note">Platzhalter: Die Remote-Standorte werden ergänzt, sobald die Liste vorliegt.</p>
+  </div>
+</section>
+
+<section class="section" id="team">
+  <div class="wrap">
+    <div class="head"><p class="kicker">Geschäftsführung</p><h2>Die Menschen hinter unseren Werten.</h2></div>
+    {founder()}
+    <div style="margin-top:72px">
+      {team(skip_founder=True)}
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="cta">
+      <div><h2>Teil des Teams werden?</h2><p style="margin:0;color:var(--on-navy)">Ob in Hamburg oder remote: Wir freuen uns über Menschen, die mit uns Werte schaffen.</p></div>
+      <div class="btn-row" style="margin:0"><a class="btn btn--gold" href="{B}karriere/">Offene Stellen</a><a class="btn btn--line-light" href="{B}kontakt/">Kontakt</a></div>
+    </div>
+  </div>
+</section>"""
+    page("ueber-uns/", "Über uns | Gerlach Immobilien Gruppe",
+         "Über die Gerlach Immobilien Gruppe: Abteilungen, Geschäftsführung, Team und Standorte in Hamburg und weltweit.", body, jsonld=[ORG_LD])
+
+
 def impressum():
     body = f"""{page_hero("Rechtliches", "Impressum", "Angaben gemäß § 5 TMG und Hinweise zur Haftung.", crumb="Impressum")}
 
@@ -1518,7 +1642,7 @@ def datenschutz():
          "Datenschutzerklärung der Gerlach Immobilien Gruppe: Informationen zur Verarbeitung personenbezogener Daten und zu Ihren Rechten.", body)
 
 
-REDIRECTS = {"ueber-uns/": "unternehmen/", "oeffentlichkeitsarbeit/": "insights/"}
+REDIRECTS = {"oeffentlichkeitsarbeit/": "insights/"}
 
 
 def extras():
@@ -1550,7 +1674,7 @@ ErrorDocument 404 /index.html
 """, encoding="utf-8")
     robots = "User-agent: *\nDisallow: /\n" if PREVIEW else f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n"
     (ROOT / "robots.txt").write_text(robots, encoding="utf-8")
-    urls = ["", "unternehmen/", "geschaeftsbereiche/", "projekte/", "partner/", "insights/", "karriere/", "kontakt/", "impressum/", "datenschutz/"]
+    urls = ["", "unternehmen/", "geschaeftsbereiche/", "projekte/", "partner/", "insights/", "karriere/", "kontakt/", "ueber-uns/", "impressum/", "datenschutz/"]
     (ROOT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"  <url><loc>{SITE_URL}/{u}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
@@ -1566,6 +1690,7 @@ if __name__ == "__main__":
     insights()
     karriere()
     kontakt()
+    ueber_uns()
     impressum()
     datenschutz()
     extras()

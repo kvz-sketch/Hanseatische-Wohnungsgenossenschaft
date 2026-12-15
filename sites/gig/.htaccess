@@ -8,7 +8,6 @@
   </FilesMatch>
 </IfModule>
 ErrorDocument 404 /index.html
-RedirectMatch 301 ^/ueber-uns/?$ /unternehmen/
 RedirectMatch 301 ^/oeffentlichkeitsarbeit/?$ /insights/
 <IfModule mod_expires.c>
   ExpiresActive On
