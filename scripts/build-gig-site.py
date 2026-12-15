@@ -532,21 +532,29 @@ def project_card(key, link=True):
 
 
 TEAM = [
-    ("team-stephan-gerlach.jpg", "Stephan Gerlach", "Gründer &amp; CEO"),
-    ("team-sophia-dobuch.jpg", "Sophia Dobuch", "COO"),
-    ("team-rainer-bartlau.jpg", "Rainer Bartlau", "Chief Rental Officer"),
-    ("team-kai-raila.jpg", "Kai Raila", "CCO"),
-    ("team-clemens-loescher.jpg", "Clemens Löscher", "CFO"),
-    ("team-falk-ostermann.jpg", "Falk Ostermann", "Director Relationship Management"),
+    ("team-stephan-gerlach.jpg", "Stephan Gerlach", "Gründer &amp; CEO", "https://www.linkedin.com/in/stephan-gerlach-3798ba245/"),
+    ("team-sophia-dobuch.jpg", "Sophia Dobuch", "COO", "https://www.linkedin.com/in/sophia-dobuch-93a272306/"),
+    ("team-rainer-bartlau.jpg", "Rainer Bartlau", "Chief Rental Officer", "https://www.linkedin.com/in/rainer-bartlau-5794b926a/"),
+    ("team-kai-raila.jpg", "Kai Raila", "CCO", "https://www.linkedin.com/in/kai-raila-95a66a1a9/"),
+    ("team-clemens-loescher.jpg", "Clemens Löscher", "CFO", "https://www.linkedin.com/in/clemens-loescher-hamburg/"),
+    ("team-falk-ostermann.jpg", "Falk Ostermann", "Director Relationship Management", "https://www.linkedin.com/in/falk-ostermann-b8943855/"),
 ]
+
+
+LI_SVG = ('<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>')
+
+
+def li_link(url, name, cls="li-link"):
+    return (f'<a class="{cls}" href="{url}" target="_blank" rel="noopener" '
+            f'aria-label="{name} auf LinkedIn">{LI_SVG}<span>LinkedIn</span></a>')
 
 
 def team(compact=False, skip_founder=False):
     rows = TEAM[1:] if skip_founder else TEAM
     cards = "\n".join(f"""      <article class="member reveal">
         <div class="photo">{img(f, 'Porträt ' + n, 640, 800)}</div>
-        <div class="body"><h3>{n}</h3><p>{r}</p></div>
-      </article>""" for f, n, r in rows)
+        <div class="body"><h3>{n}</h3><p>{r}</p>{li_link(u, n)}</div>
+      </article>""" for f, n, r, u in rows)
     cls = "team team--compact" if compact else "team"
     return f'<div class="{cls}">\n{cards}\n    </div>'
 
@@ -578,6 +586,7 @@ def founder():
         <div class="btn-row" style="margin-top:0">
           <a class="btn btn--navy" href="{B}kontakt/">Beratungsgespräch anfragen</a>
           <a class="more" href="{B}insights/#buch">Zum Buch</a>
+          {li_link(TEAM[0][3], "Stephan Gerlach", "more li-link")}
         </div>
       </div>
     </div>"""

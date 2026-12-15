@@ -792,3 +792,10 @@ a.card:hover, .project:hover, .press-item:hover, a.brand-card:hover, .brand-card
 .figures--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .figures--2 .figure:nth-child(3) { border-left: 0; padding-left: 0; }
 .figures--2 .figure:nth-child(n+3) { border-top: 1px solid var(--line); }
+
+/* LinkedIn-Links Team */
+.li-link { display: inline-flex; align-items: center; gap: 7px; margin-top: 12px; font-size: 13px; font-weight: 600; color: var(--navy); text-decoration: none; }
+.li-link svg { color: #0a66c2; flex: none; }
+.li-link:hover span { text-decoration: underline; }
+.team--compact .li-link { margin-top: 8px; font-size: 12px; }
+.btn-row .li-link { margin-top: 0; font-size: inherit; }
