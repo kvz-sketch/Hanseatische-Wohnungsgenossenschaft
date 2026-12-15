@@ -645,6 +645,7 @@ ORG_LD = {
     "sameAs": [LINKEDIN],
 }
 
+BLOG_URL = "https://blog.gerlachgroup.de/%C3%B6ffentlichkeit-pr-blog"
 VIDEO_ID = "wj6RIZHIldA"   # Hanseatische Invest eG explainer film
 
 
@@ -887,17 +888,6 @@ def home():
 
 {ecosystem()}
 
-<section class="section section--soft">
-  <div class="wrap">
-    <div class="head">
-      <p class="kicker">Die Gruppe</p>
-      <h2 class="one-line">Unsere Unternehmensgruppe und Marken</h2>
-      <p class="lead">Spezialisierte Unternehmen und Marken unter einem Dach, jeweils mit klarem Auftrag.</p>
-    </div>
-    {arch()}
-  </div>
-</section>
-
 {video_section()}
 
 {sponsor_section()}
@@ -954,6 +944,17 @@ def home():
 
 <section class="section section--soft">
   <div class="wrap">
+    <div class="head">
+      <p class="kicker">Die Gruppe</p>
+      <h2 class="one-line">Unsere Unternehmensgruppe und Marken</h2>
+      <p class="lead">Spezialisierte Unternehmen und Marken unter einem Dach, jeweils mit klarem Auftrag.</p>
+    </div>
+    {arch()}
+  </div>
+</section>
+
+<section class="section section--soft">
+  <div class="wrap">
     <div class="head head--row">
       <div>
         <p class="kicker">Insights &amp; Wissen</p>
@@ -970,7 +971,20 @@ def home():
         <div class="btn-row"><a class="btn btn--gold" href="{B}insights/#buch">Mehr zum Buch</a></div>
       </div>
     </div>
-    <div class="press" style="margin-top:32px">
+  </div>
+</section>
+
+<section class="section" id="presse-blog">
+  <div class="wrap">
+    <div class="head head--row">
+      <div>
+        <p class="kicker">Presse &amp; Blog</p>
+        <h2>Die GIG in den Medien.</h2>
+        <p class="lead">Interviews, Fachbeiträge und Berichte über die Gerlach Immobilien Gruppe. Alle Artikel finden Sie gesammelt in unserem Blog.</p>
+      </div>
+      <a class="btn btn--navy" href="{BLOG_URL}" rel="noopener" target="_blank">Zum Blog</a>
+    </div>
+    <div class="press">
 {press_cards(PRESS[:3])}
     </div>
   </div>
