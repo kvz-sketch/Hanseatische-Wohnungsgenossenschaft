@@ -1508,21 +1508,47 @@ def departments():
       </article>""" for ic, name, lead, role, text in DEPARTMENTS) + "\n    </div>"
 
 
+VALUES = [
+    ("house", "Gewohnt wird immer.",
+     "Wohnen lässt sich nicht digitalisieren. Wir achten auf das, was Familien wirklich brauchen: Sicherheit, Schulen und Infrastruktur in der Nähe. Dort, wo langfristig Nachfrage nach Wohnraum besteht, investieren wir."),
+    ("chart", "Wertsteigerung statt reinem Vertrieb.",
+     "Wir verkaufen nicht einfach Wohnungen weiter. Mit eigenem Netzwerk und Know-how entwickeln wir die Häuser selbst und wissen genau, wo jeder investierte Euro den größten Unterschied macht."),
+    ("hands", "Begleitung statt Abschluss.",
+     "Für viele ist es das größte Investment ihres Lebens. Bei uns sollen sie sich gut aufgenommen, ernst genommen und sicher beraten fühlen, und wir begleiten sie über Jahre."),
+    ("key", "Wir glauben an unser Produkt.",
+     "Unser Team ist loyal und denkt langfristig. Viele Mitarbeitende kaufen nach der Probezeit selbst Immobilien. Ein besseres Signal für unsere Kundinnen und Kunden gibt es kaum."),
+]
+
+
+def values():
+    return "\n      ".join(
+        f'<article class="value reveal">{icon(i)}<h3>{t}</h3><p>{d}</p></article>' for i, t, d in VALUES)
+
+
 def ueber_uns():
     body = f"""{page_hero("Über uns", "Die Menschen und Strukturen hinter der GIG.", "Eine Hamburger Immobiliengruppe mit klaren Zuständigkeiten, erfahrener Führung und einem Team, das über Hamburg hinaus zusammenarbeitet.", "ueber-uns-buero.jpg")}
 
-<section class="section">
-  <div class="wrap split">
+<section class="section" id="geschichte">
+  <div class="wrap split split--top story">
     <div class="reveal">
-      <p class="kicker">Wer wir sind</p>
-      <h2>Eine Gruppe, die den ganzen Weg kennt.</h2>
-      <p class="lead">Die Gerlach Immobilien Gruppe kauft Mehrfamilienhäuser an, modernisiert sie, teilt sie auf und vermarktet die Wohnungen an Selbstnutzer und Kapitalanleger.</p>
-      <p>Dafür arbeiten spezialisierte Teams und Unternehmen eng zusammen: vom Ankauf über die Projektsteuerung und den Vertrieb bis zur Vermietung und Verwaltung. Jede Abteilung hat eine klare Verantwortung, und alle greifen auf gemeinsame Werte und Prozesse zurück.</p>
-      <div class="btn-row"><a class="btn btn--navy" href="{B}unternehmen/#oekosystem">Unser Ökosystem</a><a class="more" href="{B}karriere/">Karriere bei der GIG</a></div>
+      <p class="kicker">Unsere Geschichte</p>
+      <h2>Aus einem eigenen System wurde eine Gruppe.</h2>
+      <p class="lead">Am Anfang stand eine persönliche Entscheidung: Stephan Gerlach legte sein bis dahin erarbeitetes Geld in Immobilien an und merkte schnell, dass er nicht alles selbst machen wollte, auch um mehr Zeit für seine Familie zu haben.</p>
+      <p>Also übertrug er die Baustellen, die Finanzierung und später den Verkauf an Menschen, die genau das können. Daraus entstand ein System, das nicht nur für ihn funktioniert. Heute stellt die Gerlach Immobilien Gruppe diese Dienstleistung anderen zur Verfügung: Wir kaufen Mehrfamilienhäuser, modernisieren sie, teilen sie auf und begleiten Selbstnutzer und Kapitalanleger vom ersten Gespräch bis zur vermieteten Wohnung.</p>
+      <p>Unser Antrieb ist einfach: Menschen die Kapitalanlage und Altersvorsorge mit Immobilien so leicht wie möglich zu machen. Aus demselben Grund hat Stephan Gerlach sein Buch geschrieben. Viele kennen die Vorteile von Immobilien nicht, und wer Fehler macht, spürt den Hebel in beide Richtungen. Wir nehmen unseren Kundinnen und Kunden deshalb das gesamte Paket ab.</p>
+      <div class="btn-row"><a class="btn btn--navy" href="{B}unternehmen/#oekosystem">Unser Ökosystem</a><a class="more" href="{B}insights/#buch">Zum Buch</a></div>
     </div>
-    <div>
-      {figures().replace('class="figures', 'class="figures figures--2')}
+    <figure class="story-quote reveal">
+      <svg class="story-quote-mark" width="40" height="32" viewBox="0 0 40 32" aria-hidden="true"><path fill="currentColor" d="M0 32V19.2C0 8.5 5.3 2.1 15.9 0l1.9 4.3C12 6 9 9.6 8.6 15H16v17H0zm22.2 0V19.2C22.2 8.5 27.5 2.1 38.1 0L40 4.3c-5.8 1.7-8.8 5.3-9.2 10.7h7.4v17H22.2z"/></svg>
+      <blockquote>Dieses System funktioniert ja nicht nur für mich. Im Endeffekt kann ich diese Dienstleistung jetzt genauso anderen Menschen zur Verfügung stellen.</blockquote>
+      <figcaption>{img("team-stephan-gerlach.jpg", "Stephan Gerlach", 96, 96)}<span><b>Stephan Gerlach</b>Gründer &amp; CEO</span></figcaption>
+    </figure>
+  </div>
+  <div class="wrap">
+    <div class="values">
+      {values()}
     </div>
+    {figures()}
   </div>
 </section>
 
