@@ -105,3 +105,11 @@ See `docs/ROADMAP.md` for the full requirements list and status.
 
 `.github/workflows/deploy-netcup.yml` builds the site and uploads `dist/` to
 netcup over FTPS (lftp). See the workflow file for the required secrets.
+
+## Immo Affiliate Network (immoaff.gerlach-group.de)
+
+`wordpress/immo-affiliate/` is a separate WordPress theme: a replica of
+immoaffiliate.de, installed on its own WordPress at immoaff.gerlach-group.de
+(Hostinger) as the base for the partner portal. See
+`wordpress/immo-affiliate/README.md`. Its one-time setup plugin is in
+`wordpress/mu-plugins-immoaff/`.
