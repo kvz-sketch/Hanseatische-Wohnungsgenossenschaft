@@ -640,29 +640,9 @@
       </div>
 
       <div class="form-card" id="form-card">
-        <span class="test-badge" id="test-badge" hidden>Testmodus: Anfragen werden nicht übertragen</span>
         <h3>Unverbindliches Beratungsgespräch</h3>
         <p>Hinterlasse deine Kontaktdaten, wir melden uns zeitnah bei dir.</p>
-        <form id="lead-form" novalidate>
-          <div class="fields">
-            <div class="field"><label for="f-firstname">Vorname</label><input id="f-firstname" name="firstname" autocomplete="given-name" required></div>
-            <div class="field"><label for="f-lastname">Nachname</label><input id="f-lastname" name="lastname" autocomplete="family-name" required></div>
-            <div class="field"><label for="f-email">E-Mail</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
-            <div class="field"><label for="f-phone">Telefon</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" required></div>
-            <div class="field full"><label for="f-message">Nachricht <span class="opt">(optional)</span></label><textarea id="f-message" name="message" placeholder="Wann erreichen wir dich am besten?"></textarea></div>
-          </div>
-          <div class="hp" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" name="website" tabindex="-1" autocomplete="off"></div>
-          <label class="consent">
-            <input type="checkbox" id="f-consent" name="consent" required>
-            <span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage gespeichert und verarbeitet werden und man mich dazu per E-Mail oder Telefon kontaktiert. Die Einwilligung kann ich jederzeit widerrufen. Details in der <a href="https://gerlachgroup.de/datenschutzerklarung/" target="_blank" rel="noopener">Datenschutzerklärung</a>.</span>
-          </label>
-          <div class="form-actions"><button class="btn" type="submit" id="f-submit">Beratung anfragen</button></div>
-          <p class="form-msg" id="form-msg" role="alert" aria-live="polite"></p>
-        </form>
-        <div class="form-success" id="form-success" hidden tabindex="-1">
-          <h3>Vielen Dank für deine Anfrage.</h3>
-          <p>Wir haben deine Angaben erhalten und melden uns in Kürze bei dir, um einen Termin für dein Beratungsgespräch abzustimmen.</p>
-        </div>
+        <div class="hs-form-frame" data-region="na1" data-form-id="aa2eae55-169a-4b4e-8d6a-a06c9b13838f" data-portal-id="19607021"></div>
       </div>
     </div>
   </section>
@@ -688,106 +668,7 @@
   </div>
 </footer>
 
-<script>
-/*
- * HubSpot form connection.
- * Replace both values with the client's HubSpot portal ID and form GUID
- * (HubSpot: Marketing → Forms → form → Share/Embed). While either value is
- * still a placeholder, the form runs in test mode: it validates and shows the
- * thank-you message but sends nothing.
- * Submissions go to HubSpot's Forms API (no API key needed). The form in
- * HubSpot must contain the fields firstname, lastname, email, phone, message.
- * For EU-hosted portals ("eu1"), set HUBSPOT_REGION to "eu1".
- */
-var HUBSPOT_PORTAL_ID = 'TEST_PORTAL_ID';
-var HUBSPOT_FORM_ID = 'TEST_FORM_ID';
-var HUBSPOT_REGION = 'na1';
-var PAGE_NAME = 'HWG Landingpage Dieter Homburg';
-
-(function () {
-  var testMode = !/^\d+$/.test(HUBSPOT_PORTAL_ID) || !/^[0-9a-f-]{36}$/i.test(HUBSPOT_FORM_ID);
-  var form = document.getElementById('lead-form');
-  var msg = document.getElementById('form-msg');
-  var submit = document.getElementById('f-submit');
-  var success = document.getElementById('form-success');
-  document.getElementById('year').textContent = new Date().getFullYear();
-  if (testMode) document.getElementById('test-badge').hidden = false;
-
-  function fieldError(el, bad) { el.setAttribute('aria-invalid', bad ? 'true' : 'false'); return bad; }
-
-  function hubspotCookie() {
-    var m = document.cookie.match(/(?:^|;\s*)hubspotutk=([^;]+)/);
-    return m ? m[1] : undefined;
-  }
-
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    msg.textContent = '';
-    msg.className = 'form-msg';
-    if (form.website.value) return; // honeypot
-
-    var bad = false;
-    ['firstname', 'lastname', 'phone'].forEach(function (n) { bad = fieldError(form[n], !form[n].value.trim()) || bad; });
-    bad = fieldError(form.email, !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.value.trim())) || bad;
-    var consentMissing = !form.consent.checked;
-    if (bad || consentMissing) {
-      msg.className = 'form-msg error';
-      msg.textContent = bad ? 'Bitte fülle alle Pflichtfelder aus und prüfe deine E-Mail-Adresse.' : 'Bitte bestätige die Einwilligung zur Datenverarbeitung.';
-      var first = form.querySelector('[aria-invalid="true"]') || form.consent;
-      first.focus();
-      return;
-    }
-
-    var fields = ['firstname', 'lastname', 'email', 'phone', 'message']
-      .map(function (n) { return { objectTypeId: '0-1', name: n, value: form[n].value.trim() }; })
-      .filter(function (f) { return f.value !== ''; });
-
-    var payload = {
-      submittedAt: Date.now(),
-      fields: fields,
-      context: { pageUri: location.href, pageName: PAGE_NAME, hutk: hubspotCookie() },
-      legalConsentOptions: {
-        consent: {
-          consentToProcess: true,
-          text: form.querySelector('.consent span').textContent.trim()
-        }
-      }
-    };
-
-    function done() {
-      form.hidden = true;
-      success.hidden = false;
-      success.focus();
-    }
-
-    if (testMode) {
-      console.info('[Testmodus] HubSpot-Übertragung übersprungen. Payload:', payload);
-      done();
-      return;
-    }
-
-    submit.disabled = true;
-    submit.textContent = 'Wird gesendet …';
-    var host = HUBSPOT_REGION === 'eu1' ? 'api-eu1.hsforms.com' : 'api.hsforms.com';
-    fetch('https://' + host + '/submissions/v3/integration/submit/' + encodeURIComponent(HUBSPOT_PORTAL_ID) + '/' + encodeURIComponent(HUBSPOT_FORM_ID), {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
-    }).then(function (res) {
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      done();
-    }).catch(function () {
-      submit.disabled = false;
-      submit.textContent = 'Beratung anfragen';
-      msg.className = 'form-msg error';
-      msg.innerHTML = 'Das hat leider nicht geklappt. Bitte versuche es erneut oder schreib uns an <a href="mailto:info@gerlachgroup.de">info@gerlachgroup.de</a>.';
-    });
-  });
-
-  form.addEventListener('input', function (e) {
-    if (e.target.getAttribute('aria-invalid') === 'true') e.target.setAttribute('aria-invalid', 'false');
-  });
-})();
-</script>
+<script src="https://js.hsforms.net/forms/embed/19607021.js" defer></script>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
 </html>
