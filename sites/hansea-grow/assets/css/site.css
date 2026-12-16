@@ -815,3 +815,6 @@ strong { font-weight: 650; }
 /* endcard quote as one line */
 .endcard__quote { font-size: clamp(1.25rem, 3vw, 2.8rem); }
 @media (min-width: 821px) { .endcard__quote span { white-space: nowrap; } }
+
+/* breathing room between Kapitalrechner and member area */
+#kapitalrechner + .pm, .pm + .ov { margin-top: clamp(56px, 7vw, 104px); }
