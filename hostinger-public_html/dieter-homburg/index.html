@@ -230,6 +230,10 @@
   .consent input { width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--navy); }
   .form-actions { margin-top: 24px; }
   .form-actions .btn { width: 100%; }
+  .consent-text { margin: 20px 0 0; font-size: 14px; line-height: 1.55; color: var(--text-2); }
+  .consent + .consent-text { margin-top: 16px; }
+  .consent { margin-top: 12px; }
+  .form-success p + p { margin-top: 8px; }
   .form-msg { margin-top: 16px; font-size: 15px; }
   .form-msg.error { color: var(--error); }
   .form-success { padding: 8px 0; }
@@ -645,7 +649,30 @@
       <div class="form-card" id="form-card">
         <h3>Unverbindliches Beratungsgespräch</h3>
         <p>Hinterlasse deine Kontaktdaten, wir melden uns zeitnah bei dir.</p>
-        <div class="hs-form-frame" data-region="na1" data-form-id="aa2eae55-169a-4b4e-8d6a-a06c9b13838f" data-portal-id="19607021"></div>
+        <form id="lead-form" novalidate>
+          <div class="fields">
+            <div class="field"><label for="f-firstname">Vorname</label><input id="f-firstname" name="firstname" autocomplete="given-name" required></div>
+            <div class="field"><label for="f-lastname">Nachname</label><input id="f-lastname" name="lastname" autocomplete="family-name" required></div>
+            <div class="field full"><label for="f-email">E-Mail</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+            <div class="field full"><label for="f-phone">Telefonnummer</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="+49 170 1234567" required></div>
+          </div>
+          <div class="hp" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" name="website" tabindex="-1" autocomplete="off"></div>
+          <p class="consent-text" id="comm-text">Ich willige ein, dass die Gerlach Verwaltungs- und Beteiligungsgesellschaft mbH sowie die mit ihr verbundenen Unternehmen (§§ 15 ff. AktG) meine Kontaktdaten nutzen, um mich per E-Mail und Telefon zu kontaktieren.</p>
+          <label class="consent">
+            <input type="checkbox" id="f-comm" name="communication">
+            <span>Ich stimme zu.</span>
+          </label>
+          <p class="consent-text">Mit dem Absenden willige ich ein, dass die angegebenen personenbezogenen Daten verarbeitet werden, um meine Anfrage zu bearbeiten und mir die angeforderten Inhalte bereitzustellen. Weitere Informationen findest du in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+          <div class="form-actions"><button class="btn" type="submit" id="f-submit">Anfrage senden</button></div>
+          <p class="form-msg" id="form-msg" role="alert" aria-live="polite"></p>
+        </form>
+        <div class="form-success" id="form-success" hidden tabindex="-1">
+          <h3>Vielen Dank für deine Anfrage!</h3>
+          <p>Du hast den ersten Schritt in Richtung einer selbstbestimmten Altersvorsorge mit Immobilien gemacht.</p>
+          <p>Unser Expertenteam meldet sich zeitnah bei dir, um gemeinsam mit dir herauszufinden, wie du Schritt für Schritt dein eigenes Immobilienportfolio aufbauen kannst.</p>
+          <p>Wir freuen uns darauf, dich kennenzulernen!</p>
+          <p><strong>Dein Team der Hanseatischen Wohnungsgenossenschaft eG</strong></p>
+        </div>
       </div>
     </div>
   </section>
@@ -671,7 +698,62 @@
   </div>
 </footer>
 
-<script src="https://js.hsforms.net/forms/embed/19607021.js" defer></script>
-<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<script>
+/* Sends the form to HubSpot (portal 19607021, form aa2eae55-…) via the Forms API.
+ * Field names, consent texts and the subscription type match the form in HubSpot. */
+(function () {
+  var PORTAL = '19607021', FORM = 'aa2eae55-169a-4b4e-8d6a-a06c9b13838f', SUBSCRIPTION = 12241387;
+  var PROC_TEXT = 'Mit dem Absenden willige ich ein, dass die angegebenen personenbezogenen Daten verarbeitet werden, um meine Anfrage zu bearbeiten und mir die angeforderten Inhalte bereitzustellen.';
+  document.getElementById('year').textContent = new Date().getFullYear();
+  var form = document.getElementById('lead-form'), msg = document.getElementById('form-msg');
+  var submit = document.getElementById('f-submit'), success = document.getElementById('form-success');
+  var commText = document.getElementById('comm-text').textContent.trim();
+
+  function bad(el, isBad) { el.setAttribute('aria-invalid', isBad ? 'true' : 'false'); return isBad; }
+  function hutk() { var m = document.cookie.match(/(?:^|;\s*)hubspotutk=([^;]+)/); return m ? m[1] : null; }
+
+  form.addEventListener('input', function (e) { if (e.target.getAttribute('aria-invalid') === 'true') e.target.setAttribute('aria-invalid', 'false'); });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    msg.textContent = ''; msg.className = 'form-msg';
+    var f = form.elements, invalid = false;
+    invalid = bad(f.firstname, !f.firstname.value.trim()) || invalid;
+    invalid = bad(f.lastname, !f.lastname.value.trim()) || invalid;
+    invalid = bad(f.email, !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.value.trim())) || invalid;
+    invalid = bad(f.phone, f.phone.value.replace(/\D/g, '').length < 6) || invalid;
+    if (invalid) { msg.textContent = 'Bitte fülle alle Pflichtfelder korrekt aus.'; msg.className = 'form-msg error'; return; }
+    if (f.website.value) { form.hidden = true; success.hidden = false; return; } /* bot */
+
+    var phone = f.phone.value.trim();
+    if (/^0(?!0)/.test(phone)) phone = '+49 ' + phone.slice(1); /* German number without country code */
+    var ctx = { pageUri: location.href, pageName: document.title };
+    var t = hutk(); if (t) ctx.hutk = t;
+    var payload = {
+      fields: [
+        { objectTypeId: '0-1', name: 'firstname', value: f.firstname.value.trim() },
+        { objectTypeId: '0-1', name: 'lastname', value: f.lastname.value.trim() },
+        { objectTypeId: '0-1', name: 'email', value: f.email.value.trim() },
+        { objectTypeId: '0-1', name: 'weitere_telefonnummer', value: phone }
+      ],
+      context: ctx,
+      legalConsentOptions: { consent: { consentToProcess: true, text: PROC_TEXT,
+        communications: [{ value: f.communication.checked, subscriptionTypeId: SUBSCRIPTION, text: commText }] } }
+    };
+    submit.disabled = true; submit.textContent = 'Wird gesendet …';
+    fetch('https://api.hsforms.com/submissions/v3/integration/submit/' + PORTAL + '/' + FORM, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
+    }).then(function (r) {
+      if (!r.ok) return r.text().then(function (t) { throw new Error(t); });
+      form.hidden = true; success.hidden = false; success.focus();
+    }).catch(function (err) {
+      if (window.console) console.error('HubSpot', err);
+      msg.innerHTML = 'Das hat leider nicht geklappt. Bitte versuche es noch einmal oder schreib uns an <a href="mailto:info@gerlachgroup.de">info@gerlachgroup.de</a>.';
+      msg.className = 'form-msg error';
+      submit.disabled = false; submit.textContent = 'Anfrage senden';
+    });
+  });
+})();
+</script>
 </body>
 </html>
