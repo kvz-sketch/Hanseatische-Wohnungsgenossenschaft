@@ -125,6 +125,8 @@
   /* Practice example */
   .practice { display: grid; grid-template-columns: 150px 170px 1fr; gap: 32px; align-items: center; margin-top: 40px; padding: 32px; background: var(--navy); color: var(--white); border-radius: var(--radius); }
   .practice .person { width: 150px; height: 190px; object-fit: cover; object-position: 50% 25%; border-radius: var(--radius); display: block; }
+  .practice .person-wrap { position: relative; width: max-content; }
+  .practice .symbol { position: absolute; left: 8px; bottom: 8px; padding: 2px 7px; border-radius: 4px; background: rgba(0,0,0,.6); color: #fff; font-size: 11px; line-height: 1.5; letter-spacing: .02em; }
   .practice .big { font-size: 56px; font-weight: 700; line-height: 1; }
   .practice .big-label { display: block; margin-top: 8px; font-size: 14px; opacity: .8; }
   .practice .tag { display: block; margin-bottom: 10px; font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; opacity: .75; }
@@ -558,7 +560,7 @@
         <div class="card"><h3>Ein Ansprechpartner</h3><p>Für dein gesamtes Portfolio, von der ersten bis zur vierten Wohnung.</p></div>
       </div>
       <div class="practice">
-        <img class="person" src="bilder/peter-s.jpg" alt="Peter S., Ingenieur" width="600" height="760" loading="lazy">
+        <div class="person-wrap"><img class="person" src="bilder/peter-s.jpg" alt="Symbolbild zum Praxisbeispiel" width="600" height="760" loading="lazy"><span class="symbol">Symbolbild</span></div>
         <div><span class="big">120</span><span class="big-label">Wohnungen in der Spitze (rund)</span></div>
         <div>
           <span class="tag">Aus der Praxis</span>
