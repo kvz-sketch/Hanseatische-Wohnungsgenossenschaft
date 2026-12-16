@@ -816,5 +816,11 @@ strong { font-weight: 650; }
 .endcard__quote { font-size: clamp(1.25rem, 3vw, 2.8rem); }
 @media (min-width: 821px) { .endcard__quote span { white-space: nowrap; } }
 
-/* breathing room between Kapitalrechner and member area */
-#kapitalrechner + .pm, .pm + .ov { margin-top: clamp(56px, 7vw, 104px); }
+/* member area on a light background, between two navy sections */
+.pm { color: var(--navy); background: radial-gradient(800px 500px at 80% 40%, rgba(169,164,220,.35), transparent 65%), radial-gradient(600px 400px at 10% 100%, rgba(223,184,79,.18), transparent 60%), var(--cream); }
+.pm h2 { color: var(--navy); }
+.pm p { color: var(--muted); }
+.pm .eyebrow { color: var(--coral-dark); }
+.pm__list li { color: var(--navy); font-weight: 500; }
+.pm__list svg { background: var(--navy); color: var(--gold); }
+.pm__glow { background: radial-gradient(circle, rgba(169,164,220,.55), transparent 65%); }
