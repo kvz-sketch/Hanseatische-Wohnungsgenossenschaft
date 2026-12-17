@@ -456,18 +456,38 @@ ARCH = [
 ]
 
 
+ARCH_LOGOS = {
+    "invest": "logo-hanseainvest.png", "hswg": "logo-hwg.png", "grow": "logo-hansea-grow.png",
+    "kav": "logo-kapitalanlagevertrieb.png", "wod": "logo-wiroptimierendeinhaus.png",
+    "wmd": "logo-wirmietendeinhaus.png", "Hanseatische Hausverwaltung": "logo-hausverwaltung.png",
+    "club": "logo-club.png", "GIG Akademie": "logo-gig-akademie.png",
+}
+
+
 def arch():
-    cols = []
-    for title, items in ARCH:
-        lis = []
+    groups = []
+    total = sum(len(items) for _, items in ARCH)
+    for n, (title, items) in enumerate(ARCH, 1):
+        tiles = []
         for key, name, line in items:
-            inner = f"<span>{name}<small>{line}</small></span>"
-            lis.append(f'<li><a href="{URL[key]}" rel="noopener" target="_blank">{inner}</a></li>' if key
-                       else f"<li><div>{inner}</div></li>")
-        cols.append(f'      <div class="arch-col reveal"><h3>{title}</h3><ul>{"".join(lis)}</ul></div>')
-    return f"""<div class="arch-top reveal"><strong>Gerlach Immobilien Gruppe</strong><span>Strategie, Steuerung und gemeinsame Werte</span></div>
-    <div class="arch">
-{chr(10).join(cols)}
+            logo = ARCH_LOGOS.get(key) or ARCH_LOGOS.get(name)
+            mark = (f'<img src="{IMG}{logo}" alt="Logo {name}" loading="lazy" decoding="async">' if logo
+                    else f'<span class="brand-wordmark">{name}</span>')
+            foot = '<span class="brand-tile-link">Website</span>' if key else '<span class="brand-tile-link brand-tile-link--none">Teil der Gruppe</span>'
+            inner = f'<div class="brand-tile-logo">{mark}</div><div class="brand-tile-body"><h4>{name.replace(".de", "<wbr>.de").replace("Wohnungsgenossenschaft", "Wohnungs&shy;genossenschaft")}</h4><p>{line}</p>{foot}</div>'
+            tiles.append(f'<a class="brand-tile reveal" href="{URL[key]}" rel="noopener" target="_blank">{inner}</a>' if key
+                         else f'<div class="brand-tile reveal">{inner}</div>')
+        groups.append(f"""      <div class="brand-group">
+        <div class="brand-group-head"><span>{n:02d}</span><h3>{title}</h3><small>{len(items)} {"Marke" if len(items) == 1 else "Marken"}</small></div>
+        <div class="brand-tiles">{"".join(tiles)}</div>
+      </div>""")
+    return f"""<div class="arch-top arch-top--wall reveal">
+      <img src="{IMG}logo-gig-mark-weiss.png" alt="" width="583" height="395">
+      <div><strong>Gerlach Immobilien Gruppe</strong><span>Strategie, Steuerung und gemeinsame Werte</span></div>
+      <p><b>{total}</b> Unternehmen und Marken in {len(ARCH)} Bereichen</p>
+    </div>
+    <div class="brand-wall">
+{chr(10).join(groups)}
     </div>"""
 
 
@@ -665,37 +685,41 @@ VIDEO_ID = "wj6RIZHIldA"   # Hanseatische Invest eG explainer film
 
 def video_section():
     return f"""<section class="video-band" id="video">
-  <div class="video-media">
-    <div class="video reveal" data-yt="{VIDEO_ID}">
-      {img('hansea-invest-video-wj6r.jpg', 'Erklärfilm der Hanseatischen Invest eG: Was passiert mit Ihrem Geld?', 1280, 720)}
-      <button class="video-play" type="button" aria-label="Video abspielen: Was passiert mit Ihrem Geld?">
-        <svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
-      </button>
-    </div>
-  </div>
-  <div class="video-copy">
-    <div class="reveal">
-      <p class="kicker">Hanseatische Invest eG</p>
-      <h2>Was passiert mit Ihrem Geld?</h2>
-      <p class="lead">Wie Ihr Geld in echte Häuser fließt: vom Ankauf bis zum Verkauf.</p>
+  <div class="wrap video-copy">
+    <div class="video-head reveal">
+      <div>
+        <p class="kicker">Hanseatische Invest eG</p>
+        <h2>Was passiert mit Ihrem Geld?</h2>
+        <p class="lead">Wie Ihr Geld in echte Häuser fließt: vom Ankauf bis zum Verkauf.</p>
+      </div>
       <p>Bestandshäuser kaufen, sanieren, in einzelne Wohnungen aufteilen und verkaufen: Dieses Geschäft war
       bisher Profis mit viel Kapital vorbehalten. Die Hanseatische Invest eG bündelt das Kapital vieler Mitglieder
       und investiert es in Wohnprojekte der Gerlach Immobilien Gruppe.</p>
-      <ol class="video-steps">
-        <li><strong>Beteiligen</strong><span>Mitglieder zeichnen Genossenschaftsanteile.</span></li>
-        <li><strong>Investieren</strong><span>Das Kapital fließt in Ankauf und Sanierung von Mehrfamilienhäusern.</span></li>
-        <li><strong>Wert schaffen</strong><span>Die Wohnungen werden aufgeteilt und verkauft, die Erlöse fließen zurück in die Genossenschaft.</span></li>
-      </ol>
-      <p>Ihr Geld bleibt im Unternehmen und fließt direkt in eigene Projekte. Die Wertschöpfung entsteht durch
-      Arbeit an Häusern, nicht durch Finanzprodukte.</p>
-      <p class="note">Genossenschaftsanteile sind eine unternehmerische Beteiligung, keine Einlage mit gesetzlicher
-      Einlagensicherung; ein Verlust bis zum Totalverlust ist möglich. Maßgeblich sind allein Satzung und
-      Beitrittsunterlagen. Das Video wird erst beim Abspielen von YouTube geladen.</p>
-      <div class="btn-row">
-        <a class="btn btn--gold" href="{B}kontakt/?anliegen=beteiligung">Persönlich beraten lassen</a>
-        <a class="more" href="{URL['invest']}" rel="noopener" target="_blank">hanseainvest.de</a>
+    </div>
+    <div class="video-grid">
+      <div class="video reveal" data-yt="{VIDEO_ID}">
+        {img('hansea-invest-video-wj6r.jpg', 'Erklärfilm der Hanseatischen Invest eG: Was passiert mit Ihrem Geld?', 1280, 720)}
+        <button class="video-play" type="button" aria-label="Video abspielen: Was passiert mit Ihrem Geld?">
+          <svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+        </button>
+      </div>
+      <div class="video-side reveal">
+        <ol class="video-steps">
+          <li><strong>Beteiligen</strong><span>Mitglieder zeichnen Genossenschaftsanteile.</span></li>
+          <li><strong>Investieren</strong><span>Das Kapital fließt in Ankauf und Sanierung von Mehrfamilienhäusern.</span></li>
+          <li><strong>Wert schaffen</strong><span>Die Wohnungen werden aufgeteilt und verkauft, die Erlöse fließen zurück in die Genossenschaft.</span></li>
+        </ol>
+        <p>Ihr Geld bleibt im Unternehmen und fließt direkt in eigene Projekte. Die Wertschöpfung entsteht durch
+        Arbeit an Häusern, nicht durch Finanzprodukte.</p>
+        <div class="btn-row">
+          <a class="btn btn--gold" href="{B}kontakt/?anliegen=beteiligung">Persönlich beraten lassen</a>
+          <a class="more" href="{URL['invest']}" rel="noopener" target="_blank">hanseainvest.de</a>
+        </div>
       </div>
     </div>
+    <p class="note">Genossenschaftsanteile sind eine unternehmerische Beteiligung, keine Einlage mit gesetzlicher
+    Einlagensicherung; ein Verlust bis zum Totalverlust ist möglich. Maßgeblich sind allein Satzung und
+    Beitrittsunterlagen. Das Video wird erst beim Abspielen von YouTube geladen.</p>
   </div>
 </section>"""
 
@@ -902,10 +926,6 @@ def home():
 
 {ecosystem()}
 
-{video_section()}
-
-{sponsor_section()}
-
 <section class="section">
   <div class="wrap">
     <div class="split">
@@ -925,6 +945,10 @@ def home():
     </div>
   </div>
 </section>
+
+{video_section()}
+
+{sponsor_section()}
 
 <section class="section" style="padding-bottom:48px">
   <div class="wrap">

@@ -190,3 +190,47 @@ document.querySelectorAll('.chooser [role="tab"]').forEach((t) => t.addEventList
   const on = () => h.classList.toggle("is-scrolled", window.scrollY > 8);
   on(); window.addEventListener("scroll", on, { passive: true });
 })();
+
+/* Team-Fotos vergrößern */
+(function () {
+  var imgs = document.querySelectorAll(".member .photo img");
+  if (!imgs.length) return;
+  var last;
+  function close(box) {
+    box.classList.remove("is-open");
+    document.removeEventListener("keydown", box._key);
+    setTimeout(function () { box.remove(); }, 250);
+    if (last) last.focus();
+  }
+  imgs.forEach(function (img) {
+    img.setAttribute("tabindex", "0");
+    img.setAttribute("role", "button");
+    function open() {
+      last = img;
+      var card = img.closest(".member");
+      var name = card && card.querySelector("h3") ? card.querySelector("h3").textContent : "";
+      var role = card && card.querySelector(".body p") ? card.querySelector(".body p").textContent : "";
+      var box = document.createElement("div");
+      box.className = "lightbox";
+      box.setAttribute("role", "dialog");
+      box.setAttribute("aria-modal", "true");
+      box.setAttribute("aria-label", name);
+      box.innerHTML = '<button class="lightbox-close" type="button" aria-label="Schließen">×</button>' +
+        '<figure><img alt=""><figcaption></figcaption></figure>';
+      box.querySelector("img").src = img.currentSrc || img.src;
+      box.querySelector("img").alt = img.alt;
+      box.querySelector("figcaption").innerHTML = "";
+      var b = document.createElement("b"); b.textContent = name;
+      var sm = document.createElement("small"); sm.textContent = role;
+      box.querySelector("figcaption").append(b, sm);
+      box.addEventListener("click", function (e) { if (e.target === box || e.target.closest(".lightbox-close")) close(box); });
+      box._key = function (e) { if (e.key === "Escape") close(box); };
+      document.addEventListener("keydown", box._key);
+      document.body.appendChild(box);
+      requestAnimationFrame(function () { box.classList.add("is-open"); });
+      box.querySelector(".lightbox-close").focus();
+    }
+    img.addEventListener("click", open);
+    img.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+  });
+})();
