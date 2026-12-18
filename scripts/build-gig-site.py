@@ -14,13 +14,14 @@ While the site is a preview, every page carries noindex (see PREVIEW).
 import hashlib
 import json
 from html import escape
+import os
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent / "sites/gig"
+ROOT = Path(os.environ.get("GIG_OUT") or Path(__file__).resolve().parent.parent / "sites/gig")
 
 # Preview mode: noindex on every page, robots.txt disallow, a visible banner.
 # Set to False only for the go-live on the production domain.
-PREVIEW = True
+PREVIEW = os.environ.get("GIG_PREVIEW", "1") != "0"   # GIG_PREVIEW=0 baut die Live-Fassung
 SITE_URL = "https://gerlachgroup.de"   # canonical base of the finished site
 
 # HubSpot form (Forms API v3). Leave empty to fall back to a prepared e-mail.
