@@ -25,9 +25,9 @@ PREVIEW = os.environ.get("GIG_PREVIEW", "1") != "0"   # GIG_PREVIEW=0 baut die L
 SITE_URL = "https://gerlachgroup.de"   # canonical base of the finished site
 
 # HubSpot form (Forms API v3). Leave empty to fall back to a prepared e-mail.
-HUBSPOT_PORTAL_ID = ""
-HUBSPOT_FORM_ID = ""
-HUBSPOT_MARKETING_SUBSCRIPTION_ID = ""   # subscription type for the optional marketing consent
+HUBSPOT_PORTAL_ID = "19607021"   # Portal der GIG (wie auf der bisherigen gerlachgroup.de)
+HUBSPOT_FORM_ID = "a48a5038-3ef7-4156-9a17-8258ce121554"   # Kontaktformular der bisherigen gerlachgroup.de
+HUBSPOT_MARKETING_SUBSCRIPTION_ID = "12241387"   # subscription type for the optional marketing consent
 
 PHONE = "+49 40 22862372-0"
 PHONE_HREF = "tel:+4940228623720"

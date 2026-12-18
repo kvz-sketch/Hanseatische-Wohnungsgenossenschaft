@@ -90,9 +90,10 @@ document.querySelectorAll("form[data-mailto]").forEach((form) => {
     const { hsPortal, hsForm, hsSubscription } = form.dataset;
 
     if (hsPortal && hsForm) {
-      const fields = ["firstname", "lastname", "email", "phone", "message"]
+      // Das HubSpot-Formular kennt kein Feld "Anliegen": das Thema steht deshalb am Anfang der Nachricht.
+      const fields = ["firstname", "lastname", "email", "phone"]
         .filter((n) => d.get(n)).map((n) => ({ name: n, value: d.get(n) }));
-      fields.push({ name: "anliegen", value: anliegen });
+      fields.push({ name: "message", value: `Anliegen: ${LABELS[anliegen] || anliegen || "Kontakt"}\n\n${d.get("message") || ""}` });
       const consent = {
         consentToProcess: true,
         text: form.querySelector('[name="consent_processing"]').nextElementSibling.textContent.trim(),
