@@ -160,6 +160,7 @@ def page(slug, title, description, body, jsonld=None):
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="business-profile-verification" content="XJHsPC35_oCrAWo7fLtJFw4xQqua3BDpISuKNO2ASG0">
   <title>{escape(title)}</title>
   <meta name="description" content="{escape(description)}">{robots}
   <link rel="canonical" href="{canonical}">
