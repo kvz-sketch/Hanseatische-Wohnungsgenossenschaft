@@ -113,7 +113,7 @@ export function ClosingLabSection() {
           <span className="rounded-[2px] bg-navy/[0.06] px-3 py-1.5 text-[12px] font-bold text-navy">Stand: {report.asOf}</span>
         </div>
         <p className="mt-2 max-w-[820px] text-[12.5px] leading-relaxed text-muted">
-          Nicht in den Kennzahlen oben enthalten. {report.note}
+          {report.note}
         </p>
 
         <Collapse id="closinglab">
