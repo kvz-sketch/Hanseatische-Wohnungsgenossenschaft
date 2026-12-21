@@ -12,6 +12,7 @@ def page(fn,title,kicker,body,stand=''):
 <meta name="robots" content="noindex, nofollow">
 <title>{title} · Hanseatische Wohnungsgenossenschaft eG</title>
 <link rel="stylesheet" href="assets/legal.css">
+<script src="assets/consent.js" defer></script>
 </head>
 <body>
 <header class="site-header">
@@ -32,7 +33,7 @@ def page(fn,title,kicker,body,stand=''):
   <div class="wrap">
     <img src="assets/img/ad1daa06.png" alt="Hanseatische Wohnungsgenossenschaft eG">
     <div class="addr">Langenhorner Chaussee 155 · 22415 Hamburg<br>+49 40 22862372-0</div>
-    <nav aria-label="Rechtliches">{nav}</nav>
+    <nav aria-label="Rechtliches">{nav}<a href="#cookie-einstellungen">Cookie-Einstellungen</a></nav>
     <div class="copy">© 2026 Hanseatische Wohnungsgenossenschaft eG</div>
   </div>
 </footer>
@@ -75,6 +76,8 @@ page('datenschutz.html','Datenschutzerklärung','Rechtliches',f'''
 <li><a href="#kontakt">Kontaktformular (HubSpot), E-Mail und Telefon</a></li>
 <li><a href="#mitschriften">Gesprächsmitschriften bei Beratungs- und Vertriebsgesprächen</a></li>
 <li><a href="#youtube">YouTube-Videos</a></li>
+<li><a href="#spotify">Podcast-Player (Spotify)</a></li>
+<li><a href="#gtm">Google Tag Manager (nur mit Einwilligung)</a></li>
 <li><a href="#schriften">Schriftarten</a></li>
 <li><a href="#cookies">Cookies</a></li>
 </ol></div>
@@ -84,7 +87,7 @@ page('datenschutz.html','Datenschutzerklärung','Rechtliches',f'''
 <h3>Wie erfassen wir Ihre Daten?</h3>
 <p>Ihre Daten werden zum einen dadurch erhoben, dass Sie uns diese mitteilen, etwa über das Kontaktformular, per E-Mail, telefonisch oder in einem Beratungsgespräch. Andere Daten werden beim Besuch der Website automatisch durch die IT-Systeme unseres Hosting-Anbieters erfasst. Das sind vor allem technische Daten (z. B. Internetbrowser, Betriebssystem oder Uhrzeit des Seitenaufrufs).</p>
 <h3>Wofür nutzen wir Ihre Daten?</h3>
-<p>Ein Teil der Daten wird erhoben, um die Website fehlerfrei bereitzustellen. Die Angaben aus dem Kontaktformular nutzen wir ausschließlich, um Ihre Anfrage zu bearbeiten und das gewünschte Erstgespräch vorzubereiten. Diese Website setzt keine Analyse- oder Werbe-Tools ein.</p>
+<p>Ein Teil der Daten wird erhoben, um die Website fehlerfrei bereitzustellen. Die Angaben aus dem Kontaktformular nutzen wir ausschließlich, um Ihre Anfrage zu bearbeiten und das gewünschte Erstgespräch vorzubereiten. Analyse-Dienste über den Google Tag Manager setzen wir nur mit Ihrer Einwilligung ein (Abschnitt 9); Werbe-Tools setzen wir nicht ein.</p>
 
 <h2 id="verantwortlich">2. Verantwortliche Stelle</h2>
 <p>Verantwortlich für die Datenverarbeitung auf dieser Website ist:</p>
@@ -163,11 +166,22 @@ page('datenschutz.html','Datenschutzerklärung','Rechtliches',f'''
 <p>Rechtsgrundlage ist Ihre Einwilligung, die Sie durch den Klick auf das Video erteilen (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). Dabei können Daten auch an Google LLC in den USA übermittelt werden. Google LLC ist nach dem EU-US Data Privacy Framework zertifiziert, für das ein Angemessenheitsbeschluss der EU-Kommission besteht.</p>
 <p>Weitere Informationen finden Sie in der Datenschutzerklärung von Google: <a href="https://policies.google.com/privacy?hl=de" target="_blank" rel="noopener">policies.google.com/privacy</a>.</p>
 
-<h2 id="schriften">8. Schriftarten</h2>
+<h2 id="spotify">8. Podcast-Player (Spotify)</h2>
+<p>Für unseren Podcast „Cashflow statt Cappuccino“ binden wir den Player von Spotify ein. Anbieter ist die Spotify AB, Regeringsgatan 19, 111 53 Stockholm, Schweden.</p>
+<p>Der Player wird erst geladen, wenn Sie auf „Folgen hier anhören“ klicken. Bis dahin sehen Sie nur das Cover, das von unserem eigenen Server geladen wird; es werden keine Daten an Spotify übertragen. Mit dem Klick wird eine Verbindung zu den Servern von Spotify hergestellt. Dabei werden insbesondere Ihre IP-Adresse, die besuchte Seite und technische Informationen zu Ihrem Browser übermittelt. Spotify kann Cookies und vergleichbare Technologien auf Ihrem Endgerät speichern. Sind Sie bei Spotify angemeldet, kann Spotify die Wiedergabe Ihrem Konto zuordnen. Die Links zu Spotify und Instagram sind einfache Links; Daten werden erst übertragen, wenn Sie sie anklicken.</p>
+<p>Rechtsgrundlage ist Ihre Einwilligung, die Sie durch den Klick erteilen (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). Spotify kann Daten auch in Drittländer, etwa die USA, übermitteln. Weitere Informationen finden Sie in der Datenschutzerklärung von Spotify: <a href="https://www.spotify.com/de/legal/privacy-policy/" target="_blank" rel="noopener">spotify.com/de/legal/privacy-policy</a>.</p>
+
+<h2 id="gtm">9. Google Tag Manager (nur mit Einwilligung)</h2>
+<p>Mit Ihrer Einwilligung nutzen wir den Google Tag Manager. Anbieter ist die Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Der Tag Manager ist ein Werkzeug, mit dem wir Dienste zur Reichweitenmessung auf dieser Website einbinden und verwalten, um zu verstehen, wie unsere Website genutzt wird, und sie zu verbessern.</p>
+<p>Beim Aufruf der Website erscheint ein Cookie-Hinweis. Erst wenn Sie dort „Akzeptieren“ wählen, wird der Google Tag Manager geladen. Dabei werden insbesondere Ihre IP-Adresse, die besuchte Seite, Datum und Uhrzeit sowie technische Informationen zu Ihrem Browser und Endgerät an Google übermittelt, und es können Cookies (etwa _ga, _ga_*) auf Ihrem Endgerät gespeichert werden. Wir nutzen die Einwilligungsfunktion von Google (Consent Mode): Speicher für Werbezwecke bleibt abgelehnt. Wählen Sie „Ablehnen“, wird der Google Tag Manager nicht geladen.</p>
+<p>Ihre Wahl speichern wir für zwölf Monate im Cookie <em>hswg_consent</em> auf Ihrem Endgerät, damit der Hinweis nicht bei jedem Seitenaufruf erneut erscheint.</p>
+<p>Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). Sie können sie jederzeit mit Wirkung für die Zukunft widerrufen, über den Link <a href="#cookie-einstellungen">Cookie-Einstellungen</a> am Ende jeder Seite; die Statistik-Cookies auf Ihrem Endgerät löschen wir dann. Daten können auch an Google LLC in den USA übermittelt werden. Google LLC ist nach dem EU-US Data Privacy Framework zertifiziert, für das ein Angemessenheitsbeschluss der EU-Kommission besteht. Mit Google besteht ein Vertrag zur Auftragsverarbeitung. Weitere Informationen: <a href="https://policies.google.com/privacy?hl=de" target="_blank" rel="noopener">policies.google.com/privacy</a>.</p>
+
+<h2 id="schriften">10. Schriftarten</h2>
 <p>Die auf dieser Website verwendeten Schriftarten (Cormorant Garamond und Inter) werden von unserem eigenen Server geladen. Eine Verbindung zu Servern von Google oder anderen Schriftanbietern findet nicht statt.</p>
 
-<h2 id="cookies">9. Cookies</h2>
-<p>Diese Website selbst setzt keine Cookies und verwendet keine Analyse- oder Marketing-Tools. Cookies oder vergleichbare Technologien können nur dann auf Ihrem Endgerät gespeichert werden, wenn Sie ein YouTube-Video abspielen (siehe Abschnitt 7). Einzelheiten finden Sie in unserer <a href="cookie-richtlinie.html">Cookie-Richtlinie</a>.</p>
+<h2 id="cookies">11. Cookies</h2>
+<p>Ohne Ihre Einwilligung setzt diese Website nur das Cookie <em>hswg_consent</em>, in dem Ihre Wahl im Cookie-Hinweis gespeichert wird. Weitere Cookies oder vergleichbare Technologien werden nur gespeichert, wenn Sie dem Google Tag Manager zustimmen (Abschnitt 9) oder ein YouTube-Video bzw. den Podcast-Player starten (Abschnitte 7 und 8). Einzelheiten finden Sie in unserer <a href="cookie-richtlinie.html">Cookie-Richtlinie</a>.</p>
 ''', stand='Stand: Dezember 2026')
 
 page('cookie-richtlinie.html','Cookie-Richtlinie (EU)','Rechtliches',f'''
@@ -177,29 +191,43 @@ page('cookie-richtlinie.html','Cookie-Richtlinie (EU)','Rechtliches',f'''
 <p>Ein Cookie ist eine kleine Textdatei, die beim Besuch einer Website von Ihrem Browser auf Ihrem Endgerät gespeichert wird. Die darin gespeicherten Informationen können bei einem späteren Besuch an den Server zurückgesendet werden. Vergleichbare Technologien sind z. B. der Local Storage des Browsers, Skripte und Web Beacons (Zählpixel). Der Einfachheit halber bezeichnen wir alle diese Technologien im Folgenden als „Cookies“.</p>
 
 <h2>2. Welche Cookies setzt diese Website?</h2>
-<p><strong>Diese Website setzt beim Aufruf keine Cookies.</strong> Wir verwenden weder Analyse- noch Marketing-Cookies, keine Zählpixel und kein Tracking über mehrere Websites hinweg. Deshalb erscheint beim Aufruf auch kein Cookie-Banner.</p>
+<p>Beim ersten Aufruf erscheint ein Cookie-Hinweis. Ohne Ihre Zustimmung setzen wir nur ein technisch notwendiges Cookie, in dem wir Ihre Wahl speichern. Cookies für Statistik setzen wir nur, wenn Sie im Cookie-Hinweis „Akzeptieren“ wählen. Externe Medien werden erst nach einem Klick geladen.</p>
 <table>
 <thead><tr><th>Kategorie</th><th>Einsatz auf dieser Website</th></tr></thead>
 <tbody>
-<tr><td>Technisch notwendig</td><td>Keine</td></tr>
-<tr><td>Statistik</td><td>Keine</td></tr>
-<tr><td>Marketing / Tracking</td><td>Keine</td></tr>
-<tr><td>Externe Medien</td><td>YouTube, nur nach Klick auf ein Video (siehe Abschnitt 3)</td></tr>
+<tr><td>Technisch notwendig</td><td>hswg_consent: speichert Ihre Wahl im Cookie-Hinweis („granted“ oder „denied“), 12 Monate</td></tr>
+<tr><td>Statistik</td><td>Google Tag Manager und darüber eingebundene Messdienste, nur nach „Akzeptieren“ (siehe Abschnitt 3)</td></tr>
+<tr><td>Marketing / Werbung</td><td>Keine: Speicher für Werbezwecke bleibt im Google Consent Mode abgelehnt</td></tr>
+<tr><td>Externe Medien</td><td>YouTube und Spotify, nur nach Klick auf ein Video bzw. den Podcast-Player (siehe Abschnitte 4 und 5)</td></tr>
 </tbody>
 </table>
 
-<h2>3. YouTube-Videos (externe Medien)</h2>
+<h2>3. Statistik-Cookies (nur mit Ihrer Zustimmung)</h2>
+<p>Mit Ihrer Zustimmung laden wir den Google Tag Manager (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland), um zu verstehen, wie unsere Website genutzt wird. Ohne Zustimmung wird er nicht geladen. Rechtsgrundlage ist Ihre Einwilligung (§ 25 Abs. 1 TDDDG, Art. 6 Abs. 1 lit. a DSGVO).</p>
+<table>
+<thead><tr><th>Name</th><th>Zweck</th><th>Speicherdauer</th></tr></thead>
+<tbody>
+<tr><td>_ga</td><td>Unterscheidet Besucherinnen und Besucher für die Statistik</td><td>2 Jahre</td></tr>
+<tr><td>_ga_*</td><td>Speichert den Sitzungsstatus für die Statistik</td><td>2 Jahre</td></tr>
+</tbody>
+</table>
+<p>Sie können Ihre Einwilligung jederzeit mit Wirkung für die Zukunft erteilen oder widerrufen: über den Link <a href="#cookie-einstellungen">Cookie-Einstellungen</a> am Ende jeder Seite. Bei einem Widerruf löschen wir die Statistik-Cookies auf Ihrem Gerät.</p>
+
+<h2>4. YouTube-Videos (externe Medien)</h2>
 <p>Die Videos auf dieser Website stammen von YouTube (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland). Sie werden im erweiterten Datenschutzmodus über youtube-nocookie.com eingebunden und erst geladen, wenn Sie auf „Video ansehen“ klicken. Vorher werden keine Daten an YouTube übertragen und keine Cookies gesetzt.</p>
 <p>Mit dem Klick willigen Sie ein, dass YouTube beim Abspielen Cookies und Einträge im Local Storage Ihres Browsers speichern kann, etwa um Wiedergabeeinstellungen zu merken, Missbrauch zu verhindern und die Nutzung des Players statistisch auszuwerten. Welche Cookies das im Einzelnen sind, legt YouTube fest; Informationen dazu finden Sie unter <a href="https://policies.google.com/technologies/cookies?hl=de" target="_blank" rel="noopener">policies.google.com/technologies/cookies</a>.</p>
 <p>Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). Sie gilt nur für das jeweils angeklickte Video und nur für diesen Seitenaufruf. Weitere Informationen finden Sie in unserer <a href="datenschutz.html#youtube">Datenschutzerklärung</a>.</p>
 
-<h2>4. Cookies verwalten und löschen</h2>
-<p>Sie können Cookies über Ihren Browser jederzeit automatisch oder manuell löschen und festlegen, dass bestimmte Cookies nicht gespeichert werden. Sie können Ihren Browser auch so einstellen, dass Sie bei jedem Setzen eines Cookies benachrichtigt werden. Wie das geht, steht in der Hilfe Ihres Browsers. Wenn Sie YouTube-Cookies blockieren, können die Videos möglicherweise nicht abgespielt werden; alle anderen Inhalte dieser Website funktionieren ohne Cookies.</p>
+<h2>5. Podcast-Player von Spotify (externe Medien)</h2>
+<p>Der Player für unseren Podcast „Cashflow statt Cappuccino“ stammt von Spotify (Spotify AB, Regeringsgatan 19, 111 53 Stockholm, Schweden) und wird erst geladen, wenn Sie auf „Folgen hier anhören“ klicken. Vorher werden keine Daten an Spotify übertragen und keine Cookies gesetzt. Mit dem Klick willigen Sie ein, dass Spotify Cookies und vergleichbare Technologien speichern kann (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). Weitere Informationen finden Sie in unserer <a href="datenschutz.html#spotify">Datenschutzerklärung</a>.</p>
 
-<h2>5. Ihre Rechte</h2>
+<h2>6. Cookies verwalten und löschen</h2>
+<p>Sie können Cookies über Ihren Browser jederzeit automatisch oder manuell löschen und festlegen, dass bestimmte Cookies nicht gespeichert werden. Sie können Ihren Browser auch so einstellen, dass Sie bei jedem Setzen eines Cookies benachrichtigt werden. Wie das geht, steht in der Hilfe Ihres Browsers. Wenn Sie Cookies von YouTube oder Spotify blockieren, können Videos und Podcast-Player möglicherweise nicht abgespielt werden; alle anderen Inhalte dieser Website funktionieren ohne Cookies.</p>
+
+<h2>7. Ihre Rechte</h2>
 <p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch sowie das Recht, eine erteilte Einwilligung jederzeit mit Wirkung für die Zukunft zu widerrufen. Außerdem können Sie sich bei einer Datenschutz-Aufsichtsbehörde beschweren. Einzelheiten finden Sie in unserer <a href="datenschutz.html#rechte">Datenschutzerklärung</a>.</p>
 
-<h2>6. Kontakt</h2>
+<h2>8. Kontakt</h2>
 <p>Bei Fragen zu dieser Cookie-Richtlinie erreichen Sie uns unter:</p>
 <p>{ADDR}<br>Deutschland</p>
 <p>{CONTACT}</p>
