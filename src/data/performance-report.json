@@ -709,13 +709,13 @@
       ],
       "unattributedLeadsCount": 454,
       "leadStatus": {
-        "neu": 35,
-        "nichtErreicht": 78,
-        "disqualifiziert": 335,
+        "neu": 0,
+        "nichtErreicht": 38,
+        "disqualifiziert": 409,
         "wiedervorlage": 4,
         "closing": 0
       },
-      "leadStatusSource": "HubSpot, 07.12.2026 · 452 Deals",
+      "leadStatusSource": "HubSpot, 21.12.2026 · 451 Deals · Disqualifiziert: 404 im Setting, 5 im Closing (die 5 gesetteten Leads) · Gründe: 183 zu oft nicht erreicht, 65 keine oder falsche Nummer · Nicht erreicht: 3. Versuch, noch im aktiven Prozess",
       "changeLog": [
         {
           "date": "2026-11-16",
