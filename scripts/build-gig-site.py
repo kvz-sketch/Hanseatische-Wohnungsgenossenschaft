@@ -928,7 +928,6 @@ def home():
     body = f"""<section class="herox">
   <div class="herox-media">{img('hero-hamburg.jpg', 'Hamburg aus der Luft mit Rathaus und Binnenalster', 1209, 768, lazy=False)}</div>
   <div class="wrap">
-    <span class="herox-eyebrow"><i></i>Gerlach Immobilien Gruppe · Hamburg</span>
     <h1><span>Wir entwickeln Werte.</span> <em>Wir schaffen Perspektiven.</em></h1>
     <div class="herox-row">
       <p>Ankauf, Entwicklung, Vermarktung und Bewirtschaftung von Wohnimmobilien, verbunden mit Investmentlösungen
