@@ -22,6 +22,10 @@ export type LinkedInLeadMagnet = {
   /** PDF served from public/, e.g. "/leadmagnets/….pdf". */
   file: string;
   cover?: string;
+  /** Cover in landscape format (slide-style PDF). */
+  landscape?: boolean;
+  /** Brand whose campaign uses it; default Hansea Invest. */
+  brand?: "hansea-invest" | "hswg";
 };
 
 export type LinkedInAd = {

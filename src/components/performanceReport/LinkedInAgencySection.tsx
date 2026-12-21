@@ -28,11 +28,11 @@ function LeadMagnetCard({ m }: { m: LinkedInLeadMagnet }) {
       rel="noopener noreferrer"
       className="group flex gap-4 rounded-md border border-navy/8 bg-white p-4 transition-colors hover:border-[#0a66c2]/40"
     >
-      <div className="w-24 shrink-0 self-start overflow-hidden rounded-[3px] border border-navy/8 shadow-sm sm:w-28">
+      <div className={`${m.landscape ? "w-36 sm:w-44" : "w-24 sm:w-28"} shrink-0 self-start overflow-hidden rounded-[3px] border border-navy/8 shadow-sm`}>
         {m.cover ? (
-          <img src={m.cover} alt={`${m.title}, ${m.variant ?? ""}`} className="aspect-[1/1.414] w-full object-cover" />
+          <img src={m.cover} alt={`${m.title}, ${m.variant ?? ""}`} className={`${m.landscape ? "aspect-video" : "aspect-[1/1.414]"} w-full object-cover`} />
         ) : (
-          <div className="flex aspect-[1/1.414] w-full items-center justify-center bg-mist text-[10px] text-muted">PDF</div>
+          <div className={`flex ${m.landscape ? "aspect-video" : "aspect-[1/1.414]"} w-full items-center justify-center bg-mist text-[10px] text-muted`}>PDF</div>
         )}
       </div>
       <div className="flex min-w-0 flex-col">
@@ -299,18 +299,28 @@ export function LinkedInAgencySection() {
           </div>
         )}
 
-        {report.leadMagnets.length > 0 && (
+        {report.leadMagnets.some((m) => m.brand !== "hswg") && (
           <div className="mt-8">
             <span className="text-[14px] font-bold text-navy">Lead-Magneten</span>
             <div className="mt-3 grid grid-cols-1 gap-4 md:grid-cols-2">
-              {report.leadMagnets.map((m) => (
+              {report.leadMagnets.filter((m) => m.brand !== "hswg").map((m) => (
                 <LeadMagnetCard key={m.id} m={m} />
               ))}
             </div>
           </div>
         )}
 
-        <BrandHead title="Hanseatische Wohnungsgenossenschaft (HSWG)" sub="Whitepaper „In 60 Tagen zur Kapitalanlage-Immobilie“" />
+        <BrandHead title="Hanseatische Wohnungsgenossenschaft (HSWG)" sub="Lead-Magnet „Die Hanseatische Methode – 9 Schritte zur Kapitalanlagewohnung“" />
+        {report.leadMagnets.some((m) => m.brand === "hswg") && (
+          <div className="mt-4">
+            <span className="text-[14px] font-bold text-navy">Lead-Magnet</span>
+            <div className="mt-3 grid grid-cols-1 gap-4 md:grid-cols-2">
+              {report.leadMagnets.filter((m) => m.brand === "hswg").map((m) => (
+                <LeadMagnetCard key={m.id} m={m} />
+              ))}
+            </div>
+          </div>
+        )}
         <div className="mt-4">
           {campaigns.length === 0 ? (
             <div className="mt-3 rounded-md border border-dashed border-navy/15 bg-white p-6 text-[12.5px] text-muted">

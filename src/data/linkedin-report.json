@@ -3,7 +3,7 @@
   "updatedAt": "2026-12-21",
   "agency": "Worldclass Mediabuying",
   "platform": "LinkedIn",
-  "note": "LinkedIn-Kampagnen der Agentur Worldclass Mediabuying, getrennt nach Marke: Hansea Invest (Whitepaper-Leitfaden zur Genossenschaftsbeteiligung) und Hanseatische Wohnungsgenossenschaft (Whitepaper „In 60 Tagen zur Kapitalanlage-Immobilie“). Die Zahlen stammen aus dem Reporting der Agentur und aus HubSpot und werden von Hand nachgetragen.",
+  "note": "LinkedIn-Kampagnen der Agentur Worldclass Mediabuying, getrennt nach Marke: Hansea Invest (Whitepaper-Leitfaden zur Genossenschaftsbeteiligung) und Hanseatische Wohnungsgenossenschaft (Lead-Magnet „Die Hanseatische Methode – 9 Schritte zur Kapitalanlagewohnung“). Die Zahlen stammen aus dem Reporting der Agentur und aus HubSpot und werden von Hand nachgetragen.",
   "totalsSource": "Reporting Worldclass Mediabuying: Adspend, Klicks und Leads Stand 21.12.2026; Termine, Setter-Anrufe, Closings, Abschlüsse und Umsatz Stand 01.12.2026",
   "totals": {
     "period": "Gesamt",
@@ -39,6 +39,17 @@
       "pages": 11,
       "file": "/leadmagnets/Hansea-Invest-Leitfaden_Verlauf.pdf",
       "cover": "Hansea-Invest-Leitfaden_Verlauf"
+    },
+    {
+      "id": "hswg-hanseatische-methode",
+      "title": "Die Hanseatische Methode",
+      "variant": "9 Schritte zur Kapitalanlagewohnung",
+      "description": "Ihre Kapitalanlage. Unsere Begleitung. In neun Schritten zur eigenen Wohnung, mit wenig eigenem Zeitaufwand: von Anlageziel und Budget über Finanzierung und Notartermin bis zur laufenden Verwaltung, jeweils „bei eigener Organisation“ und „mit uns“ gegenübergestellt.",
+      "pages": 12,
+      "file": "/leadmagnets/HSWG-Die-Hanseatische-Methode.pdf",
+      "cover": "HSWG-Die-Hanseatische-Methode",
+      "landscape": true,
+      "brand": "hswg"
     }
   ],
   "campaigns": [
@@ -49,7 +60,7 @@
       "objective": "Leads (Whitepaper)",
       "start": "2026-11-24",
       "dailyBudget": null,
-      "leadMagnet": "Whitepaper „In 60 Tagen zur Kapitalanlage-Immobilie“ (Hanseatische Wohnungsgenossenschaft eG)",
+      "leadMagnet": "„Die Hanseatische Methode – 9 Schritte zur Kapitalanlagewohnung“ (Hanseatische Wohnungsgenossenschaft eG)",
       "spend": null,
       "impressions": null,
       "clicks": null,
@@ -77,7 +88,7 @@
         }
       ],
       "leadStatusSource": "HubSpot, 21.12.2026 · 15 Deals · 3 gesettet (2 bereit fürs 1. Closing, 1 im Closing disqualifiziert) · Gründe im Setting: 4 keine oder falsche Nummer, 3 zu oft nicht erreicht",
-      "note": "Whitepaper der Hanseatischen Wohnungsgenossenschaft eG (nicht der Hansea-Invest-Leitfaden oben), Leadquelle seit 24.11.2026. Lead-Status laut HubSpot (21.12.2026): 15 Leads, 3 davon gesettet; 2 sind bereit fürs 1. Closing, 1 wurde im Closing disqualifiziert. Von den 11 im Setting Disqualifizierten hatten 4 keine oder eine falsche Nummer, 3 waren zu oft nicht erreicht. Ausgaben, Impressionen und Klicks folgen aus dem Agentur-Reporting.",
+      "note": "Lead-Magnet der Hanseatischen Wohnungsgenossenschaft eG: „Die Hanseatische Methode – 9 Schritte zur Kapitalanlagewohnung“ (nicht der Hansea-Invest-Leitfaden oben), Leadquelle seit 24.11.2026. Lead-Status laut HubSpot (21.12.2026): 15 Leads, 3 davon gesettet; 2 sind bereit fürs 1. Closing, 1 wurde im Closing disqualifiziert. Von den 11 im Setting Disqualifizierten hatten 4 keine oder eine falsche Nummer, 3 waren zu oft nicht erreicht. Ausgaben, Impressionen und Klicks folgen aus dem Agentur-Reporting.",
       "ads": [],
       "brand": "hswg"
     }
