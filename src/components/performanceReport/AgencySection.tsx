@@ -1,4 +1,5 @@
 import { Collapse } from "./Collapse";
+import { CampaignFold } from "./CampaignFold";
 import { useEffect, useState } from "react";
 import { Lightbox } from "./AdCard";
 import { useAgencyReport, type AgencyAd, type AgencyCampaign, type AgencyLeadStatus } from "../../data/agencyReport";
@@ -144,29 +145,24 @@ function LeadStatusChips({ status, source }: { status: AgencyLeadStatus; source?
 }
 
 function AgencyCampaignCard({ campaign }: { campaign: AgencyCampaign }) {
-  const [open, setOpen] = useState(true);
   return (
-    <div className="rounded-md border border-navy/8 bg-white">
-      <button type="button" onClick={() => setOpen((v) => !v)} className="flex w-full flex-col gap-4 p-5 text-left sm:p-6">
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div className="flex min-w-0 items-center gap-2.5">
-            <StatusDot status={campaign.status} />
-            <span className="break-all text-[14px] font-bold text-navy">{campaign.name}</span>
-            <span
-              className={`rounded-[2px] px-2 py-0.5 text-[9.5px] font-bold uppercase tracking-[0.08em] ${
-                campaign.status === "active" ? "bg-[#1f8a5a]/10 text-[#1f8a5a]" : "bg-navy/[0.06] text-muted"
-              }`}
-            >
-              {campaign.status === "active" ? "Aktiv" : "Pausiert"}
-            </span>
-          </div>
-          <span className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.06em] text-koralle">
-            {open ? "Anzeigen ausblenden" : "Anzeigen anzeigen"}
-            <span className={`inline-block transition-transform ${open ? "rotate-180" : ""}`} aria-hidden="true">
-              ▾
-            </span>
+    <CampaignFold
+      head={
+        <>
+          <StatusDot status={campaign.status} />
+          <span className="break-all text-[14px] font-bold text-navy">{campaign.name}</span>
+          <span
+            className={`rounded-[2px] px-2 py-0.5 text-[9.5px] font-bold uppercase tracking-[0.08em] ${
+              campaign.status === "active" ? "bg-[#1f8a5a]/10 text-[#1f8a5a]" : "bg-navy/[0.06] text-muted"
+            }`}
+          >
+            {campaign.status === "active" ? "Aktiv" : "Pausiert"}
           </span>
-        </div>
+        </>
+      }
+      summary={`${fmtEur(campaign.spend)} · ${campaign.leads == null ? "n. v." : campaign.leads} Leads · CPL ${cpl(campaign.spend, campaign.leads)}`}
+    >
+      <div className="flex flex-col gap-4">
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-7">
           {[
             ["Ziel", campaign.objective],
@@ -188,10 +184,8 @@ function AgencyCampaignCard({ campaign }: { campaign: AgencyCampaign }) {
           {campaign.dailyBudget != null && ` · ${fmtEur(campaign.dailyBudget)} / Tag`}
         </div>
         {campaign.leadStatus && <LeadStatusChips status={campaign.leadStatus} source={campaign.leadStatusSource} />}
-      </button>
-
-      {open && (
-        <div className="flex flex-col gap-5 border-t border-line p-5 sm:p-6">
+      </div>
+      <div className="mt-5 flex flex-col gap-5 border-t border-line pt-5">
           {campaign.note && (
             <p className="rounded-[3px] bg-[#fdf3da] px-3 py-2 text-[11.5px] leading-relaxed text-[#8a6a1f]">{campaign.note}</p>
           )}
@@ -218,9 +212,8 @@ function AgencyCampaignCard({ campaign }: { campaign: AgencyCampaign }) {
               {set.note && <p className="mt-2 text-[11px] text-muted">{set.note}</p>}
             </div>
           ))}
-        </div>
-      )}
-    </div>
+      </div>
+    </CampaignFold>
   );
 }
 

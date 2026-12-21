@@ -76,7 +76,7 @@ export function AdCard({
         <PlaceholderThumb />
       )}
       <div className="mt-2.5 flex items-start justify-between gap-2">
-        <span className="text-[12px] font-bold leading-snug text-navy">{ad.name}</span>
+        <span className="min-w-0 text-[12px] font-bold leading-snug text-navy [overflow-wrap:anywhere]">{ad.name.replace(/_/g, "_\u200b")}</span>
       </div>
       <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1">
         {ad.badge && (

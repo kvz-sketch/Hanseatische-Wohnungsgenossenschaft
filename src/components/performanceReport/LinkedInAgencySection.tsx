@@ -1,4 +1,5 @@
 import { Collapse } from "./Collapse";
+import { CampaignFold } from "./CampaignFold";
 import { useState } from "react";
 import { Lightbox } from "./AdCard";
 import { Kpi } from "./AgencySection";
@@ -79,7 +80,7 @@ function AdTile({ ad }: { ad: LinkedInAd }) {
           Motiv folgt
         </div>
       )}
-      <div className="mt-2.5 text-[12px] font-bold leading-snug text-navy">{ad.name}</div>
+      <div className="mt-2.5 text-[12px] font-bold leading-snug text-navy [overflow-wrap:anywhere]">{ad.name}</div>
       <div className="mt-2.5 grid grid-cols-3 gap-x-2 gap-y-1.5 border-t border-line pt-2.5 text-[11px] [font-variant-numeric:tabular-nums]">
         <Metric label="Ausgegeben" value={eurOr(ad.spend)} />
         <Metric label="Impressionen" value={numOr(ad.impressions)} />
@@ -95,26 +96,30 @@ function AdTile({ ad }: { ad: LinkedInAd }) {
 function CampaignCard({ c }: { c: LinkedInCampaign }) {
   const active = c.status === "active";
   return (
-    <div className="rounded-md border border-navy/8 bg-white p-5 sm:p-6">
-      <div className="flex flex-wrap items-center gap-2.5">
-        <span className={`h-2 w-2 rounded-full ${active ? "bg-[#1f8a5a]" : "bg-fog"}`} aria-hidden="true" />
-        <span className="text-[14px] font-bold text-navy">{c.name}</span>
-        <span
-          className={`rounded-[2px] px-2 py-0.5 text-[9.5px] font-bold uppercase tracking-[0.08em] ${
-            active ? "bg-[#1f8a5a]/10 text-[#1f8a5a]" : "bg-navy/[0.06] text-muted"
-          }`}
-        >
-          {active ? "Aktiv" : "Aus"}
-        </span>
-        {(c.start || c.dailyBudget) && (
-          <span className="text-[11.5px] text-muted">
-            {c.start && `seit ${fmtDate(c.start)}`}
-            {c.start && c.dailyBudget ? " · " : ""}
-            {c.dailyBudget ? `${fmtEur(c.dailyBudget)} / Tag` : ""}
+    <CampaignFold
+      head={
+        <>
+          <span className={`h-2 w-2 rounded-full ${active ? "bg-[#1f8a5a]" : "bg-fog"}`} aria-hidden="true" />
+          <span className="text-[14px] font-bold text-navy">{c.name}</span>
+          <span
+            className={`rounded-[2px] px-2 py-0.5 text-[9.5px] font-bold uppercase tracking-[0.08em] ${
+              active ? "bg-[#1f8a5a]/10 text-[#1f8a5a]" : "bg-navy/[0.06] text-muted"
+            }`}
+          >
+            {active ? "Aktiv" : "Aus"}
           </span>
-        )}
-      </div>
-      <div className="mt-4 grid grid-cols-2 gap-4 text-[12px] sm:grid-cols-3 lg:grid-cols-6 [font-variant-numeric:tabular-nums]">
+          {(c.start || c.dailyBudget) && (
+            <span className="text-[11.5px] text-muted">
+              {c.start && `seit ${fmtDate(c.start)}`}
+              {c.start && c.dailyBudget ? " · " : ""}
+              {c.dailyBudget ? `${fmtEur(c.dailyBudget)} / Tag` : ""}
+            </span>
+          )}
+        </>
+      }
+      summary={`${eurOr(c.spend)} · ${numOr(c.leads)} Leads · CPL ${cpl(c.spend, c.leads)}`}
+    >
+      <div className="grid grid-cols-2 gap-4 text-[12px] sm:grid-cols-3 lg:grid-cols-6 [font-variant-numeric:tabular-nums]">
         <Metric label="Ausgegeben" value={eurOr(c.spend)} />
         <Metric label="Impressionen" value={numOr(c.impressions)} />
         <Metric label="Klicks" value={numOr(c.clicks)} />
@@ -151,7 +156,7 @@ function CampaignCard({ c }: { c: LinkedInCampaign }) {
           ))}
         </div>
       )}
-    </div>
+    </CampaignFold>
   );
 }
 

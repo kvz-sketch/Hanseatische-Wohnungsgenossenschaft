@@ -1,7 +1,7 @@
-import { useState } from "react";
 import { disqualificationRate, type Campaign } from "../../data/performanceReport";
 import { campaignLeadsInPeriod } from "../../lib/periodFilter";
 import { AdCard } from "./AdCard";
+import { CampaignFold } from "./CampaignFold";
 
 const fmtEur = (v: number) => v.toLocaleString("de-DE", { style: "currency", currency: "EUR" });
 const fmtNum = (v: number) => v.toLocaleString("de-DE");
@@ -27,7 +27,6 @@ export function CampaignRow({
   inPeriod: (dateStr: string) => boolean;
   isFiltered: boolean;
 }) {
-  const [open, setOpen] = useState(false);
   const periodLeads = campaignLeadsInPeriod(campaign, inPeriod, !isFiltered);
   const recalculatedCpl = !isFiltered && periodLeads > 0 ? campaign.spend / periodLeads : null;
   const isActive = campaign.status === "active";
@@ -39,46 +38,34 @@ export function CampaignRow({
     .sort((a, b) => adLeads(b) - adLeads(a))[0];
 
   return (
-    <div className="rounded-md border border-navy/8 bg-white">
-      <div className="flex">
-        {bestAd && (
-          <div className="hidden w-32 shrink-0 self-start overflow-hidden rounded-l-md border-r border-navy/8 sm:block">
-            <img src={bestAd.image} alt={bestAd.name} className="aspect-square w-full object-cover" />
-          </div>
-        )}
-        <button
-          type="button"
-          onClick={() => setOpen((v) => !v)}
-          className="flex w-full min-w-0 flex-col gap-4 p-5 text-left sm:p-6"
-        >
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div className="flex items-center gap-2.5">
-            <span
-              className={`h-2 w-2 rounded-full ${isActive ? "bg-[#1f8a5a]" : "bg-fog"}`}
-              aria-hidden="true"
-            />
-            <span className="text-[14px] font-bold text-navy">{campaign.name}</span>
-            <span
-              className={`rounded-[2px] px-2 py-0.5 text-[9.5px] font-bold uppercase tracking-[0.08em] ${
-                isActive ? "bg-[#1f8a5a]/10 text-[#1f8a5a]" : "bg-navy/[0.06] text-muted"
-              }`}
-            >
-              {isActive ? "Aktiv" : "Aus"}
-            </span>
-            {campaign.incomplete && (
-              <span className="rounded-[2px] bg-[#fdf3da] px-2 py-0.5 text-[9.5px] font-bold uppercase tracking-[0.08em] text-[#8a6a1f]">
-                Unvollständig
-              </span>
-            )}
-          </div>
-          <span className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.06em] text-koralle">
-            {open ? "Anzeigen ausblenden" : "Anzeigen anzeigen"}
-            <span className={`inline-block transition-transform ${open ? "rotate-180" : ""}`} aria-hidden="true">
-              ▾
-            </span>
+    <CampaignFold
+      thumb={bestAd?.image}
+      head={
+        <>
+          <span className={`h-2 w-2 rounded-full ${isActive ? "bg-[#1f8a5a]" : "bg-fog"}`} aria-hidden="true" />
+          <span className="text-[14px] font-bold text-navy">{campaign.name}</span>
+          <span
+            className={`rounded-[2px] px-2 py-0.5 text-[9.5px] font-bold uppercase tracking-[0.08em] ${
+              isActive ? "bg-[#1f8a5a]/10 text-[#1f8a5a]" : "bg-navy/[0.06] text-muted"
+            }`}
+          >
+            {isActive ? "Aktiv" : "Aus"}
           </span>
-        </div>
-
+          {campaign.incomplete && (
+            <span className="rounded-[2px] bg-[#fdf3da] px-2 py-0.5 text-[9.5px] font-bold uppercase tracking-[0.08em] text-[#8a6a1f]">
+              Unvollständig
+            </span>
+          )}
+        </>
+      }
+      summary={
+        <>
+          {isFiltered ? "n. v." : fmtEur(campaign.spend)} · {campaign.leadSource === "meta-form" && isFiltered ? "n. v." : periodLeads} Leads · CPL{" "}
+          {recalculatedCpl != null ? fmtEur(recalculatedCpl) : "n. v."}
+        </>
+      }
+    >
+      <div className="flex flex-col gap-4">
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-7">
           <Stat label="Ziel" value={campaign.objective} />
           <Stat
@@ -160,11 +147,8 @@ export function CampaignRow({
             </>
           )}
         </div>
-        </button>
       </div>
-
-      {open && (
-        <div className="border-t border-line p-5 sm:p-6">
+      <div className="mt-5 border-t border-line pt-5">
           {campaign.note && (
             <p className="mb-4 rounded-[3px] bg-[#fdf3da] px-3 py-2 text-[11.5px] leading-relaxed text-[#8a6a1f]">
               {campaign.note}
@@ -195,8 +179,7 @@ export function CampaignRow({
               <AdCard key={ad.id} ad={ad} inPeriod={inPeriod} isFiltered={isFiltered} />
             ))}
           </div>
-        </div>
-      )}
-    </div>
+      </div>
+    </CampaignFold>
   );
 }
