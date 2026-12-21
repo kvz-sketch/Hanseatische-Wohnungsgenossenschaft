@@ -920,3 +920,31 @@ a.brand-tile .brand-tile-link::after { content: " ↗"; color: var(--gold-700); 
 .yt-figure figcaption { margin-top: 16px; font-size: 14px; color: var(--muted); }
 .yt-figure figcaption b { display: block; font-size: 16px; color: var(--navy); margin-bottom: 2px; }
 @media (max-width: 600px) { .yt-play { width: 60px; height: 60px; margin: -30px 0 0 -30px; } .yt-play svg { width: 24px; height: 24px; } }
+
+/* Tochterunternehmen: one row of five logo tiles */
+.brand-tiles--tu { grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: 8px; }
+.brand-tiles--tu .brand-tile-logo { height: 168px; padding: 28px 22px; }
+.brand-tiles--tu .brand-tile-logo img { max-height: 104px; }
+a.brand-tile .brand-tile-link--int::after { content: " →"; }
+@media (max-width: 1100px) { .brand-tiles--tu { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 700px) {
+  .brand-tiles--tu { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .brand-tiles--tu .brand-tile { flex-direction: column; }
+  .brand-tiles--tu .brand-tile-logo { width: auto; height: 118px; min-height: 0; padding: 16px 14px; border-right: 0; border-bottom: 1px solid var(--line); }
+  .brand-tiles--tu .brand-tile-logo img { max-height: 76px; }
+  .brand-tiles--tu .brand-tile-body { padding: 14px 14px 16px; }
+  .brand-tiles--tu .brand-tile-body h4 { font-size: 14px; }
+  .brand-tiles--tu .brand-tile-body p { font-size: 13px; }
+  .brand-tiles--tu .brand-tile:first-child { grid-column: 1 / -1; }
+}
+
+/* Hansea Grow */
+.grow-card { background: #fff; border: 1px solid var(--line); border-radius: var(--r-xl); padding: clamp(28px, 4vw, 48px); display: grid; gap: 32px; justify-items: center; box-shadow: 0 24px 60px -32px rgba(20, 26, 70, .35); }
+.grow-logo { width: min(260px, 70%); height: auto; }
+.grow-facts { list-style: none; margin: 0; padding: 0; width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.grow-facts li { background: var(--navy); color: #fff; border-radius: var(--r-lg); padding: 18px 14px; text-align: center; display: flex; flex-direction: column; gap: 4px; }
+.grow-facts li:nth-child(2) { background: var(--gold); color: var(--navy); }
+.grow-facts span { font-size: 12px; opacity: .8; }
+.grow-facts b { font-size: clamp(22px, 2.4vw, 28px); line-height: 1.1; letter-spacing: -.01em; }
+@media (max-width: 480px) { .grow-facts { gap: 8px; } .grow-facts li { padding: 14px 6px; } .grow-facts span { font-size: 11px; } }
+@media (max-width: 340px) { .grow-facts { grid-template-columns: minmax(0, 1fr); } }

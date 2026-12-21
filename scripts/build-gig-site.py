@@ -49,7 +49,7 @@ IMG = B + "assets/img/"
 URL = {
     "hswg": "https://hanseatische-wohnungsgenossenschaft.de/",
     "invest": "https://hanseainvest.de/",
-    "grow": "https://hanseagrow.de/",
+    "grow": "https://www.hanseagrow.de/",
     "kav": "https://kapitalanlagevertrieb.de/",
     "wod": "https://wiroptimierendeinhaus.de/",
     "wmd": "https://wirmietendeinhaus.de/",
@@ -148,8 +148,7 @@ def page(slug, title, description, body, jsonld=None):
     areas = [f'<a href="{base}{h}">{t}</a>' for h, t, _ in NAV[1][3][:5]]
     brands = [f'<a href="{URL[k]}" rel="noopener" target="_blank">{n}</a>' for k, n in [
         ("hswg", "Hanseatische Wohnungsgenossenschaft eG"), ("invest", "Hanseatische Invest eG"),
-        ("grow", "Hansea Grow"), ("kav", "Kapitalanlagevertrieb.de"), ("wod", "wiroptimierendeinhaus.de"),
-        ("wmd", "wirmietendeinhaus.de")]] + [f'<a href="{base}geschaeftsbereiche/#marken">Alle Marken</a>']
+        ("grow", "Hansea Grow"), ("kav", "Kapitalanlagevertrieb.de")]] + [f'<a href="{base}geschaeftsbereiche/#marken">Alle Marken</a>']
     company = [f'<a href="{base}{p}">{l}</a>' for p, l in [
         ("ueber-uns/", "Über uns"), ("projekte/", "Projekte"), ("partner/", "Partnerschaften"),
         ("insights/", "Insights &amp; Wissen"), ("karriere/", "Karriere"), ("kontakt/", "Kontakt")]]
@@ -431,11 +430,11 @@ ECOSYSTEM = [
     ("Kapital", "Anleger beteiligen sich an der Genossenschaft, einmalig oder monatlich.",
      [("invest", "Hanseatische Invest eG"), ("grow", "Hansea Grow")]),
     ("Ankauf &amp; Entwicklung", "Die Gruppe kauft Mehrfamilienhäuser an und modernisiert sie.",
-     [(None, "Gerlach Immobilien Gruppe"), ("wod", "wiroptimierendeinhaus.de")]),
+     [(None, "Gerlach Immobilien Gruppe")]),
     ("Aufteilung &amp; Verkauf", "Die Häuser werden aufgeteilt, die Wohnungen an Kapitalanleger und Selbstnutzer verkauft.",
      [("kav", "Kapitalanlagevertrieb.de"), ("hswg", "Hanseatische Wohnungsgenossenschaft eG")]),
     ("Vermietung &amp; Verwaltung", "Die Wohnungen werden vermietet und langfristig betreut.",
-     [(None, "Hanseatische Hausverwaltung"), ("wmd", "wirmietendeinhaus.de"), ("monteur", "Monteurhero")]),
+     []),
 ]
 
 
@@ -449,7 +448,7 @@ def ecosystem():
         <span class="eco-num">{i}</span>
         <h3>{stage}</h3>
         <p>{text}</p>
-        <div class="eco-tags">{tags}</div>
+        {f'<div class="eco-tags">{tags}</div>' if tags else ""}
       </li>""")
     return f"""<section class="section" id="oekosystem">
   <div class="wrap">
@@ -472,60 +471,30 @@ def ecosystem():
 </section>"""
 
 
-# Brand architecture: group -> [(key in URL or None, name, short line)]
+# Group companies shown on the brand wall: (url key or None, internal link, logo, w, h, name, short line)
 ARCH = [
-    ("Investments &amp; Vermögensaufbau", [
-        ("invest", "Hanseatische Invest eG", "Genossenschaftliche Immobilienbeteiligung"),
-        ("hswg", "Hanseatische Wohnungsgenossenschaft eG", "Kapitalanlagewohnungen im Full-Service"),
-        ("grow", "Hansea Grow", "Monatlicher Vermögensaufbau ab 100 €"),
-    ]),
-    ("Immobilien &amp; Dienstleistungen", [
-        ("kav", "Kapitalanlagevertrieb.de", "Aufteilung und Vertrieb von Mehrfamilienhäusern"),
-        ("wod", "wiroptimierendeinhaus.de", "Projektentwicklung als Service"),
-        ("wmd", "wirmietendeinhaus.de", "Anmietung und möblierte Vermietung"),
-        (None, "Hanseatische Hausverwaltung", "Verwaltung von Wohnimmobilien"),
-        ("monteur", "Monteurhero", "Möblierte Monteurswohnungen"),
-    ]),
-    ("Netzwerk &amp; Engagement", [
-        ("club", "Club der Kapitalanleger", "Netzwerk für Immobilieninvestoren"),
-        (None, "GIG Akademie", "Wissen rund um Immobilien"),
-        ("sponsor", "wirsponserndeinteam.de", "Sportsponsoring in der Region"),
-    ]),
+    (None, "unternehmen/", "tu-gig.png", 583, 500, "Gerlach Immobilien Gruppe", "Strategie, Steuerung und gemeinsame Werte"),
+    ("hswg", None, "tu-hswg.png", 600, 257, "Hanseatische Wohnungsgenossenschaft eG", "Kapitalanlagewohnungen im Full-Service"),
+    ("invest", None, "tu-invest.png", 438, 282, "Hanseatische Invest eG", "Genossenschaftliche Immobilienbeteiligung"),
+    ("grow", None, "tu-grow.png", 600, 478, "Hansea Grow", "Monatlicher Vermögensaufbau ab 100 €"),
+    ("kav", None, "tu-kav.png", 600, 167, "Kapitalanlagevertrieb.de", "Aufteilung und Vertrieb von Mehrfamilienhäusern"),
 ]
 
 
-ARCH_LOGOS = {
-    "invest": "logo-hanseainvest.png", "hswg": "logo-hwg.png", "grow": "logo-hansea-grow.png",
-    "kav": "logo-kapitalanlagevertrieb.png", "wod": "logo-wiroptimierendeinhaus.png",
-    "wmd": "logo-wirmietendeinhaus.png", "Hanseatische Hausverwaltung": "logo-hausverwaltung.png",
-    "club": "logo-club.png", "GIG Akademie": "logo-gig-akademie.png",
-}
-
-
 def arch():
-    groups = []
-    total = sum(len(items) for _, items in ARCH)
-    for n, (title, items) in enumerate(ARCH, 1):
-        tiles = []
-        for key, name, line in items:
-            logo = ARCH_LOGOS.get(key) or ARCH_LOGOS.get(name)
-            mark = (f'<img src="{IMG}{logo}" alt="Logo {name}" loading="lazy" decoding="async">' if logo
-                    else f'<span class="brand-wordmark">{name}</span>')
-            foot = '<span class="brand-tile-link">Website</span>' if key else '<span class="brand-tile-link brand-tile-link--none">Teil der Gruppe</span>'
-            inner = f'<div class="brand-tile-logo">{mark}</div><div class="brand-tile-body"><h4>{name.replace(".de", "<wbr>.de").replace("Wohnungsgenossenschaft", "Wohnungs&shy;genossenschaft")}</h4><p>{line}</p>{foot}</div>'
-            tiles.append(f'<a class="brand-tile reveal" href="{URL[key]}" rel="noopener" target="_blank">{inner}</a>' if key
-                         else f'<div class="brand-tile reveal">{inner}</div>')
-        groups.append(f"""      <div class="brand-group">
-        <div class="brand-group-head"><span>{n:02d}</span><h3>{title}</h3><small>{len(items)} {"Marke" if len(items) == 1 else "Marken"}</small></div>
-        <div class="brand-tiles">{"".join(tiles)}</div>
-      </div>""")
-    return f"""<div class="arch-top arch-top--wall reveal">
-      <img src="{IMG}logo-gig-mark-weiss.png" alt="" width="583" height="395">
-      <div><strong>Gerlach Immobilien Gruppe</strong><span>Strategie, Steuerung und gemeinsame Werte</span></div>
-      <p><b>{total}</b> Unternehmen und Marken in {len(ARCH)} Bereichen</p>
-    </div>
-    <div class="brand-wall">
-{chr(10).join(groups)}
+    tiles = []
+    for key, local, logo, w, h, name, line in ARCH:
+        title = name.replace("Kapitalanlagevertrieb", "Kapitalanlage&shy;vertrieb").replace("Wohnungsgenossenschaft", "Wohnungs&shy;genossenschaft")
+        line = line.replace("Kapitalanlagewohnungen", "Kapitalanlage&shy;wohnungen").replace("Vermögensaufbau", "Vermögens&shy;aufbau")
+        foot = "Website" if key else "Mehr zur Gruppe"
+        href = URL[key] if key else f"{B}{local}"
+        ext = ' rel="noopener" target="_blank"' if key else ""
+        tiles.append(f"""<a class="brand-tile reveal" href="{href}"{ext}>
+        <div class="brand-tile-logo"><img src="{IMG}{logo}" alt="Logo {name}" width="{w}" height="{h}" loading="lazy" decoding="async"></div>
+        <div class="brand-tile-body"><h4>{title}</h4><p>{line}</p><span class="brand-tile-link{'' if key else ' brand-tile-link--int'}">{foot}</span></div>
+      </a>""")
+    return f"""<div class="brand-tiles brand-tiles--tu">
+      {"".join(tiles)}
     </div>"""
 
 
@@ -721,6 +690,35 @@ BLOG_URL = "https://blog.gerlachgroup.de/%C3%B6ffentlichkeit-pr-blog"
 VIDEO_ID = "wj6RIZHIldA"   # Hanseatische Invest eG explainer film
 
 
+def grow_section():
+    facts = [("100 €", "monatlich ab"), ("500 €", "Einmalzahlung ab"), ("100 %", "digital verwaltet")]
+    fact_html = "".join(f'<li><span>{k}</span><b>{v}</b></li>' for v, k in facts)
+    return f"""<section class="section section--soft" id="hansea-grow">
+  <div class="wrap">
+    <div class="split">
+      <div class="grow-card reveal">
+        <img class="grow-logo" src="{IMG}tu-grow.png" alt="Logo Hansea Grow" width="600" height="478" loading="lazy" decoding="async">
+        <ul class="grow-facts">{fact_html}</ul>
+      </div>
+      <div class="reveal">
+        <p class="kicker">Hansea Grow</p>
+        <h2>Vermögensaufbau mit Immobilien, ab 100 € im Monat.</h2>
+        <p class="lead">Mit Hansea Grow beteiligen Sie sich digital an der Hanseatischen Wohnungsgenossenschaft eG und damit an
+        einem wachsenden Bestand realer Wohnimmobilien: ohne eigene Wohnung, ohne Kredit und ohne spekulatives Trading.</p>
+        {ticks(["Einstieg ab 100 € monatlich, jederzeit anpassbar", "Einmalzahlungen ab 500 € möglich",
+                "Genossenschaftliches Modell mit realem Immobilienbezug", "Anteile und Dokumente im digitalen Mitgliederportal"])}
+        <div class="btn-row">
+          <a class="btn btn--navy" href="{URL['grow']}" rel="noopener" target="_blank">Zu Hansea Grow</a>
+          <a class="more" href="{URL['grow']}" rel="noopener" target="_blank">www.hanseagrow.de</a>
+        </div>
+        <p class="note small muted" style="margin-top:20px">Eine Beteiligung ist mit Risiken verbunden, bis hin zum Verlust des eingesetzten Kapitals.
+        Maßgeblich sind allein die Beitrittsunterlagen der Hanseatischen Wohnungsgenossenschaft eG.</p>
+      </div>
+    </div>
+  </div>
+</section>"""
+
+
 def video_section():
     return f"""<section class="video-band" id="video">
   <div class="wrap video-copy">
@@ -887,7 +885,7 @@ CHOOSER = [
     ("verkauf", "Ich verkaufe ein Haus", "projekt-pinneberg.jpg", "center",
      "Ihre Immobilie verkaufen", "Mehrfamilienhaus, Wohnungspaket oder Bestand mit Sanierungsbedarf: Wir prüfen Ihr Objekt schnell und diskret.",
      "kontakt/?anliegen=verkauf", "Objekt anbieten"),
-    ("partner", "Ich bin Partner", "ueber-uns-buero.jpg", "center 30%",
+    ("partner", "Ich bin Partner", "partner-zusammenarbeit.jpg", "center 32%",
      "Mit uns zusammenarbeiten", "Für Vertriebspartner, Makler, Projektentwickler und institutionelle Investoren.",
      "partner/", "Partner werden"),
     ("job", "Ich suche einen Job", "karriere-team.jpg", "center 25%",
@@ -986,6 +984,8 @@ def home():
   </div>
 </section>
 
+{grow_section()}
+
 {video_section()}
 
 {sponsor_section()}
@@ -1024,8 +1024,8 @@ def home():
   <div class="wrap">
     <div class="head">
       <p class="kicker">Die Gruppe</p>
-      <h2 class="one-line">Unsere Unternehmensgruppe und Marken</h2>
-      <p class="lead">Spezialisierte Unternehmen und Marken unter einem Dach, jeweils mit klarem Auftrag.</p>
+      <h2 class="one-line">Tochterunternehmen</h2>
+      <p class="lead">Unsere Marken decken die ganze Kette ab, vom Ankauf bis zum Verkauf.</p>
     </div>
     {arch()}
   </div>
@@ -1178,12 +1178,12 @@ AREAS = [
      "Ob gepflegter Bestand oder Haus mit Sanierungsstau: Wir prüfen Objekte schnell, entscheiden verbindlich und "
      "wickeln den Kauf diskret ab. Eigentümer, Erbengemeinschaften und Makler erhalten eine klare Einschätzung.",
      ["Mehrfamilienhäuser und Wohnungspakete", "Auch mit Modernisierungsbedarf", "Schwerpunkt Norddeutschland und NRW", "Diskrete, zügige Abwicklung"],
-     [("wod", "wiroptimierendeinhaus.de")], ("kontakt/?anliegen=verkauf", "Objekt anbieten"), "altbau-hamburg.jpg", 500, 340),
+     [], ("kontakt/?anliegen=verkauf", "Objekt anbieten"), "altbau-hamburg.jpg", 500, 340),
     ("entwicklung", "Projektentwicklung &amp; Sanierung", "Wir modernisieren Bestand und steigern seinen Wert.",
      "Unser Team bringt Erfahrung aus mehreren hundert Transaktionen ein. Wir planen Modernisierungen, steuern Handwerk "
      "und Bauleitung und verbessern Grundrisse, Ausstattung und Energieeffizienz.",
      ["Analyse von Lage, Substanz und Mieten", "Energetische Modernisierung", "Neue Grundrisse und Ausstattung", "Projektentwicklung als Service für Eigentümer"],
-     [("wod", "wiroptimierendeinhaus.de")], None, "projekt-eilbek-vorher-nachher.jpg", 1600, 900),
+     [], None, "projekt-eilbek-vorher-nachher.jpg", 1600, 900),
     ("vertrieb", "Aufteilung &amp; Immobilienvertrieb", "Wir teilen Häuser auf und verkaufen Wohnungen einzeln.",
      "Nach der Aufteilung in Wohnungseigentum vermarkten wir die Einheiten an Selbstnutzer und Kapitalanleger: "
      "mit eigenem Vertrieb, Partnernetzwerk und professioneller Aufbereitung.",
@@ -1196,44 +1196,29 @@ AREAS = [
      [("hswg", "Hanseatische Wohnungsgenossenschaft eG"), ("invest", "Hanseatische Invest eG"), ("grow", "Hansea Grow")],
      ("kontakt/?anliegen=beteiligung", "Beratung anfragen"), "wohnung-essbereich.jpg", 1400, 933),
     ("vermietung", "Vermietung &amp; Verwaltung", "Wir betreuen Bestände langfristig.",
-     "Vermietung, Mieterbetreuung und Verwaltung sichern Erträge und Werterhalt. Für Eigentümer mieten wir Immobilien "
-     "auch an und vermieten sie möbliert als WG-Zimmer, Business Apartments oder Monteurswohnungen.",
-     ["Vermietung und Mieterbetreuung", "Haus- und WEG-Verwaltung", "Möblierte Vermietung", "Monteurswohnungen"],
-     [("wmd", "wirmietendeinhaus.de"), ("monteur", "Monteurhero")], None, "wohnung-schlafzimmer.jpg", 1400, 940),
+     "Vermietung, Mieterbetreuung und Verwaltung sichern Erträge und Werterhalt.",
+     ["Vermietung und Mieterbetreuung", "Haus- und WEG-Verwaltung"],
+     [], None, "wohnung-schlafzimmer.jpg", 1400, 940),
 ]
 
 BRAND_CARDS = [
-    ("hswg", "logo-hwg.png", 700, 300, "Hanseatische Wohnungsgenossenschaft eG", "Full-Service für Kapitalanlagewohnungen",
+    ("hswg", "tu-hswg.png", 600, 257, "Hanseatische Wohnungsgenossenschaft eG", "Full-Service für Kapitalanlagewohnungen",
      "Immobilien sollen für Sie arbeiten, nicht Sie für Ihre Immobilien. Die Hanseatische Wohnungsgenossenschaft begleitet "
      "Käufer gemäß ihrer Lebensplanung, von der Auswahl über die Finanzierung bis zur Bewirtschaftung und zum Aufbau eines Portfolios.",
      ["Geprüfte Bestandswohnungen", "Begleitung bei der Finanzierung", "Vermietung und Verwaltung aus einer Hand",
       "10 Jahre Mietausfallgarantie gemäß den jeweiligen Vertragsbedingungen"], None),
-    ("invest", "logo-hanseainvest.png", 438, 282, "Hanseatische Invest eG", "Genossenschaftliche Immobilienbeteiligung",
+    ("invest", "tu-invest.png", 438, 282, "Hanseatische Invest eG", "Genossenschaftliche Immobilienbeteiligung",
      "Mitglieder beteiligen sich über die Genossenschaft an Wohnimmobilien, die die Gruppe ankauft, entwickelt und vermarktet. "
      "Konditionen und Details stellt ausschließlich die Hanseatische Invest eG bereit.", [],
      "Eine Beteiligung ist mit Risiken verbunden, bis hin zum Verlust des eingesetzten Kapitals. Maßgeblich sind allein Satzung und Beitrittsunterlagen."),
-    ("grow", "logo-hansea-grow.png", 500, 398, "Hansea Grow", "Monatlicher Vermögensaufbau",
+    ("grow", "tu-grow.png", 600, 478, "Hansea Grow", "Monatlicher Vermögensaufbau",
      "Digital und flexibel: Mit Hansea Grow beteiligen sich Anleger an der Hanseatischen Wohnungsgenossenschaft eG, "
      "monatlich ab 100 € oder mit einer Einmalzahlung, verwaltet über ein digitales Mitgliederportal.",
      ["Ab 100 € monatlich", "Einmalzahlung möglich", "Digitales Mitgliederportal"],
      "Eine Beteiligung ist mit Risiken verbunden. Maßgeblich sind allein die Beitrittsunterlagen."),
-    ("kav", "logo-kapitalanlagevertrieb.png", 700, 195, "Kapitalanlagevertrieb.de", "Ihr Mehrfamilienhaus. Aufgeteilt verkauft.",
+    ("kav", "tu-kav.png", 600, 167, "Kapitalanlagevertrieb.de", "Ihr Mehrfamilienhaus. Aufgeteilt verkauft.",
      "Für Eigentümer von Mehrfamilienhäusern: Aufteilung in Wohnungseigentum und Einzelvertrieb der Wohnungen an Kapitalanleger "
      "und Selbstnutzer.", [], None),
-    ("wod", "logo-wiroptimierendeinhaus.png", 465, 112, "wiroptimierendeinhaus.de", "Projektentwicklung als Service",
-     "Ob Mehrfamilienhaus, Wohnung oder Einfamilienhaus: Das Expertenteam bringt das Wissen aus mehreren hundert Transaktionen "
-     "ein, um den Wert von Immobilien nachhaltig zu erhöhen.", [], None),
-    ("wmd", "logo-wirmietendeinhaus.png", 471, 120, "wirmietendeinhaus.de", "Anmieten, renovieren, möbliert vermieten",
-     "Wir mieten Immobilien unkompliziert an, renovieren sie und vermieten sie möbliert als WGs und Business Apartments weiter. "
-     "Für Eigentümer heißt das: verlässliche Einnahmen und weniger Verwaltungsaufwand.", [], None),
-    ("monteur", None, 0, 0, "Monteurhero", "Möblierte Monteurswohnungen",
-     "Die Anlaufstelle für komfortable und gemütliche Monteurswohnungen, für Unternehmen und ihre Teams auf Montage.", [], None),
-    (None, "logo-hausverwaltung.png", 452, 163, "Hanseatische Hausverwaltung", "Verwaltung von Wohnimmobilien",
-     "Kaufmännische und technische Betreuung von Wohnimmobilien und Eigentümergemeinschaften.", [], None),
-    ("club", "logo-club.png", 418, 225, "Club der Kapitalanleger", "Netzwerk für Immobilieninvestoren",
-     "Zugang zu Immobilieninvestitionen, einem Netzwerk von Experten sowie Events und Ressourcen rund um die Kapitalanlage.", [], None),
-    (None, "logo-gig-akademie.png", 277, 247, "GIG Akademie", "Wissen rund um Immobilien",
-     "Schulungen und Wissen zu Immobilien als Kapitalanlage, für Anleger, Partner und Mitarbeitende.", [], None),
 ]
 
 
@@ -1269,7 +1254,7 @@ def geschaeftsbereiche():
       <h2>{claim}</h2>
       <p>{text}</p>
       {ticks(bullets)}
-      <p class="small muted" style="margin-top:20px">Unternehmen: {brand_links}</p>
+      {f'<p class="small muted" style="margin-top:20px">Unternehmen: {brand_links}</p>' if brand_links else ""}
       <div class="btn-row" style="margin-top:20px">{btn}</div>
     </div>"""
         inner = f"{copy}\n    {photo}" if i % 2 == 0 else f"{photo}\n    {copy}"
