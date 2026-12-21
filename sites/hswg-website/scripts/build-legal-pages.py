@@ -1,5 +1,22 @@
 import os,sys
 out=sys.argv[1]
+DRAFT='--draft' in sys.argv
+
+# Anbieter: Hanseatische Wohnungsgenossenschaft eG. Fehlende Angaben (None) brechen den Build ab,
+# damit kein unvollständiges Impressum online geht; mit --draft erscheinen sie als gelbe Hinweise.
+EG={
+  'register': None,        # z. B. 'Amtsgericht Hamburg, GnR 1234'
+  'vorstand': None,        # Liste der vertretungsberechtigten Vorstandsmitglieder, z. B. ['Vorname Name', 'Vorname Name']
+  'verantwortlich': None,  # verantwortlich nach § 18 Abs. 2 MStV (eine Person, meist aus dem Vorstand)
+  'ustid': '',             # USt-IdNr. der eG; '' = keine eigene, Zeile entfällt
+  'aufsichtsrat': '',      # optional: Vorsitz des Aufsichtsrats
+  'pruefungsverband': '',  # optional: Prüfungsverband der eG
+}
+missing=[k for k in ('register','vorstand','verantwortlich') if not EG[k]]
+if missing and not DRAFT:
+    sys.exit('Impressum unvollständig, fehlt: '+', '.join(missing)+' (oben in EG eintragen, oder --draft für eine Vorschau)')
+def eg(k): return EG[k] if EG[k] else '<span class="todo">noch einzutragen</span>'
+VORSTAND=', '.join(EG['vorstand']) if EG['vorstand'] else eg('vorstand')
 NAV=[('impressum.html','Impressum'),('datenschutz.html','Datenschutz'),('cookie-richtlinie.html','Cookie-Richtlinie')]
 def page(fn,title,kicker,body,stand=''):
     nav=''.join(f'<a href="{h}"{" aria-current=\"page\"" if h==fn else ""}>{t}</a>' for h,t in NAV)
@@ -42,18 +59,20 @@ def page(fn,title,kicker,body,stand=''):
 '''
     open(os.path.join(out,fn),'w',encoding='utf-8').write(html)
 
-ADDR='Gerlach Verwaltungs- und Beteiligungsges.mbH<br>Langenhorner Chaussee 155<br>22415 Hamburg'
+ADDR='Hanseatische Wohnungsgenossenschaft eG<br>Langenhorner Chaussee 155<br>22415 Hamburg'
 CONTACT='Telefon: <a href="tel:+4940228623720">+49 40 22862372-0</a><br>E-Mail: <a href="mailto:info@gerlachgroup.de">info@gerlachgroup.de</a>'
 
 page('impressum.html','Impressum','Rechtliches',f'''
 <h2>Angaben gemäß § 5 DDG</h2>
 <p>{ADDR}</p>
-<p>Handelsregister: HRB 153780<br>Registergericht: Amtsgericht Hamburg<br>Umsatzsteuer-Identifikationsnummer gemäß § 27a UStG: DE320623851</p>
-<p><strong>Vertreten durch den Geschäftsführer:</strong><br>Stephan Hilmar Gerlach</p>
+<p>Eingetragen im Genossenschaftsregister: {eg('register')}{('<br>Umsatzsteuer-Identifikationsnummer gemäß § 27a UStG: '+EG['ustid']) if EG['ustid'] else ''}</p>
+<p><strong>Vertreten durch den Vorstand:</strong><br>{VORSTAND}</p>
+{('<p><strong>Vorsitz des Aufsichtsrats:</strong><br>'+EG['aufsichtsrat']+'</p>') if EG['aufsichtsrat'] else ''}
+{('<p><strong>Prüfungsverband:</strong><br>'+EG['pruefungsverband']+'</p>') if EG['pruefungsverband'] else ''}
 <h2>Kontakt</h2>
 <p>{CONTACT}</p>
 <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
-<p>Stephan Hilmar Gerlach<br>Langenhorner Chaussee 155<br>22415 Hamburg</p>
+<p>{eg('verantwortlich')}<br>Langenhorner Chaussee 155<br>22415 Hamburg</p>
 <h2>Verbraucherstreitbeilegung</h2>
 <p>Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
 <h2>Haftung für Inhalte</h2>
@@ -92,7 +111,7 @@ page('datenschutz.html','Datenschutzerklärung','Rechtliches',f'''
 <h2 id="verantwortlich">2. Verantwortliche Stelle</h2>
 <p>Verantwortlich für die Datenverarbeitung auf dieser Website ist:</p>
 <p>{ADDR}</p>
-<p>Vertreten durch den Geschäftsführer Stephan Hilmar Gerlach<br>{CONTACT}</p>
+<p>Vertreten durch den Vorstand: {VORSTAND}<br>{CONTACT}</p>
 <p>Verantwortliche Stelle ist die natürliche oder juristische Person, die allein oder gemeinsam mit anderen über die Zwecke und Mittel der Verarbeitung von personenbezogenen Daten (z. B. Namen, E-Mail-Adressen o. Ä.) entscheidet.</p>
 <h3>Speicherdauer</h3>
 <p>Soweit in dieser Datenschutzerklärung keine speziellere Speicherdauer genannt wird, verbleiben Ihre personenbezogenen Daten bei uns, bis der Zweck für die Datenverarbeitung entfällt. Wenn Sie ein berechtigtes Löschersuchen geltend machen oder eine Einwilligung widerrufen, werden Ihre Daten gelöscht, sofern wir keine anderen rechtlich zulässigen Gründe für die Speicherung haben (z. B. steuer- oder handelsrechtliche Aufbewahrungsfristen).</p>
