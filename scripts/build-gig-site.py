@@ -700,6 +700,43 @@ BLOG_URL = "https://blog.gerlachgroup.de/%C3%B6ffentlichkeit-pr-blog"
 VIDEO_ID = "wj6RIZHIldA"   # Hanseatische Invest eG explainer film
 
 
+VIDEO_STORIES = [
+    ("white", "btXzikYNqD8", "testimonial-melanie.jpg", "Melanie, 42", "Hamburg · investiert seit zwei Jahren",
+     "Ich kann mein Leben einfach so weiterleben wie vorher. Die beste Entscheidung, die ich treffen konnte."),
+    ("gold", "ZCkPZh4rWq4", "testimonial-jonas.jpg", "Jonas, 29", "Geschäftsführer · investiert seit drei Jahren",
+     "Ich bekomme das Geld, alles ist gut. Jeder hat Angst vor der ersten Immobilie. Einfach machen."),
+    ("navy", "pe7ltzIOz7A", "testimonial-tim.jpg", "Tim, 32", "Hamburg · junger Vater · investiert seit einem Jahr",
+     "Mit der Mietgarantie über zehn Jahre wäre es bescheuert gewesen, das nicht zu machen."),
+]
+
+
+def video_stories():
+    cards = []
+    for tone, vid, poster, name, meta, quote in VIDEO_STORIES:
+        media = (yt_embed(vid, f"Kundenstimme: {name}", poster) if vid
+                 else '<div class="vs-soon"><span>Video folgt</span></div>')
+        cards.append(f"""<figure class="vs vs--{tone} reveal">
+        {media}
+        <figcaption>
+          <p class="vs-name"><b>{name}</b><span>{meta}</span></p>
+          <blockquote>„{quote}“</blockquote>
+        </figcaption>
+      </figure>""")
+    return f"""<section class="section section--soft" id="kundenstimmen">
+  <div class="wrap">
+    <div class="head head--center">
+      <p class="kicker">Kundenstimmen</p>
+      <h2>Menschen, die schon investiert haben.</h2>
+      <p class="lead">Drei Mitglieder erzählen in kurzen Videos, warum sie investiert haben.</p>
+    </div>
+    <div class="vss">
+      {"".join(cards)}
+    </div>
+    <p class="vs-note"><small class="yt-note">Beim Abspielen wird eine Verbindung zu YouTube hergestellt.</small></p>
+  </div>
+</section>"""
+
+
 def grow_section():
     return f"""<section class="section section--soft" id="hansea-grow">
   <div class="wrap">
@@ -1043,6 +1080,8 @@ def home():
     </div>
   </div>
 </section>
+
+{video_stories()}
 
 {grow_section()}
 
