@@ -58,16 +58,6 @@
         {
           "label": "Bereit fürs 1. Closing",
           "group": "closing",
-          "count": 1
-        },
-        {
-          "label": "Neue Leads",
-          "group": "open",
-          "count": 4
-        },
-        {
-          "label": "Nicht erreicht (3. Versuch)",
-          "group": "open",
           "count": 2
         },
         {
@@ -76,12 +66,17 @@
           "count": 1
         },
         {
-          "label": "Disqualifiziert",
+          "label": "Disqualifiziert (Setting)",
           "group": "disqualified",
-          "count": 5
+          "count": 11
+        },
+        {
+          "label": "Disqualifiziert (Closing)",
+          "group": "disqualified",
+          "count": 1
         }
       ],
-      "leadStatusSource": "HubSpot, 07.12.2026 · 13 Deals",
+      "leadStatusSource": "HubSpot, 21.12.2026 · 15 Deals · 3 gesettet (2 bereit fürs 1. Closing, 1 im Closing disqualifiziert) · Gründe im Setting: 4 keine oder falsche Nummer, 3 zu oft nicht erreicht",
       "note": "Whitepaper der Hanseatischen Wohnungsgenossenschaft eG (nicht der Hansea-Invest-Leitfaden oben), Leadquelle seit 24.11.2026. Lead-Status laut HubSpot: 13 Leads, davon 6 noch im aktiven Prozess; 1 Lead ist bereit fürs 1. Closing. Von den 5 Disqualifizierten hatten 3 keine oder eine falsche Nummer. Ausgaben, Impressionen und Klicks folgen aus dem Agentur-Reporting.",
       "ads": [],
       "brand": "hswg"
