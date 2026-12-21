@@ -1,0 +1,22 @@
+# HSWG Website-Test (Hanseatische Wohnungsgenossenschaft eG)
+
+Landing page in navy and gold (German copy, FAQ, contact section), unpacked
+from the self-contained bundle `HSWG Website-Test` (a single 3 MB HTML file
+that unpacked itself in the browser) into plain files that can be edited.
+
+```
+index.html              page markup, styles and scripts
+assets/img/             photos and graphics (were inlined as base64)
+assets/fonts/           self-hosted web fonts (woff2)
+assets/js/runtime-*.js  page runtime that renders the layout
+assets/vendor/          React 18.3.1 (loaded by the runtime via window.__resources)
+```
+
+Open `index.html` directly in a browser or serve the folder with any static
+server, e.g.:
+
+```bash
+npx serve sites/hswg-website
+```
+
+Grey boxes mark photos, videos, award logos and charts still to be filled in.
