@@ -20,3 +20,14 @@ npx serve sites/hswg-website
 ```
 
 Grey boxes mark photos, videos, award logos and charts still to be filled in.
+
+## Videos
+
+Both explainer videos are YouTube videos (`data-youtube` on the `.hs-video`
+wrapper). The page shows the cover image first and loads the
+youtube-nocookie player only after the play button is clicked. YouTube needs
+a referrer, so the videos play only when the page is served over http(s),
+not when `index.html` is opened from disk.
+
+- Hero: `z2aJvDymTsI` (Erklärvideo, 1:39)
+- Hansea Invest eG section: `wj6RIZHIldA` (2:07)
