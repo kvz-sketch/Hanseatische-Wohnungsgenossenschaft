@@ -2,14 +2,20 @@
   "asOf": "21.12.2026",
   "updatedAt": "2026-12-21",
   "agency": "Closing Lab",
-  "note": "Lead-Status aus HubSpot (Stand 07.12.2026), Leads und Termine aus dem Closing-Lab-Portal (Stand 21.12.2026), Kosten laut Vertrag; Kampagnen- und Ausgabendaten aus Meta folgen, sobald wir Zugriff haben.",
-  "leadStatusSource": "HubSpot, 07.12.2026 · 160 Deals „Closing Lab“ · Gründe im Setting: 21 zu oft nicht erreicht, 2 keine oder falsche Nummer",
+  "note": "Lead-Status aus HubSpot, Leads und Termine aus dem Closing-Lab-Portal (beides Stand 21.12.2026), Kosten laut Vertrag; Kampagnen- und Ausgabendaten aus Meta folgen, sobald wir Zugriff haben.",
+  "leadStatusSource": "HubSpot, 21.12.2026 · 167 Deals „Closing Lab“",
   "stages": [
+    {
+      "label": "Beurkundungsphase",
+      "phase": "Closing",
+      "group": "closing",
+      "count": 1
+    },
     {
       "label": "Bedarfsanalysephase",
       "phase": "Closing",
       "group": "closing",
-      "count": 17
+      "count": 10
     },
     {
       "label": "Objektfindungsphase",
@@ -27,16 +33,16 @@
       "label": "Neue Leads",
       "phase": "Setting",
       "group": "open",
-      "count": 6
+      "count": 3
     },
     {
       "label": "Wiedervorlage",
       "phase": "Setting",
       "group": "open",
-      "count": 4
+      "count": 7
     },
     {
-      "label": "Nicht erreicht (3. Versuch)",
+      "label": "1. Nicht erreicht",
       "phase": "Setting",
       "group": "open",
       "count": 1
@@ -45,13 +51,13 @@
       "label": "Disqualifiziert",
       "phase": "Setting",
       "group": "disqualified",
-      "count": 25
+      "count": 29
     },
     {
       "label": "Disqualifiziert",
       "phase": "Closing",
       "group": "disqualified",
-      "count": 95
+      "count": 104
     }
   ],
   "costs": {
@@ -71,7 +77,7 @@
     "noShow": 22,
     "offen": 9,
     "pricePerTermin": 186.75,
-    "note": "Leads gesamt laut Portal 163: 112 mit gebuchtem Termin, 51 Leads ohne Termin (seit 01.12. das neue Modell, siehe oben). Das Portal nennt die Anzeige nur bei Leads mit Termin; Creatives werden deshalb ab dem Termin verglichen. Kosten je Creative: Termine × 186,75 € (7.470 € pro Monat für 40 Termine, Vertrag Stand 29.10.2026). Offen: 9 unbestätigte oder verschobene Termine, keine kommenden mehr. Seit dem 07.12. hat der letzte gebuchte Termin (Düsseldorf-Oberbilk, 07.12.) stattgefunden. Die Portal-Zahlen enthalten einen Test-Eintrag („Marcel test“, 28.10., No-Show); in der Auswertung je Creative ist er nicht mitgezählt.",
+    "note": "Leads gesamt laut Portal 163 (HubSpot zählt 167 Closing-Lab-Deals): 112 mit gebuchtem Termin, 51 Leads ohne Termin (seit 01.12. das neue Modell, siehe oben). Das Portal nennt die Anzeige nur bei Leads mit Termin; Creatives werden deshalb ab dem Termin verglichen. Kosten je Creative: Termine × 186,75 € (7.470 € pro Monat für 40 Termine, Vertrag Stand 29.10.2026). Offen: 9 unbestätigte oder verschobene Termine, keine kommenden mehr. Seit dem 07.12. hat der letzte gebuchte Termin (Düsseldorf-Oberbilk, 07.12.) stattgefunden. Die Portal-Zahlen enthalten einen Test-Eintrag („Marcel test“, 28.10., No-Show); in der Auswertung je Creative ist er nicht mitgezählt.",
     "unbestaetigt": 9,
     "kommend": 0
   },
