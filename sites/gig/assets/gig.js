@@ -235,3 +235,18 @@ document.querySelectorAll('.chooser [role="tab"]').forEach((t) => t.addEventList
     img.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
   });
 })();
+
+// YouTube: load the player only after the visitor presses play (privacy-enhanced mode)
+document.querySelectorAll(".yt[data-yt]").forEach((box) => {
+  box.querySelector(".yt-play").addEventListener("click", () => {
+    const f = document.createElement("iframe");
+    f.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(box.dataset.yt)}?autoplay=1&rel=0&modestbranding=1`;
+    f.title = box.dataset.title || "YouTube-Video";
+    f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+    f.allowFullscreen = true;
+    f.referrerPolicy = "strict-origin-when-cross-origin";
+    box.replaceChildren(f);
+    box.classList.add("is-playing");
+    f.focus();
+  });
+});

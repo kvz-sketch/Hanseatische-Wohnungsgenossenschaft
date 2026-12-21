@@ -228,6 +228,16 @@ def img(name, alt, w, h, lazy=True, cls=None):
     return f'<img{c} src="{IMG}{name}" alt="{escape(alt)}" width="{w}" height="{h}"{loading}>'
 
 
+def yt_embed(vid, title, poster):
+    """Click-to-load YouTube player: nothing is loaded from YouTube until the visitor presses play."""
+    return f"""<div class="yt" data-yt="{vid}" data-title="{escape(title)}">
+          {img(poster, title, 1280, 720)}
+          <button class="yt-play" type="button" aria-label="Video abspielen: {escape(title)}">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+          </button>
+        </div>"""
+
+
 def page_hero(kicker, title, text, image=None, crumb=None):
     p = f"\n    <p>{text}</p>" if text else ""
     style = f' style="--img:url(\'{IMG}{image}\')"' if image else ""
@@ -969,7 +979,10 @@ def home():
           <a class="more" href="{URL['hswg']}" rel="noopener" target="_blank">hanseatische-wohnungsgenossenschaft.de</a>
         </div>
       </div>
-      <div class="photo ar-4-5 reveal">{img('wohnung-wohnraum.jpg', 'Modernisierte Wohnung mit Wohnbereich', 1400, 945)}</div>
+      <figure class="yt-figure reveal">
+        {yt_embed("z2aJvDymTsI", "Immobilien als Kapitalanlage ohne Vermietungsstress", "hswg-video-vermietungsstress.jpg")}
+        <figcaption><b>Immobilien als Kapitalanlage ohne Vermietungsstress</b>So funktioniert der Full-Service der Hanseatischen Wohnungsgenossenschaft.<small class="yt-note">Beim Abspielen wird eine Verbindung zu YouTube hergestellt.</small></figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -994,8 +1007,6 @@ def home():
   {project_feature('borgfelde')}
   {project_feature('pinneberg', flip=True)}
 </section>
-
-{testimonials()}
 
 <section class="section">
   <div class="wrap">

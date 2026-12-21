@@ -905,3 +905,18 @@ a.brand-tile .brand-tile-link::after { content: " ↗"; color: var(--gold-700); 
 .tm.quote--navy figcaption b { color: #fff; }
 .tm.quote--navy .tm-avatar { background: var(--gold); color: var(--navy); }
 @media (max-width: 900px) { .tms { grid-template-columns: minmax(0, 1fr); } }
+
+/* YouTube (click to load) */
+.yt-figure { margin: 0; }
+.yt { position: relative; aspect-ratio: 16 / 9; border-radius: var(--r-xl); overflow: hidden; background: var(--navy); box-shadow: 0 24px 60px -28px rgba(20, 26, 70, .45); }
+.yt img, .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: 0; }
+.yt::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,26,70,0) 55%, rgba(20,26,70,.55)); pointer-events: none; }
+.yt.is-playing::after { display: none; }
+.yt-play { position: absolute; z-index: 1; left: 50%; top: 50%; width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: 50%; border: 0; cursor: pointer; display: grid; place-items: center; background: var(--gold); color: var(--navy); box-shadow: 0 0 0 10px rgba(255,255,255,.22); transition: transform .2s ease, box-shadow .2s ease; }
+.yt-play svg { width: 30px; height: 30px; margin-left: 4px; }
+.yt:hover .yt-play, .yt-play:focus-visible { transform: scale(1.06); box-shadow: 0 0 0 14px rgba(255,255,255,.28); }
+.yt-play:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+.yt-figure .yt-note { display: block; margin-top: 8px; font-size: 12px; color: var(--muted); opacity: .8; }
+.yt-figure figcaption { margin-top: 16px; font-size: 14px; color: var(--muted); }
+.yt-figure figcaption b { display: block; font-size: 16px; color: var(--navy); margin-bottom: 2px; }
+@media (max-width: 600px) { .yt-play { width: 60px; height: 60px; margin: -30px 0 0 -30px; } .yt-play svg { width: 24px; height: 24px; } }
