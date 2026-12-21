@@ -696,10 +696,11 @@ def grow_section():
     return f"""<section class="section section--soft" id="hansea-grow">
   <div class="wrap">
     <div class="split">
-      <div class="grow-card reveal">
-        <img class="grow-logo" src="{IMG}tu-grow.png" alt="Logo Hansea Grow" width="600" height="478" loading="lazy" decoding="async">
+      <figure class="grow-card yt-figure reveal">
+        {yt_embed("BD1qS53FdrE", "Mit 100 € im Monat in Immobilien investieren: So funktioniert’s", "grow-video-100-euro.jpg")}
         <ul class="grow-facts">{fact_html}</ul>
-      </div>
+        <figcaption><small class="yt-note">Beim Abspielen wird eine Verbindung zu YouTube hergestellt.</small></figcaption>
+      </figure>
       <div class="reveal">
         <p class="kicker">Hansea Grow</p>
         <h2>Vermögensaufbau mit Immobilien, ab 100 € im Monat.</h2>
@@ -774,16 +775,37 @@ HANDBALL_SVG = (
 )
 
 
+# Sports clubs Hansea Invest supports: logo file, name, website
+SPORT_CLUBS = [
+    ("club-handball-sportverein-hamburg.png", 293, 115, "HSV Handball Hamburg", "https://hamburg-handball.de/"),
+    ("club-etv-volleys.png", 233, 320, "ETV Hamburger Volksbank Volleys", "https://www.etv-hamburg.de/de/etv-hamburger-volksbank-volleys/"),
+    ("club-mthc.png", 322, 320, "MTHC", "https://mthc.de/"),
+    ("club-dhb-masters.png", 233, 320, "Deutscher Hockey-Bund, Masters Teams", "https://www.hockey.de/"),
+    ("club-vfl-gueldenstern-stade.png", 348, 157, "VfL Güldenstern Stade", "https://vflgueldenstern-stade.de/"),
+    ("club-vfl-fredenbeck.png", 173, 220, "VfL Fredenbeck", "https://vfl-fredenbeck.de/"),
+]
+
+
 def sponsor_section():
-    return f"""<section class="section section--navy sponsor-band" id="sponsoring">
-  {HANDBALL_SVG}
-  <div class="wrap split">
-    <div class="reveal">
-      <p class="kicker">Hansea Invest Sponsoring</p>
-      <h2>Wir sind stolzer Sponsor des HSV Handball Hamburg</h2>
-      <p class="lead">Teamgeist, Fairness und Leistung: Werte, die auch unsere Genossenschaft tragen.</p>
+    clubs = "".join(
+        f'<li><a href="{url}" rel="noopener" target="_blank" title="{escape(name)}">'
+        f'<img src="{IMG}{f}" alt="Logo {escape(name)}" width="{w}" height="{h}" loading="lazy" decoding="async"></a></li>'
+        for f, w, h, name, url in SPORT_CLUBS)
+    return f"""<section class="section sponsor-v2" id="sponsoring">
+  <div class="wrap sp-grid">
+    <figure class="sp-photo reveal">
+      {img('sponsoring-hsv-handball.jpg', 'Übergabe eines signierten Trikots des HSV Handball Hamburg mit Hansea-Invest-Logo', 900, 1200)}
+      <figcaption class="sp-badge"><span>Stolzer Sponsor</span><b>HSV Handball Hamburg</b></figcaption>
+    </figure>
+    <div class="sp-copy reveal">
+      <p class="kicker">Sport &amp; Region</p>
+      <h2>Wir stehen hinter dem Sport in unserer Region.</h2>
+      <p class="lead">Die Hansea Invest eG unterstützt Vereine in Hamburg und Umgebung, vom HSV Handball bis zum
+      Breitensport. Teamgeist, Fairness und Leistung: Werte, die auch unsere Genossenschaft tragen.</p>
+      <p class="sp-label">Vereine, die wir unterstützen</p>
+      <ul class="sp-clubs">{clubs}</ul>
+      <a class="more" href="{B}kontakt/?anliegen=anderes">Sponsoring anfragen</a>
     </div>
-    <div class="photo sponsor-photo reveal">{img('sponsoring-hsv-handball.jpg', 'Übergabe eines signierten Trikots des HSV Handball Hamburg mit Hansea-Invest-Logo', 900, 1200)}</div>
   </div>
 </section>"""
 
