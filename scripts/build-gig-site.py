@@ -257,6 +257,32 @@ QUOTES = [
      "Sophia D.", "36, Bremen"),
 ]
 
+def testimonials():
+    cards = []
+    for tone, text, name, meta in QUOTES:
+        initials = "".join(w[0] for w in name.replace(".", "").split()[:2])
+        cards.append(f"""<figure class="tm {tone or 'quote--white'} reveal">
+        <svg class="tm-mark" viewBox="0 0 32 24" aria-hidden="true"><path d="M0 24V14C0 6 4.5 1.2 12 0l1.4 3.2C9 4.6 7 7.6 6.8 11H12v13H0zm19 0V14c0-8 4.5-12.8 12-14l1 3.2c-4.4 1.4-6.4 4.4-6.6 7.8H31v13H19z" fill="currentColor"/></svg>
+        <blockquote>„{text}“</blockquote>
+        <figcaption><span class="tm-avatar" aria-hidden="true">{initials}</span><span><b>{name}</b>{meta}</span></figcaption>
+      </figure>""")
+    return f"""<section class="section section--soft" id="kundenstimmen">
+  <div class="wrap">
+    <div class="head head--row">
+      <div>
+        <p class="kicker">Kundenstimmen</p>
+        <h2>Was unsere Käufer sagen.</h2>
+        <p class="lead">Menschen, die mit uns ihre erste oder nächste Kapitalanlage umgesetzt haben.</p>
+      </div>
+      <a class="more" href="{B}kontakt/?anliegen=wohnung">Beratungsgespräch anfragen</a>
+    </div>
+    <div class="tms">
+      {"".join(cards)}
+    </div>
+  </div>
+</section>"""
+
+
 PRESS = [
     ("coachingass", "Coaching Ass", "https://coachingass.de/stephan-gerlach/",
      "Stephan Gerlach erklärt: Nachhaltigkeit ist kein Trend, sondern Strategie",
@@ -968,6 +994,8 @@ def home():
   {project_feature('borgfelde')}
   {project_feature('pinneberg', flip=True)}
 </section>
+
+{testimonials()}
 
 <section class="section">
   <div class="wrap">
