@@ -6,8 +6,8 @@ DRAFT='--draft' in sys.argv
 # damit kein unvollständiges Impressum online geht; mit --draft erscheinen sie als gelbe Hinweise.
 EG={
   'register': 'Amtsgericht Hamburg',  # TODO: GnR-Nummer ergänzen, z. B. 'Amtsgericht Hamburg, GnR 1234'
-  'vorstand': ['Stephan Gerlach'],        # Liste der vertretungsberechtigten Vorstandsmitglieder, z. B. ['Vorname Name', 'Vorname Name']
-  'verantwortlich': 'Stephan Gerlach',  # verantwortlich nach § 18 Abs. 2 MStV (eine Person, meist aus dem Vorstand)
+  'vorstand': ['Stephan Hilmar Gerlach'],        # Liste der vertretungsberechtigten Vorstandsmitglieder, z. B. ['Vorname Name', 'Vorname Name']
+  'verantwortlich': 'Stephan Hilmar Gerlach',  # verantwortlich nach § 18 Abs. 2 MStV (eine Person, meist aus dem Vorstand)
   'ustid': '',             # USt-IdNr. der eG; '' = keine eigene, Zeile entfällt
   'aufsichtsrat': '',      # optional: Vorsitz des Aufsichtsrats
   'pruefungsverband': '',  # optional: Prüfungsverband der eG
