@@ -34,8 +34,10 @@ referrer, so videos play only over http(s), not from a file opened on disk.
 - Hansea Invest eG: `wj6RIZHIldA` (2:07)
 - Testimonial Melanie: `btXzikYNqD8` (cover `assets/img/testimonial-melanie.jpg`)
 - Testimonial Jonas: `ZCkPZh4rWq4` (cover `assets/img/testimonial-jonas.jpg`)
-- Testimonial Tim: still empty (`data-youtube=""` shows "Video folgt").
-  To add one, set the ID and add an `<img>` cover inside the box, as for Melanie.
+- Testimonial Tim: `pe7ltzIOz7A` (cover `assets/img/testimonial-tim.jpg`)
+
+An empty `data-youtube=""` shows "Video folgt"; to fill a slot, set the ID and
+add an `<img>` cover inside the box.
 
 ## Podcast
 
@@ -59,9 +61,8 @@ in the cookie banner.
 
 `impressum.html`, `datenschutz.html` and `cookie-richtlinie.html` are generated
 by `scripts/build-legal-pages.py` (`python3 scripts/build-legal-pages.py .`).
-They name the Gerlach Verwaltungs- und Beteiligungsges.mbH as provider. A
-highlighted box on the Datenschutz page marks the hosting provider, still to be
-filled in.
+They name the Gerlach Verwaltungs- und Beteiligungsges.mbH as provider. Hosting:
+Hostinger (Datenschutz section 4).
 
 ## Contact form
 
