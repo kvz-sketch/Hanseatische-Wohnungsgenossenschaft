@@ -1,5 +1,11 @@
 import { Collapse } from "./Collapse";
-import { useClosingLabReport, type ClosingLabCosts as Costs, type ClosingLabStage } from "../../data/closingLabReport";
+import {
+  useClosingLabReport,
+  type ClosingLabCosts as Costs,
+  type ClosingLabLeadModel,
+  type ClosingLabStage,
+  type ClosingLabTermine,
+} from "../../data/closingLabReport";
 import { Kpi } from "./AgencySection";
 import { ClosingLabCreatives } from "./ClosingLabCreatives";
 
@@ -27,6 +33,54 @@ function ClosingLabCosts({ costs }: { costs: Costs }) {
           sub={`seit ${fmtDate(costs.since)}${costs.setup ? `, inkl. ${fmtEur(costs.setup)} Setup` : ""}`}
         />
       </div>
+    </div>
+  );
+}
+
+/** Since the switch Closing Lab delivers leads, not Termine; the Termine booked before stay in the portal. */
+function ClosingLabLeads({ model, termine }: { model: ClosingLabLeadModel; termine: ClosingLabTermine }) {
+  const due = termine.stattgefunden + termine.noShow;
+  const rate = due > 0 ? termine.stattgefunden / due : 0;
+  const met = rate >= model.showUpGuarantee;
+  const max = Math.max(1, ...model.byMonth.map((m) => m.count));
+  return (
+    <div className="mt-6 rounded-md border border-navy/8 bg-white p-5 sm:p-6">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <span className="text-[14px] font-bold text-navy">Leads &amp; Termine</span>
+        <span className="text-[11px] text-muted">{model.source}</span>
+      </div>
+      <div className="mt-3 rounded-[3px] border-l-4 border-gold bg-gold/[0.08] px-4 py-3 text-[12.5px] leading-relaxed text-navy">
+        <span className="font-bold">Neu seit {fmtDate(model.since)}:</span> {model.description}
+      </div>
+      <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <Kpi label="Leads (ohne Termin)" value={fmtNum(model.leads)} sub={`${fmtNum(model.leadsSince)} seit ${fmtDate(model.since)} · ${fmtNum(model.withCallbackWish)} mit Wunsch-Rückruf`} accent />
+        <Kpi label="Gebuchte Termine" value={fmtNum(termine.termine)} sub={`bis ${fmtDate(model.since)}`} />
+        <Kpi
+          label="Show-up-Rate"
+          value={rate.toLocaleString("de-DE", { style: "percent", minimumFractionDigits: 1, maximumFractionDigits: 1 })}
+          sub={`Garantie ≥ ${Math.round(model.showUpGuarantee * 100)} % ${met ? "erfüllt" : "nicht erfüllt"}`}
+        />
+        <Kpi
+          label="Termin-Status"
+          value={`${fmtNum(termine.stattgefunden)} / ${fmtNum(termine.noShow)}`}
+          sub={`stattgefunden / No-Show · ${fmtNum(termine.unbestaetigt ?? termine.offen)} unbestätigt · ${fmtNum(termine.kommend ?? 0)} kommend`}
+        />
+      </div>
+      <div className="mt-5">
+        <div className="text-[10px] font-bold uppercase tracking-[0.1em] text-fog">Leads ohne Termin nach Liefermonat</div>
+        <div className="mt-2 flex flex-col gap-1.5">
+          {model.byMonth.map((m) => (
+            <div key={m.label} className="grid grid-cols-[90px_minmax(0,1fr)_32px] items-center gap-3 text-[12px]">
+              <span className="text-navy">{m.label}</span>
+              <span className="h-2 overflow-hidden rounded-full bg-navy/[0.06]">
+                <span className="block h-full rounded-full bg-gold" style={{ width: `${(m.count / max) * 100}%` }} />
+              </span>
+              <span className="text-right font-bold text-navy [font-variant-numeric:tabular-nums]">{fmtNum(m.count)}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+      <p className="mt-3 text-[11.5px] leading-relaxed text-muted">{model.note}</p>
     </div>
   );
 }
@@ -111,6 +165,8 @@ export function ClosingLabSection() {
             })}
           </div>
         </div>
+
+        {report.leadModel && report.termine && <ClosingLabLeads model={report.leadModel} termine={report.termine} />}
 
         {report.costs && <ClosingLabCosts costs={report.costs} />}
 

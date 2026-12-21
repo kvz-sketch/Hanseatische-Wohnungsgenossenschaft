@@ -50,8 +50,29 @@ export type ClosingLabTermine = {
   noShow: number;
   /** Unconfirmed or postponed. */
   offen: number;
+  /** Of `offen`: unconfirmed, and still upcoming. */
+  unbestaetigt?: number;
+  kommend?: number;
   /** Contract price per Termin (monthly fee / Termine per month), in EUR. */
   pricePerTermin: number;
+  note: string;
+};
+
+/** Since the switch, Closing Lab delivers leads (no Termin); our setting calls them. Counts only. */
+export type ClosingLabLeadModel = {
+  source: string;
+  /** ISO date of the switch from booked Termine to leads. */
+  since: string;
+  description: string;
+  /** Leads without Termin listed in the portal. */
+  leads: number;
+  /** Of those, delivered since `since`. */
+  leadsSince: number;
+  /** Leads with a preferred callback time. */
+  withCallbackWish: number;
+  byMonth: { label: string; count: number }[];
+  /** Contractual minimum show-up rate for booked Termine, 0–1. */
+  showUpGuarantee: number;
   note: string;
 };
 
@@ -94,6 +115,7 @@ export type ClosingLabReport = {
   stages: ClosingLabStage[];
   costs?: ClosingLabCosts;
   termine?: ClosingLabTermine;
+  leadModel?: ClosingLabLeadModel;
   creativeGroups?: ClosingLabCreativeGroup[];
   creatives?: ClosingLabCreative[];
 };

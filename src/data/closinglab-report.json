@@ -1,8 +1,8 @@
 {
-  "asOf": "07.12.2026",
-  "updatedAt": "2026-12-07",
+  "asOf": "21.12.2026",
+  "updatedAt": "2026-12-21",
   "agency": "Closing Lab",
-  "note": "Lead-Status aus HubSpot, Termine je Creative aus dem Closing-Lab-Portal, Kosten laut Vertrag; Kampagnen- und Ausgabendaten aus Meta folgen, sobald wir Zugriff haben.",
+  "note": "Lead-Status aus HubSpot (Stand 07.12.2026), Leads und Termine aus dem Closing-Lab-Portal (Stand 21.12.2026), Kosten laut Vertrag; Kampagnen- und Ausgabendaten aus Meta folgen, sobald wir Zugriff haben.",
   "leadStatusSource": "HubSpot, 07.12.2026 · 160 Deals „Closing Lab“ · Gründe im Setting: 21 zu oft nicht erreicht, 2 keine oder falsche Nummer",
   "stages": [
     {
@@ -63,15 +63,17 @@
     "setup": 1500
   },
   "termine": {
-    "source": "Closing-Lab-Portal, Termin-Übersicht, Stand 07.12.2026",
-    "leads": 160,
-    "ohneTermin": 48,
+    "source": "Closing-Lab-Portal, gebuchte Termine bis 01.12.2026, Stand 21.12.2026",
+    "leads": 163,
+    "ohneTermin": 51,
     "termine": 112,
-    "stattgefunden": 80,
+    "stattgefunden": 81,
     "noShow": 22,
-    "offen": 10,
+    "offen": 9,
     "pricePerTermin": 186.75,
-    "note": "Das Portal nennt die Anzeige nur bei Leads mit Termin; Leads ohne Termin sind keiner Anzeige zugeordnet. Creatives werden deshalb ab dem Termin verglichen. Kosten je Creative: Termine × 186,75 € (7.470 € pro Monat für 40 Termine). Offen: 10 unbestätigte, verschobene oder kommende Termine. Leads gesamt laut HubSpot 160, davon 48 ohne Termin. Seit dem 16.11. kamen 13 Termine dazu, 12 davon über die Düsseldorf-Oberbilk-Objekt-Anzeige. Die Portal-Zahlen oben enthalten einen Test-Eintrag („Marcel test“, 28.10., No-Show); in der Auswertung je Creative ist er nicht mitgezählt."
+    "note": "Leads gesamt laut Portal 163: 112 mit gebuchtem Termin, 51 Leads ohne Termin (seit 01.12. das neue Modell, siehe oben). Das Portal nennt die Anzeige nur bei Leads mit Termin; Creatives werden deshalb ab dem Termin verglichen. Kosten je Creative: Termine × 186,75 € (7.470 € pro Monat für 40 Termine, Vertrag Stand 29.10.2026). Offen: 9 unbestätigte oder verschobene Termine, keine kommenden mehr. Seit dem 07.12. hat der letzte gebuchte Termin (Düsseldorf-Oberbilk, 07.12.) stattgefunden. Die Portal-Zahlen enthalten einen Test-Eintrag („Marcel test“, 28.10., No-Show); in der Auswertung je Creative ist er nicht mitgezählt.",
+    "unbestaetigt": 9,
+    "kommend": 0
   },
   "creativeGroups": [
     {
@@ -125,14 +127,14 @@
       "firstTermin": "2026-10-03",
       "lastTermin": "2026-12-07",
       "termine": 46,
-      "stattgefunden": 36,
+      "stattgefunden": 37,
       "noShow": 4,
-      "offen": 6,
+      "offen": 5,
       "pipeline": 19,
       "bereit": 4,
       "disqualifiziert": 15,
-      "offenStage": 11,
-      "ohneStatus": 1
+      "offenStage": 12,
+      "ohneStatus": 0
     },
     {
       "id": "bonn-objekt",
@@ -494,5 +496,33 @@
       "offenStage": 1,
       "ohneStatus": 0
     }
-  ]
+  ],
+  "leadModel": {
+    "source": "Closing-Lab-Portal, Lead-Übersicht, Stand 21.12.2026",
+    "since": "2026-12-01",
+    "description": "Closing Lab liefert Leads statt gebuchter Termine: unser Setting ruft jeden Kontakt an und vereinbart das Erstgespräch. Die Leads haben das Formular vollständig ausgefüllt und alle Kriterien erfüllt. Die gebuchten Termine bis 01.12.2026 stehen weiterhin im Portal.",
+    "leads": 51,
+    "leadsSince": 14,
+    "withCallbackWish": 9,
+    "byMonth": [
+      {
+        "label": "Sept. 2026",
+        "count": 2
+      },
+      {
+        "label": "Okt. 2026",
+        "count": 25
+      },
+      {
+        "label": "Nov. 2026",
+        "count": 10
+      },
+      {
+        "label": "Dez. 2026",
+        "count": 14
+      }
+    ],
+    "showUpGuarantee": 0.6,
+    "note": "Das Portal listet 51 Leads ohne Termin mit Lieferdatum vom 25.09. bis 20.12.2026; 14 davon kamen seit dem 01.12. Bei 9 Leads (alle aus dem Dezember) ist ein Wunsch-Rückruf angegeben. Die Show-up-Rate bezieht sich auf die 112 gebuchten Termine: 81 stattgefunden von 103 fälligen (81 + 22 No-Shows)."
+  }
 }
