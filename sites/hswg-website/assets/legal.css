@@ -1,0 +1,42 @@
+/* Rechtsseiten (Impressum, Datenschutz, Cookie-Richtlinie): gleiche Farben und Schriften wie die Startseite. */
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:300 600;font-display:swap;src:url(fonts/bcf3f794.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:300 600;font-display:swap;src:url(fonts/bc6c099d.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Inter';font-style:normal;font-weight:300 700;font-display:swap;src:url(fonts/0410f90f.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Inter';font-style:normal;font-weight:300 700;font-display:swap;src:url(fonts/465ac616.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+:root{--navy:#141A46;--gold:#DDB851;--gold-dark:#A9863A;--coral:#F97768;--ink:#3A3F58;--muted:#8B8E9B;--line:#EAEAEF}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+a{color:var(--navy)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 42px}
+.site-header{border-bottom:1px solid #EDEDF1;background:#fff}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:20px;padding-bottom:20px}
+.site-header img{height:46px;display:block}
+.site-header nav{display:flex;gap:22px;font-size:13.5px;font-weight:500}
+.site-header nav a{text-decoration:none}
+.legal{padding:64px 0 96px}
+.legal .wrap{max-width:820px}
+.kicker{font-size:10.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#C6A248}
+.legal h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:400;font-size:44px;line-height:1.15;color:var(--navy);margin:12px 0 10px}
+.legal .stand{font-size:13px;color:var(--muted);margin:0 0 36px}
+.legal h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:26px;line-height:1.25;color:var(--navy);margin:44px 0 12px;padding-top:24px;border-top:1px solid var(--line)}
+.legal h3{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-dark);margin:28px 0 10px}
+.legal p,.legal li{font-size:15px;line-height:1.7}
+.legal p{margin:0 0 14px}
+.legal ul{margin:0 0 16px;padding-left:20px}
+.legal a{overflow-wrap:anywhere}
+.legal .toc{background:#F5F5F5;border-radius:4px;padding:20px 24px;margin:0 0 12px}
+.legal .toc ol{margin:0;padding-left:20px;font-size:14.5px;line-height:1.9}
+.legal table{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0 18px}
+.legal th,.legal td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+.legal th{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.todo{background:#FAEECC;border-left:3px solid var(--gold);padding:10px 14px;font-size:13.5px;border-radius:2px}
+.site-footer{background:var(--navy);color:#C3C6D6}
+.site-footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap;padding-top:34px;padding-bottom:34px}
+.site-footer img{height:42px;display:block}
+.site-footer .addr{font-size:12.5px;line-height:1.6;text-align:right}
+.site-footer nav{display:flex;gap:22px;font-size:12.5px;font-weight:500}
+.site-footer nav a{color:#fff}
+.site-footer nav a[aria-current]{color:var(--gold)}
+.site-footer .copy{font-size:12px;color:#8A8FB2}
+@media (max-width:760px){.wrap{padding:0 20px}.site-header nav{display:none}.legal h1{font-size:34px}.site-footer .addr{text-align:left}.legal table{font-size:13px}}

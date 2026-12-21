@@ -31,3 +31,18 @@ not when `index.html` is opened from disk.
 
 - Hero: `z2aJvDymTsI` (Erklärvideo, 1:39)
 - Hansea Invest eG section: `wj6RIZHIldA` (2:07)
+
+## Legal pages
+
+`impressum.html`, `datenschutz.html` and `cookie-richtlinie.html` (styles in
+`assets/legal.css`) are linked from the footer. They name the Gerlach
+Verwaltungs- und Beteiligungsges.mbH as provider, based on the gerlachgroup.de
+pages and updated to the DDG. Highlighted boxes on the Datenschutz page mark
+facts still to be filled in: the hosting provider and the system the contact
+form sends to.
+
+## Testimonials
+
+Data is in the `cases` list in `index.html` (search for `cases: [`). Set `yt`
+to a YouTube ID and `poster` to a cover image to replace the "Video folgt"
+slot.
