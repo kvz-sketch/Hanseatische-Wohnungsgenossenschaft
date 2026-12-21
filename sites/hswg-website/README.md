@@ -61,7 +61,7 @@ in the cookie banner.
 
 `impressum.html`, `datenschutz.html` and `cookie-richtlinie.html` are generated
 by `scripts/build-legal-pages.py` (`python3 scripts/build-legal-pages.py .`).
-They name the Gerlach Verwaltungs- und Beteiligungsges.mbH as provider. Hosting:
+They name the Hanseatische Wohnungsgenossenschaft eG as provider (details in `EG` at the top of the script; the GnR number is still missing). Hosting:
 Hostinger (Datenschutz section 4).
 
 ## Contact form
