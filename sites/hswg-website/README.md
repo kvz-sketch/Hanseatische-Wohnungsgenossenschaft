@@ -33,7 +33,8 @@ referrer, so videos play only over http(s), not from a file opened on disk.
 - Hero: `z2aJvDymTsI` (Erklärvideo, 1:39)
 - Hansea Invest eG: `wj6RIZHIldA` (2:07)
 - Testimonial Melanie: `btXzikYNqD8` (cover `assets/img/testimonial-melanie.jpg`)
-- Testimonials Jonas and Tim: still empty (`data-youtube=""` shows "Video folgt").
+- Testimonial Jonas: `ZCkPZh4rWq4` (cover `assets/img/testimonial-jonas.jpg`)
+- Testimonial Tim: still empty (`data-youtube=""` shows "Video folgt").
   To add one, set the ID and add an `<img>` cover inside the box, as for Melanie.
 
 ## Podcast
