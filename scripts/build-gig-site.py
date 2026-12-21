@@ -22,6 +22,7 @@ ROOT = Path(os.environ.get("GIG_OUT") or Path(__file__).resolve().parent.parent 
 # Preview mode: noindex on every page, robots.txt disallow, a visible banner.
 # Set to False only for the go-live on the production domain.
 PREVIEW = os.environ.get("GIG_PREVIEW", "1") != "0"   # GIG_PREVIEW=0 baut die Live-Fassung
+GTM_ID = "GTM-PCP4W3S3"   # Google Tag Manager, lädt erst nach Einwilligung (assets/gig.js)
 SITE_URL = "https://gerlachgroup.de"   # canonical base of the finished site
 
 # HubSpot form (Forms API v3). Leave empty to fall back to a prepared e-mail.
@@ -156,7 +157,7 @@ def page(slug, title, description, body, jsonld=None):
                f'<a href="{LINKEDIN}" rel="noopener" target="_blank">LinkedIn</a>']
     canonical = f"{SITE_URL}/{slug}"
     html = f"""<!DOCTYPE html>
-<html lang="de">
+<html lang="de" data-gtm="{GTM_ID}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -208,10 +209,18 @@ def page(slug, title, description, body, jsonld=None):
     </div>
     <div class="footer-bottom">
       <span>© Gerlach Immobilien Gruppe · Hamburg</span>
-      <span class="footer-legal">{legal}</span>
+      <span class="footer-legal">{legal}<a href="#" data-consent-open>Cookie-Einstellungen</a></span>
     </div>
   </div>
 </footer>
+<div class="cookie-box" id="cookie-box" role="dialog" aria-labelledby="cookie-title" aria-describedby="cookie-text" hidden>
+  <p class="cookie-title" id="cookie-title">Ihre Privatsphäre</p>
+  <p id="cookie-text">Mit Ihrer Einwilligung nutzen wir Google Tag Manager und Google Analytics, um zu verstehen, wie unsere Website genutzt wird. Dabei können Daten an Google, auch in die USA, übertragen werden. Ihre Wahl können Sie jederzeit unter „Cookie-Einstellungen“ im Footer ändern. Mehr in der <a href="{base}datenschutz/#analyse-tools-und-werbung">Datenschutzerklärung</a>.</p>
+  <div class="cookie-actions">
+    <button type="button" class="btn btn--line" data-consent="denied">Ablehnen</button>
+    <button type="button" class="btn btn--navy" data-consent="granted">Akzeptieren</button>
+  </div>
+</div>
 </body>
 </html>
 """
@@ -620,15 +629,16 @@ def founder():
 
 
 AWARDS = [
-    ("siegel-top-100-unternehmer-2024.png", "Top 100 Unternehmer 2024, ERFOLG Magazin", 224, 360),
-    ("siegel-top-100-coaches-berater-2024.png", "Top 100 Coaches &amp; Berater 2024, ERFOLG Magazin", 224, 360),
-    ("siegel-top-100-coaches-berater-2025.png", "Top 100 Coaches &amp; Berater 2025, ERFOLG Magazin", 224, 360),
-    ("siegel-top-experte-2026.png", "Top Experte 2026", 228, 354),
+    ("siegel-top-100-unternehmer-2024", "Top 100 Unternehmer 2024, ERFOLG Magazin", 274, 440),
+    ("siegel-top-100-coaches-berater-2024", "Top 100 Coaches &amp; Berater 2024, ERFOLG Magazin", 274, 440),
+    ("siegel-top-100-coaches-berater-2025", "Top 100 Coaches &amp; Berater 2025, ERFOLG Magazin", 273, 440),
+    ("siegel-top-experte-2026", "Top Experte 2026, ERFOLG Magazin", 253, 392),
 ]
 
-
 def awards():
-    return '<div class="awards">' + "".join(img(f, a.replace("&amp;", "&"), w, h) for f, a, w, h in AWARDS) + "</div>"
+    return '<div class="awards">' + "".join(
+        f'<img src="{IMG}{f}.png" data-full="{IMG}{f}-gross.png" alt="{a}" width="{w}" height="{h}" loading="lazy" decoding="async" title="Vergrößern">'
+        for f, a, w, h in AWARDS) + "</div>"
 
 
 FAQ = [
@@ -691,14 +701,11 @@ VIDEO_ID = "wj6RIZHIldA"   # Hanseatische Invest eG explainer film
 
 
 def grow_section():
-    facts = [("100 €", "monatlich ab"), ("500 €", "Einmalzahlung ab"), ("100 %", "digital verwaltet")]
-    fact_html = "".join(f'<li><span>{k}</span><b>{v}</b></li>' for v, k in facts)
     return f"""<section class="section section--soft" id="hansea-grow">
   <div class="wrap">
-    <div class="split">
+    <div class="split split--grow">
       <figure class="grow-card yt-figure reveal">
         {yt_embed("BD1qS53FdrE", "Mit 100 € im Monat in Immobilien investieren: So funktioniert’s", "grow-video-100-euro.jpg")}
-        <ul class="grow-facts">{fact_html}</ul>
         <figcaption><small class="yt-note">Beim Abspielen wird eine Verbindung zu YouTube hergestellt.</small></figcaption>
       </figure>
       <div class="reveal">
@@ -709,8 +716,7 @@ def grow_section():
         {ticks(["Einstieg ab 100 € monatlich, jederzeit anpassbar", "Einmalzahlungen ab 500 € möglich",
                 "Genossenschaftliches Modell mit realem Immobilienbezug", "Anteile und Dokumente im digitalen Mitgliederportal"])}
         <div class="btn-row">
-          <a class="btn btn--navy" href="{URL['grow']}" rel="noopener" target="_blank">Zu Hansea Grow</a>
-          <a class="more" href="{URL['grow']}" rel="noopener" target="_blank">www.hanseagrow.de</a>
+          <a class="btn btn--navy" href="{URL['grow']}" rel="noopener" target="_blank">Zu hanseagrow.de</a>
         </div>
         <p class="note small muted" style="margin-top:20px">Eine Beteiligung ist mit Risiken verbunden, bis hin zum Verlust des eingesetzten Kapitals.
         Maßgeblich sind allein die Beitrittsunterlagen der Hanseatischen Wohnungsgenossenschaft eG.</p>
@@ -818,6 +824,38 @@ ANLIEGEN = [
     ("zusammenarbeit", "Ich möchte mit der GIG zusammenarbeiten"),
     ("anderes", "Ich habe ein anderes Anliegen"),
 ]
+
+
+PODCAST = dict(
+    name="Cashflow statt Cappuccino",
+    show="3PiCc4jxsElBIgY1in2EC1",
+    spotify="https://open.spotify.com/show/3PiCc4jxsElBIgY1in2EC1",
+    instagram="https://www.instagram.com/cashflow_statt_cappuccino/",
+)
+
+
+def podcast():
+    p = PODCAST
+    return f"""<div class="pod reveal" id="podcast">
+      <div class="pod-player" data-spotify="{p['show']}" data-title="{p['name']} auf Spotify">
+        {img('podcast-cashflow-statt-cappuccino.jpg', 'Cover des Podcasts Cashflow statt Cappuccino', 480, 480)}
+        <button class="pod-play" type="button" aria-label="Podcast-Player von Spotify laden">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+          <span>Jetzt reinhören</span>
+        </button>
+      </div>
+      <div class="pod-copy">
+        <p class="kicker">Podcast</p>
+        <h3>{p['name']}</h3>
+        <p>Der Podcast der Gerlach Immobilien Gruppe: ehrlich, praxisnah und verständlich über Immobilien, Investments
+        und den Weg zum eigenen Vermögensaufbau. Für Einsteiger und Profis, alle zwei Wochen eine neue Folge.</p>
+        <div class="btn-row">
+          <a class="btn btn--navy" href="{p['spotify']}" rel="noopener" target="_blank">Auf Spotify hören</a>
+          <a class="more" href="{p['instagram']}" rel="noopener" target="_blank">Instagram</a>
+        </div>
+        <small class="pod-note">Der Player wird erst nach dem Klick von Spotify geladen.</small>
+      </div>
+    </div>"""
 
 
 def contact_form():
@@ -1447,12 +1485,13 @@ def insights():
 
 <section class="section" id="themen">
   <div class="wrap">
-    <div class="head"><p class="kicker">In Vorbereitung</p><h2>Reports, Blog und Videos.</h2>
-      <p class="lead">Leitfäden, Marktberichte, Fachbeiträge und Videos bauen wir hier Schritt für Schritt auf.</p></div>
-    <div class="grid-3">
-      <div class="card reveal"><h3>Reports &amp; Leitfäden</h3><p>Praxiswissen zu Kapitalanlage, Aufteilung und Sanierung zum Download.</p></div>
-      <div class="card reveal"><h3>Blog</h3><p>Beiträge zu Markt, Finanzierung und Vermögensaufbau mit Immobilien.</p></div>
-      <div class="card reveal"><h3>Videos &amp; Podcasts</h3><p>Gespräche und Erklärstücke aus der Gruppe.</p></div>
+    <div class="head"><p class="kicker">Podcast, Blog &amp; Videos</p><h2>Reports, Blog, Videos und Podcast.</h2>
+      <p class="lead">Hören, lesen, ansehen: Unser Wissen rund um Immobilien und Vermögensaufbau, in dem Format, das zu Ihnen passt.</p></div>
+    {podcast()}
+    <div class="grid-3 media-cards">
+      <a class="card reveal" href="{BLOG_URL}" rel="noopener" target="_blank"><h3>Blog</h3><p>Beiträge zu Markt, Finanzierung und Vermögensaufbau mit Immobilien.</p><span class="more">Zum Blog</span></a>
+      <a class="card reveal" href="https://www.youtube.com/@gerlachimmobiliengruppe" rel="noopener" target="_blank"><h3>Videos</h3><p>Erklärvideos und Gespräche aus der Gruppe auf unserem YouTube-Kanal.</p><span class="more">Zu YouTube</span></a>
+      <div class="card reveal"><span class="tag-soon">In Vorbereitung</span><h3>Reports &amp; Leitfäden</h3><p>Praxiswissen zu Kapitalanlage, Aufteilung und Sanierung zum Download.</p></div>
     </div>
   </div>
 </section>"""

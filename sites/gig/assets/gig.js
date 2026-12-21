@@ -194,7 +194,7 @@ document.querySelectorAll('.chooser [role="tab"]').forEach((t) => t.addEventList
 
 /* Team-Fotos vergrößern */
 (function () {
-  var imgs = document.querySelectorAll(".member .photo img");
+  var imgs = document.querySelectorAll(".member .photo img, .awards img");
   if (!imgs.length) return;
   var last;
   function close(box) {
@@ -209,7 +209,7 @@ document.querySelectorAll('.chooser [role="tab"]').forEach((t) => t.addEventList
     function open() {
       last = img;
       var card = img.closest(".member");
-      var name = card && card.querySelector("h3") ? card.querySelector("h3").textContent : "";
+      var name = card && card.querySelector("h3") ? card.querySelector("h3").textContent : img.alt;
       var role = card && card.querySelector(".body p") ? card.querySelector(".body p").textContent : "";
       var box = document.createElement("div");
       box.className = "lightbox";
@@ -218,7 +218,8 @@ document.querySelectorAll('.chooser [role="tab"]').forEach((t) => t.addEventList
       box.setAttribute("aria-label", name);
       box.innerHTML = '<button class="lightbox-close" type="button" aria-label="Schließen">×</button>' +
         '<figure><img alt=""><figcaption></figcaption></figure>';
-      box.querySelector("img").src = img.currentSrc || img.src;
+      box.querySelector("img").src = img.dataset.full || img.currentSrc || img.src;
+      if (!card) box.classList.add("lightbox--award");
       box.querySelector("img").alt = img.alt;
       box.querySelector("figcaption").innerHTML = "";
       var b = document.createElement("b"); b.textContent = name;
@@ -250,3 +251,52 @@ document.querySelectorAll(".yt[data-yt]").forEach((box) => {
     f.focus();
   });
 });
+
+// Spotify: load the player only after the visitor clicks
+document.querySelectorAll(".pod-player[data-spotify]").forEach((box) => {
+  box.querySelector(".pod-play").addEventListener("click", () => {
+    const f = document.createElement("iframe");
+    f.src = `https://open.spotify.com/embed/show/${encodeURIComponent(box.dataset.spotify)}?utm_source=generator&autoplay=1`;
+    f.title = box.dataset.title || "Spotify-Player";
+    f.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
+    f.allowFullscreen = true;
+    f.loading = "lazy";
+    box.replaceChildren(f);
+    box.classList.add("is-playing");
+  });
+});
+
+// Consent: Google Tag Manager (ID on <html data-gtm>) loads only after "Akzeptieren".
+// The choice is kept in localStorage; "Cookie-Einstellungen" reopens the banner.
+(() => {
+  const gtmId = document.documentElement.dataset.gtm;
+  const box = document.getElementById("cookie-box");
+  if (!gtmId || !box) return;
+  const KEY = "gig-consent";
+  const read = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
+  const save = (v) => { try { localStorage.setItem(KEY, v); } catch { /* private mode */ } };
+  let loaded = false;
+  const loadGtm = () => {
+    if (loaded) return;
+    loaded = true;
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+    const s = document.createElement("script");
+    s.async = true;
+    s.src = `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(gtmId)}`;
+    document.head.appendChild(s);
+  };
+  const open = () => { box.hidden = false; box.querySelector('[data-consent="granted"]')?.focus({ preventScroll: true }); };
+  box.querySelectorAll("[data-consent]").forEach((b) => b.addEventListener("click", () => {
+    const v = b.dataset.consent;
+    const was = read();
+    save(v);
+    box.hidden = true;
+    if (v === "granted") loadGtm();
+    else if (was === "granted") location.reload(); // withdraw: stop the running tags
+  }));
+  document.querySelectorAll("[data-consent-open]").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); open(); }));
+  const choice = read();
+  if (choice === "granted") loadGtm();
+  else if (choice !== "denied") box.hidden = false;
+})();

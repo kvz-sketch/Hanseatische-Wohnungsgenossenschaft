@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" data-gtm="GTM-PCP4W3S3">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -17,8 +17,8 @@
   <meta name="theme-color" content="#141a46">
   <link rel="icon" type="image/png" href="../assets/img/logo-gig-mark.png">
   <link rel="preload" href="../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/gig.css?v=85da2913">
-  <script src="../assets/gig.js?v=b07cf933" defer></script>
+  <link rel="stylesheet" href="../assets/gig.css?v=91508a78">
+  <script src="../assets/gig.js?v=9db28ec8" defer></script>
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -218,12 +218,32 @@
 
 <section class="section" id="themen">
   <div class="wrap">
-    <div class="head"><p class="kicker">In Vorbereitung</p><h2>Reports, Blog und Videos.</h2>
-      <p class="lead">Leitfäden, Marktberichte, Fachbeiträge und Videos bauen wir hier Schritt für Schritt auf.</p></div>
-    <div class="grid-3">
-      <div class="card reveal"><h3>Reports &amp; Leitfäden</h3><p>Praxiswissen zu Kapitalanlage, Aufteilung und Sanierung zum Download.</p></div>
-      <div class="card reveal"><h3>Blog</h3><p>Beiträge zu Markt, Finanzierung und Vermögensaufbau mit Immobilien.</p></div>
-      <div class="card reveal"><h3>Videos &amp; Podcasts</h3><p>Gespräche und Erklärstücke aus der Gruppe.</p></div>
+    <div class="head"><p class="kicker">Podcast, Blog &amp; Videos</p><h2>Reports, Blog, Videos und Podcast.</h2>
+      <p class="lead">Hören, lesen, ansehen: Unser Wissen rund um Immobilien und Vermögensaufbau, in dem Format, das zu Ihnen passt.</p></div>
+    <div class="pod reveal" id="podcast">
+      <div class="pod-player" data-spotify="3PiCc4jxsElBIgY1in2EC1" data-title="Cashflow statt Cappuccino auf Spotify">
+        <img src="../assets/img/podcast-cashflow-statt-cappuccino.jpg" alt="Cover des Podcasts Cashflow statt Cappuccino" width="480" height="480" loading="lazy" decoding="async">
+        <button class="pod-play" type="button" aria-label="Podcast-Player von Spotify laden">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+          <span>Jetzt reinhören</span>
+        </button>
+      </div>
+      <div class="pod-copy">
+        <p class="kicker">Podcast</p>
+        <h3>Cashflow statt Cappuccino</h3>
+        <p>Der Podcast der Gerlach Immobilien Gruppe: ehrlich, praxisnah und verständlich über Immobilien, Investments
+        und den Weg zum eigenen Vermögensaufbau. Für Einsteiger und Profis, alle zwei Wochen eine neue Folge.</p>
+        <div class="btn-row">
+          <a class="btn btn--navy" href="https://open.spotify.com/show/3PiCc4jxsElBIgY1in2EC1" rel="noopener" target="_blank">Auf Spotify hören</a>
+          <a class="more" href="https://www.instagram.com/cashflow_statt_cappuccino/" rel="noopener" target="_blank">Instagram</a>
+        </div>
+        <small class="pod-note">Der Player wird erst nach dem Klick von Spotify geladen.</small>
+      </div>
+    </div>
+    <div class="grid-3 media-cards">
+      <a class="card reveal" href="https://blog.gerlachgroup.de/%C3%B6ffentlichkeit-pr-blog" rel="noopener" target="_blank"><h3>Blog</h3><p>Beiträge zu Markt, Finanzierung und Vermögensaufbau mit Immobilien.</p><span class="more">Zum Blog</span></a>
+      <a class="card reveal" href="https://www.youtube.com/@gerlachimmobiliengruppe" rel="noopener" target="_blank"><h3>Videos</h3><p>Erklärvideos und Gespräche aus der Gruppe auf unserem YouTube-Kanal.</p><span class="more">Zu YouTube</span></a>
+      <div class="card reveal"><span class="tag-soon">In Vorbereitung</span><h3>Reports &amp; Leitfäden</h3><p>Praxiswissen zu Kapitalanlage, Aufteilung und Sanierung zum Download.</p></div>
     </div>
   </div>
 </section>
@@ -278,9 +298,17 @@
     </div>
     <div class="footer-bottom">
       <span>© Gerlach Immobilien Gruppe · Hamburg</span>
-      <span class="footer-legal"><a href="../impressum/">Impressum</a><a href="../datenschutz/">Datenschutz</a></span>
+      <span class="footer-legal"><a href="../impressum/">Impressum</a><a href="../datenschutz/">Datenschutz</a><a href="#" data-consent-open>Cookie-Einstellungen</a></span>
     </div>
   </div>
 </footer>
+<div class="cookie-box" id="cookie-box" role="dialog" aria-labelledby="cookie-title" aria-describedby="cookie-text" hidden>
+  <p class="cookie-title" id="cookie-title">Ihre Privatsphäre</p>
+  <p id="cookie-text">Mit Ihrer Einwilligung nutzen wir Google Tag Manager und Google Analytics, um zu verstehen, wie unsere Website genutzt wird. Dabei können Daten an Google, auch in die USA, übertragen werden. Ihre Wahl können Sie jederzeit unter „Cookie-Einstellungen“ im Footer ändern. Mehr in der <a href="../datenschutz/#analyse-tools-und-werbung">Datenschutzerklärung</a>.</p>
+  <div class="cookie-actions">
+    <button type="button" class="btn btn--line" data-consent="denied">Ablehnen</button>
+    <button type="button" class="btn btn--navy" data-consent="granted">Akzeptieren</button>
+  </div>
+</div>
 </body>
 </html>
