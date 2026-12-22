@@ -1038,3 +1038,27 @@ a.brand-tile .brand-tile-link--int::after { content: " →"; }
 .head--center .kicker { justify-content: center; }
 .head--center .lead { margin-left: auto; margin-right: auto; }
 #kundenstimmen h2 { hyphens: manual; -webkit-hyphens: manual; }
+
+/* Mobile fixes (Dez 2026) */
+/* The header blur makes the header the containing block of position:fixed children,
+   which squeezed the open mobile menu into the header. Drop the blur while the menu is open. */
+.site-header.menu-open { -webkit-backdrop-filter: none; backdrop-filter: none; background: #fff; }
+@media (max-width: 760px) {
+  /* Chooser: all five choices visible instead of a swipe row with cut-off labels */
+  .chooser-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: visible; gap: 6px; width: 100%; }
+  .chooser-tabs button { white-space: normal; min-height: 44px; padding: 10px 8px; text-align: center; }
+  .chooser-tabs button:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  /* Comfortable tap targets */
+  .site-footer li { padding: 0; }
+  .site-footer li a { display: block; max-width: 100%; padding: 9px 0; }
+  .footer-legal { gap: 4px 20px; }
+  .footer-legal a { display: inline-block; padding: 10px 0; }
+  .more { min-height: 44px; }
+  .crumbs a { display: inline-block; padding: 10px 0; }
+  .consent input { width: 22px; height: 22px; margin-top: 1px; }
+}
+/* Nothing below 12px */
+.footer-label { font-size: 13px; }
+@media (max-width: 380px) { .footer-label { font-size: 12px; } }
+.sp-badge span, .sp-badge small { font-size: 12px; }
+@media (max-width: 760px) { .pin-label { font-size: 12px; } }
