@@ -113,9 +113,21 @@ strong,b{font-weight:600;color:var(--ink)}
 .seals{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px 40px}
 .seals h2{font-size:clamp(26px,2.6vw,32px);max-width:360px}
 .seal-row{display:flex;gap:16px;flex-wrap:wrap}
-.seal{display:flex;align-items:center;gap:14px;padding:14px 20px 14px 14px;background:#fff;border-radius:4px;box-shadow:var(--shadow)}
-.seal img{height:72px;width:auto}
+.seal{display:flex;align-items:center;gap:14px;padding:14px 20px 14px 14px;background:#fff;border:0;border-radius:4px;box-shadow:var(--shadow);font:inherit;text-align:left;cursor:zoom-in;transition:transform .25s ease,box-shadow .25s ease}
+.seal img{height:72px;width:auto;transition:transform .25s ease}
+.seal:hover,.seal:focus-visible{transform:translateY(-4px);box-shadow:0 1px 2px rgba(20,26,70,.06),0 22px 44px -14px rgba(20,26,70,.28)}
+.seal:hover img,.seal:focus-visible img{transform:scale(1.08)}
+.seal:focus-visible{outline:2px solid var(--gold,#C6A248);outline-offset:3px}
 .seal span{font-size:12.5px;line-height:1.4;color:var(--muted);max-width:130px}
+.seal-box{border:0;padding:28px 28px 20px;border-radius:6px;background:#fff;max-width:min(92vw,460px);box-shadow:0 30px 80px -20px rgba(20,26,70,.5);text-align:center;overflow:visible}
+.seal-box::backdrop{background:rgba(20,26,70,.72)}
+.seal-box img{display:block;margin:0 auto;height:min(400px,70vh);width:auto}
+.seal-box p{margin:14px 0 0;font-size:14px;color:var(--muted)}
+.seal-box p b{display:block;color:var(--navy);font-size:16px}
+.seal-close{position:absolute;top:-14px;right:-14px;width:36px;height:36px;border-radius:50%;border:0;background:var(--navy);color:#fff;font-size:22px;line-height:1;cursor:pointer}
+.seal-box[open]{animation:sealIn .25s ease}
+@keyframes sealIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.seal,.seal img{transition:none}.seal:hover,.seal:hover img{transform:none}.seal-box[open]{animation:none}}
 .seal b{display:block;color:var(--navy);font-size:13px}
 
 /* Split with panel (Problem / Lösung) */

@@ -183,3 +183,23 @@
       .then(function () { btn.disabled = false; btn.textContent = label })
   })
 })();
+
+/* Siegel: Klick vergrößert */
+(function () {
+  var box = document.querySelector('.seal-box')
+  if (!box || typeof box.showModal !== 'function') return
+  var img = box.querySelector('img'), cap = box.querySelector('p')
+  document.querySelectorAll('.seal').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var i = b.querySelector('img')
+      img.src = i.currentSrc || i.src; img.alt = i.alt
+      cap.innerHTML = b.querySelector('span').innerHTML
+      box.showModal()
+    })
+  })
+  box.querySelector('.seal-close').addEventListener('click', function () { box.close() })
+  box.addEventListener('click', function (e) {
+    var r = box.getBoundingClientRect()
+    if (e.target === box && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) box.close()
+  })
+})();
