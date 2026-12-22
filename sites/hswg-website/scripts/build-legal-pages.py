@@ -196,7 +196,7 @@ page('datenschutz.html','Datenschutzerklärung','Rechtliches',f'''
 <p>Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). Sie können sie jederzeit mit Wirkung für die Zukunft widerrufen, über den Link <a href="#cookie-einstellungen">Cookie-Einstellungen</a> am Ende jeder Seite; die Statistik-Cookies auf Ihrem Endgerät löschen wir dann. Daten können auch an Google LLC in den USA übermittelt werden. Google LLC ist nach dem EU-US Data Privacy Framework zertifiziert, für das ein Angemessenheitsbeschluss der EU-Kommission besteht. Mit Google besteht ein Vertrag zur Auftragsverarbeitung. Weitere Informationen: <a href="https://policies.google.com/privacy?hl=de" target="_blank" rel="noopener">policies.google.com/privacy</a>.</p>
 
 <h2 id="schriften">10. Schriftarten</h2>
-<p>Die auf dieser Website verwendeten Schriftarten (Cormorant Garamond und Inter) werden von unserem eigenen Server geladen. Eine Verbindung zu Servern von Google oder anderen Schriftanbietern findet nicht statt.</p>
+<p>Die auf dieser Website verwendete Schriftart (Inter) wird von unserem eigenen Server geladen. Eine Verbindung zu Servern von Google oder anderen Schriftanbietern findet nicht statt.</p>
 
 <h2 id="cookies">11. Cookies</h2>
 <p>Ohne Ihre Einwilligung setzt diese Website nur das Cookie <em>hswg_consent</em>, in dem Ihre Wahl im Cookie-Hinweis gespeichert wird. Weitere Cookies oder vergleichbare Technologien werden nur gespeichert, wenn Sie dem Google Tag Manager zustimmen (Abschnitt 9) oder ein YouTube-Video bzw. den Podcast-Player starten (Abschnitte 7 und 8). Einzelheiten finden Sie in unserer <a href="cookie-richtlinie.html">Cookie-Richtlinie</a>.</p>

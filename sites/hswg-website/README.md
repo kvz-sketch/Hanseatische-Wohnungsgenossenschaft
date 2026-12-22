@@ -1,10 +1,14 @@
 # Hanseatische Wohnungsgenossenschaft eG: Startseite
 
-Landing page in navy and gold with German copy. It is styled like hanseainvest.de:
+Landing page in navy and gold with German copy. It is styled like gerlachgroup.de (GIG):
+- Inter throughout, bold tightly set headlines, small gold labels above headings;
 - sticky header that slides away while scrolling down;
-- hero photo with a navy headline box;
-- grey, white and cream bands with white tiles;
-- a timeline with gold dots;
+- full-width hero photo under a navy gradient: white headline with a gold second line,
+  buttons and three key figures;
+- video band (video on light grey, text on navy);
+- navy and light-grey bands set 20px in from the page edge, with rounded corners;
+- ERFOLG seals that lift on hover and open enlarged on click;
+- a timeline with navy number dots;
 - testimonial cards (white, gold, navy);
 - FAQ tiles;
 - navy footer with legal links.
@@ -19,7 +23,7 @@ assets/site.js           header, menu, motion, video/podcast click-to-load, FAQ,
 assets/consent.js        cookie banner + Google Tag Manager (only after consent), also used by the legal pages
 assets/legal.css         styles of the legal pages
 assets/img/              photos and graphics
-assets/fonts/            self-hosted Cormorant Garamond and Inter (woff2)
+assets/fonts/            self-hosted Inter (woff2)
 ```
 
 Serve the folder with any static server, e.g. `npx serve sites/hswg-website`.
