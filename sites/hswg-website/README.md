@@ -61,6 +61,13 @@ in the cookie banner.
   container gets advertising tags (Google Ads, Meta), the banner, the consent
   update and both legal texts need a marketing category first.
 
+## Browser cache
+
+After changing CSS or JS, run `python3 scripts/stamp-assets.py`. It adds `?v=<hash>` to
+the stylesheet and script links of every page, so browsers load the new file at once.
+Run it after `build-legal-pages.py` too, which writes the links without a version.
+`.htaccess` tells browsers to re-check the HTML pages on every visit.
+
 ## Legal pages
 
 `impressum.html`, `datenschutz.html` and `cookie-richtlinie.html` are generated

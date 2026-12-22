@@ -19,8 +19,8 @@ def js(path):
 
 t = open('index.html', encoding='utf-8').read()
 t = re.sub(r'<link rel="preload"[^>]*>\n?', '', t)
-t = re.sub(r'<link rel="stylesheet" href="(assets/[^"]+\.css)">', lambda m: '<style>\n%s\n</style>' % css(m.group(1)), t)
-t = re.sub(r'<script src="(assets/[^"]+\.js)"( defer)?></script>',
+t = re.sub(r'<link rel="stylesheet" href="(assets/[^"?]+\.css)(?:\?v=[0-9a-f]+)?">', lambda m: '<style>\n%s\n</style>' % css(m.group(1)), t)
+t = re.sub(r'<script src="(assets/[^"?]+\.js)(?:\?v=[0-9a-f]+)?"( defer)?></script>',
            lambda m: '<script>\n%s\n</script>' % (js(m.group(1)) if not m.group(2) else
                      "document.addEventListener('DOMContentLoaded',function(){\n%s\n});" % js(m.group(1))), t)
 t = re.sub(r'assets/[A-Za-z0-9_./-]+\.(?:png|jpg|svg|woff2)', lambda m: data_uri(m.group(0)), t)

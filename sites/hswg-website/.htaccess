@@ -1,0 +1,6 @@
+# HTML immer neu prüfen lassen; CSS/JS tragen ?v=<hash> im Link (scripts/stamp-assets.py).
+<IfModule mod_headers.c>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
