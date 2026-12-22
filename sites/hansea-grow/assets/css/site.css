@@ -824,3 +824,51 @@ strong { font-weight: 650; }
 .pm__list li { color: var(--navy); font-weight: 500; }
 .pm__list svg { background: var(--navy); color: var(--gold); }
 .pm__glow { background: radial-gradient(circle, rgba(169,164,220,.55), transparent 65%); }
+
+/* ---- mobile hardening ---- */
+/* long German words wrap instead of pushing the page wider */
+h1, h2, h3, h4, dt, dd, .eyebrow { overflow-wrap: break-word; }
+@media (max-width: 380px) {
+  h1, h2, h3, h4, dd { hyphens: auto; -webkit-hyphens: auto; }
+}
+.gig__stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 380px) {
+  .gig__stats div { padding: 12px; }
+  .gig__stats dt { font-size: 1.35rem; }
+}
+/* decorative glows/shapes can never cause sideways scrolling */
+html, body { overflow-x: clip; }
+/* comfortable tap targets (min. 44px) */
+.social { gap: 4px; }
+.social a { width: 44px; height: 44px; padding: 9px; box-sizing: border-box; margin-left: -9px; }
+.social a + a { margin-left: 0; }
+.vid__alt { padding: 10px 0; margin-top: 6px; }
+.check input { width: 22px; height: 22px; margin-top: 0; }
+.calc__slider { height: 40px; }
+.calc__yearbtns span { min-height: 46px; }
+@media (max-width: 420px) {
+  .calc__yearbtns { gap: 6px; }
+  .calc__inputs, .calc__card { padding: 22px 18px; }
+}
+/* comparison table: equal columns that can shrink, text wraps instead of clipping */
+@media (max-width: 820px) {
+  .cmp__row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .cmp__row > span { overflow-wrap: break-word; }
+}
+@media (max-width: 380px) {
+  .cmp__row > span { padding-left: 14px; padding-right: 14px; hyphens: auto; -webkit-hyphens: auto; }
+  .cmp__us { gap: 6px; }
+  .cmp__us svg { width: 15px; height: 15px; }
+}
+/* survey: radio circle never squashed by long labels */
+.poll__radio { flex: none; }
+.poll__opt i { flex: none; }
+/* stats: numbers stay on one line */
+.gig__stats dt { white-space: nowrap; font-size: clamp(1.25rem, 5.4vw, 1.6rem); }
+.gig__stats dd { hyphens: auto; -webkit-hyphens: auto; }
+a[href^="tel:"] { white-space: nowrap; }
+/* endcard: on phones the 2-line quote sits cleanly under the photo instead of straddling its edge */
+@media (max-width: 820px) {
+  .endcard__inner { margin-top: 28px; }
+  .endcard__quote { line-height: 1.55; }
+}
