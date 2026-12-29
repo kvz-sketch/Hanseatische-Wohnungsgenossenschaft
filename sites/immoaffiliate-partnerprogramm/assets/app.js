@@ -158,3 +158,16 @@ form.addEventListener('submit', async (e) => {
     knopf.textContent = text
   }
 })
+
+// Vorschaubilder der Kampagnen vergrößern
+const box = $('lightbox')
+for (const b of document.querySelectorAll('.zoom')) {
+  b.addEventListener('click', () => {
+    const quelle = b.querySelector('img')
+    const ziel = box.querySelector('img')
+    ziel.src = quelle.src
+    ziel.alt = quelle.alt
+    box.showModal()
+  })
+}
+box.addEventListener('click', (e) => e.target === box && box.close())

@@ -43,6 +43,17 @@ getrennt von immoaffiliate.de (netcup). DNS liegt bei netcup: A-Record
    Werbe-E-Mails erst nach bestätigtem Double-Opt-in versenden.
 2. **Partnerbedingungen** veröffentlichen und verlinken (`partnerbedingungenUrl`).
 3. **Partner-Login** (`partnerLoginUrl`): solange leer, fehlt der Menüpunkt.
-4. **Kennzahlen** und die Listen „Das bekommst du“ / „Das bauen wir gerade auf“
-   intern bestätigen.
+4. **Kennzahlen** intern bestätigen, ebenso die Statusangaben „Verfügbar“ /
+   „Geplant“ auf den Kampagnenkarten und im Abschnitt „Dein Marketing Hub“.
 5. **Datenschutzerklärung** um diese Seite und das HubSpot-Formular ergänzen.
+6. **Provisionsregeln**: Auszahlungszeitpunkt, Tracking-Dauer und Umgang mit
+   bestehenden Kundenkontakten verweisen auf die Partnervereinbarung. Der
+   AGB-Entwurf vom 01.04.2026 nennt andere Sätze als die Seite (3 %).
+   Konkrete Regeln erst nach Bestätigung eintragen.
+7. **Hansea Invest**: Vergütung bestätigen, erst dann Beispielrechnungen
+   zeigen und die Invest-Kampagnen auf „Verfügbar“ setzen.
+
+Kampagnenvorschauen in `assets/img/kampagnen/` stammen aus den eigenen
+Werbemitteln (Meta-Anzeigen, Canva, Drive, Landingpages; Stand 12/2026).
+Bei Änderungen an CSS oder JS die Versionsnummer `?v=` in den HTML-Dateien
+hochzählen.
