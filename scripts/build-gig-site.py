@@ -1404,42 +1404,490 @@ def geschaeftsbereiche():
          "und Verwaltung: die Geschäftsbereiche und Marken der Gerlach Immobilien Gruppe.", body, jsonld=[ORG_LD])
 
 
-def projekte():
-    body = f"""{page_hero("Projekte", "Wir sprechen nicht nur über Immobilien. Wir entwickeln sie.", "Ausgewählte Projekte aus Hamburg und Schleswig-Holstein: angekauft, modernisiert, aufgeteilt und vermarktet.", "projekt-borgfelde.jpg")}
+# ------------------------------------------------------------------ Projektseite
+# Projektportfolio. Neue Projekte: einen Eintrag ergänzen, die Karten, Filter, das Dropdown im
+# Anfrageformular und die strukturierten Daten entstehen daraus. Status:
+#   entwicklung | vermarktung | abgeschlossen | referenz (Modernisierungsreferenz)
+# Projekte mit Bild erscheinen als Karte, Projekte ohne Bild in der kompakten Referenzliste.
+# Offene Prüfpunkte stehen in docs/gig-projektseite.md.
 
-<section class="section" style="padding-bottom:48px">
-  <div class="wrap">
-    <div class="head" style="margin-bottom:0">
-      <p class="kicker">Ausgewählte Projekte</p>
-      <h2>Vom Ankauf bis zur letzten verkauften Wohnung</h2>
-      <p class="lead">Zwei Projekte der Gerlach Immobilien Gruppe, mit allen Zahlen.</p>
-    </div>
-  </div>
-</section>
-<section class="pf-list">
-  {project_feature('borgfelde')}
-  {project_feature('pinneberg', flip=True)}
-</section>
+STATUS = {
+    "entwicklung": ("In Entwicklung", "Projektinformationen anfordern"),
+    "vermarktung": ("In Vermarktung", "Verfügbare Wohnungen anfragen"),
+    "abgeschlossen": ("Abgeschlossen", "Projektdetails ansehen"),
+    "referenz": ("Modernisierungsreferenz", "Projekt entdecken"),
+}
+CURRENT = ("entwicklung", "vermarktung")
 
-<section class="section section--grey">
-  <div class="wrap">
-    <div class="head"><p class="kicker">Weitere Projekte</p><h2>Aus unserem Portfolio</h2></div>
-    <div class="projects">
-      {project_card('kiel', link=False)}
-      <article class="project reveal" id="eilbek">
-        <div class="project-img">{img('projekt-eilbek-vorher-nachher.jpg', 'Bestandsgebäude in Hamburg-Eilbek vor und nach der Modernisierung', 1600, 900)}<span class="badge">Vorher / Nachher</span></div>
-        <div class="project-body">
-          <h3>Hamburg-Eilbek</h3>
-          <p class="muted">Modernisierung eines Bestandsgebäudes: So verändert eine Sanierung Fassade und Wirkung eines Hauses.</p>
+PORTFOLIO = [
+    # --- aktuell
+    dict(slug="pinneberg-im-bans", name="Pinneberg – Im Bans", place="Im Bans 20A–B, Pinneberg",
+         status="vermarktung", kind="Bestandsentwicklung und Einzelvermarktung",
+         img=("projekt-pinneberg-aussen.jpg", "Mehrfamilienhaus Im Bans 20A–B in Pinneberg", 1245, 792),
+         desc="Mehrfamilienhaus im Hamburger Umland: modernisiert, in Wohnungseigentum aufgeteilt und "
+              "einzeln an Selbstnutzer und Kapitalanleger vermarktet.",
+         kv=[("Wohneinheiten", "18"), ("Projektart", "Aufteilung")], case="pinneberg"),
+    dict(slug="norderstedt-langer-kamp", name="Norderstedt – Langer Kamp", place="Langer Kamp 49, Norderstedt",
+         status="vermarktung", kind="Kapitalanlagewohnungen",
+         img=("projekt-norderstedt-langer-kamp.jpg", "Mehrfamilienhaus Langer Kamp 49 in Norderstedt", 1000, 524),
+         desc="Gepflegtes Mehrfamilienhaus von 1997 direkt an der Hamburger Stadtgrenze, mit Wohnungen von 56 bis "
+              "115 m², 18 Garagen und möbliertem Vermietungskonzept.",
+         kv=[("Baujahr", "1997"), ("Wohnfläche", "ca. 1.722 m²")]),
+    dict(slug="duesseldorf-oberbilker-allee", name="Düsseldorf – Oberbilker Allee", place="Oberbilker Allee 113, Düsseldorf",
+         status="vermarktung", kind="Kapitalanlagewohnungen",
+         img=("projekt-duesseldorf-oberbilker-allee.jpg", "Gründerzeithaus Oberbilker Allee 113 in Düsseldorf-Oberbilk", 900, 1140),
+         desc="Gründerzeithaus von 1908 in Düsseldorf-Oberbilk, laufend modernisiert, mit Wohnungen von 41 bis "
+              "151 m² und möbliertem Vermietungskonzept.",
+         kv=[("Wohneinheiten", "9"), ("Baujahr", "1908")]),
+    dict(slug="eckernfoerde-diestelkamp-23", name="Eckernförde – Diestelkamp 23–33", place="Diestelkamp 23–33, Eckernförde",
+         status="vermarktung", kind="Einzelvermarktung", desc="6 Hauseingänge, 36 Wohnungen"),
+    # --- abgeschlossen und Referenzen
+    dict(slug="hamburg-borgfelde", name="Hamburg-Borgfelde – Borgfelder Straße", place="Borgfelder Straße 52, Hamburg-Borgfelde",
+         status="abgeschlossen", kind="Sanierung, Aufteilung und Einzelvermarktung",
+         img=("projekt-borgfelde.jpg", "Sanierter Altbau an der Borgfelder Straße in Hamburg-Borgfelde", 1200, 754),
+         desc="Mehrfamilienhaus von 1955: saniert, in 20 Eigentumswohnungen aufgeteilt, vermietet und vollständig verkauft.",
+         kv=[("Wohneinheiten", "20"), ("Verkauft", "20 von 20")], case="borgfelde"),
+    dict(slug="kiel-muehlenweg", name="Kiel – Mühlenweg", place="Mühlenweg 176, Kiel",
+         status="abgeschlossen", kind="Mehrfamilienhaus mit Garagen", year="Oktober 2025",
+         img=("projekt-kiel.jpg", "Mehrfamilienhaus am Mühlenweg in Kiel", 1240, 471),
+         desc="Mehrfamilienhaus von 1930 mit 21 Wohnungen und 6 Garagen. Der Verkauf ist abgeschlossen.",
+         kv=[("Wohneinheiten", "21"), ("Garagen", "6")],
+         more=[("Baujahr", "1930"), ("Verkauf abgeschlossen", "Oktober 2025")]),
+    dict(slug="oldenburg-cloppenburger-strasse", name="Oldenburg – Cloppenburger Straße", place="Cloppenburger Straße 155a+b, Oldenburg",
+         status="abgeschlossen", kind="Aufgeteiltes Mehrfamilienhaus",
+         img=("projekt-oldenburg.jpg", "Modernisierte Dachgeschosswohnung im Projekt Cloppenburger Straße, Oldenburg", 1200, 675),
+         desc="Aufgeteiltes Mehrfamilienhaus von 2006 in Oldenburg, Wohnungen hochwertig aufbereitet und einzeln verkauft.",
+         kv=[("Baujahr", "2006"), ("Status", "Verkauft")],
+         more=[("Verkauf abgeschlossen", "August 2025")]),
+    dict(slug="hamburg-eilbek-modernisierung", name="Hamburg-Eilbek", place="Hamburg-Eilbek",
+         status="referenz", kind="Modernisierung einer Bestandsimmobilie",
+         img=("projekt-eilbek-vorher-nachher.jpg", "Küche einer Wohnung in Hamburg-Eilbek vor und nach der Modernisierung", 1600, 900),
+         desc="Vorher-Nachher-Dokumentation: So verändert eine durchdachte Modernisierung Ausstattung und Wirkung einer Wohnung.",
+         kv=[("Projektart", "Modernisierung"), ("Dokumentation", "Vorher / Nachher")],
+         more=[("Leistung", "Planung, Handwerkersteuerung und Bauleitung durch die Gruppe")]),
+    dict(slug="eckernfoerde-diestelkamp-43", name="Eckernförde – Diestelkamp 43–45", place="Diestelkamp 43–45, Eckernförde",
+         status="abgeschlossen", desc="Mehrfamilienhaus, 16 Wohnungen, Verkauf als Kapitalanlage", year="April 2026"),
+    dict(slug="hamburg-eppendorfer-weg", name="Hamburg – Eppendorfer Weg 155", place="Eppendorfer Weg 155, Hamburg",
+         status="abgeschlossen", desc="7 von 10 Einheiten erworben, Baujahr 1958", year="April 2026"),
+    dict(slug="kiel-tiefe-allee", name="Kiel – Tiefe Allee 23", place="Tiefe Allee 23, Kiel",
+         status="abgeschlossen", desc="Mehrfamilienhaus, 9 Einheiten, Baujahr 1900", year="März 2026"),
+    dict(slug="kiel-rendsburger-landstrasse", name="Kiel – Rendsburger Landstraße 47", place="Rendsburger Landstraße 47, Kiel",
+         status="abgeschlossen", desc="Mehrfamilienhaus, 10 Wohnungen, Baujahr 1906", year="Februar 2026"),
+    dict(slug="hamburg-seehofallee", name="Hamburg – Seehofallee 19", place="Seehofallee 19, Hamburg",
+         status="abgeschlossen", desc="Mehrfamilienhaus, 8 Wohnungen, Baujahr 1982", year="Januar 2026"),
+    dict(slug="kiel-eichhofstrasse", name="Kiel – Eichhofstraße 10", place="Eichhofstraße 10, Kiel",
+         status="abgeschlossen", desc="8 Einheiten von 1904 und 4 Neubauten im Hinterhof", year="Oktober 2025"),
+    dict(slug="hamburg-marienthaler-strasse", name="Hamburg – Marienthaler Straße 91", place="Marienthaler Straße 91, Hamburg",
+         status="abgeschlossen", desc="Mehrfamilienhaus, 8 Wohnungen, Baujahr 1956, Dachausbau und Balkone", year="August 2025"),
+    dict(slug="cuxhaven-schillerstrasse", name="Cuxhaven – Schillerstraße 32", place="Schillerstraße 32, Cuxhaven",
+         status="abgeschlossen", desc="Wohn- und Geschäftshaus, Baujahr 1933", year="Juli 2025"),
+    dict(slug="lauenburg-muehlenberg", name="Lauenburg – Mühlenberg 10", place="Mühlenberg 10, 10a, Lauenburg",
+         status="abgeschlossen", desc="Mehrfamilienhaus, 9 Wohnungen mit Elbblick", year="Februar 2025"),
+    dict(slug="toenning-deichgrafenstrasse", name="Tönning – Deichgrafenstraße", place="Deichgrafenstraße 51+52, Tönning",
+         status="abgeschlossen", desc="9 Ferienwohnungen, renoviert und einzeln verkauft", year="Februar 2025"),
+]
+
+# Ausführliche Fallstudien. Leere Abschnitte erscheinen nur in der Vorschau als Platzhalter.
+CASES = [
+    dict(key="borgfelde", slug="hamburg-borgfelde", kicker="Fallstudie · Abgeschlossen",
+         title="Hamburg-Borgfelde: alle 20 Wohnungen verkauft",
+         overview=[("Adresse", "Borgfelder Straße 52, Hamburg"), ("Gebäude", "Mehrfamilienhaus, Baujahr 1955"),
+                   ("Wohneinheiten", "20"), ("Status", "Abgeschlossen, alle Wohnungen verkauft")],
+         sections=[
+             ("Ausgangssituation", ""),
+             ("Ankaufsstrategie", ""),
+             ("Durchgeführte Maßnahmen", "Sanierung des Gebäudes, Aufteilung in 20 Wohnungseigentumseinheiten und Vermietung der Wohnungen."),
+             ("Modernisierung und Wertsteigerung", ""),
+             ("Vermarktungsstrategie", "Einzelverkauf der aufgeteilten, vermieteten Wohnungen an Kapitalanleger und Selbstnutzer."),
+             ("Projektergebnis", "Alle 20 Wohnungen wurden innerhalb von 7 Monaten verkauft. Der erzielte Verkaufserlös lag 38 % über der Gesamtinvestition."),
+         ],
+         bars=[("Gesamtinvestition", 4.75, "4,75 Mio. €"), ("Verkaufserlös", 6.55, "6,55 Mio. €")],
+         tiles=[("+38 %", "Verkaufserlös über der Gesamtinvestition"), ("20 / 20", "Wohnungen verkauft"), ("7 Monate", "Vertriebszeit")],
+         result_kind="ergebnis",
+         gallery=[("projekt-borgfelde.jpg", "Straßenansicht des sanierten Hauses an der Borgfelder Straße", 1200, 754),
+                  ("projekt-borgfelde-hof.jpg", "Hofseite mit Balkonen, Borgfelder Straße", 1226, 770),
+                  ("projekt-borgfelde-fassade.jpg", "Fassade nach der Sanierung, Borgfelder Straße", 800, 600)],
+         before_after=None),
+    dict(key="pinneberg", slug="pinneberg-im-bans", kicker="Fallstudie · In Vermarktung",
+         title="Pinneberg: Bestandsentwicklung und Einzelvermarktung",
+         overview=[("Adresse", "Im Bans 20A–B, Pinneberg"), ("Gebäude", "Mehrfamilienhaus"),
+                   ("Wohneinheiten", "18"), ("Status", "In Vermarktung")],
+         sections=[
+             ("Ausgangssituation", ""),
+             ("Ankaufsstrategie", ""),
+             ("Durchgeführte Maßnahmen", "Modernisierung des Bestandsobjekts und Aufteilung in Wohnungseigentum."),
+             ("Modernisierung und Wertsteigerung", ""),
+             ("Vermarktungsstrategie", "Einzelvermarktung der 18 Wohnungen an Selbstnutzer und Kapitalanleger."),
+             ("Projektergebnis", "Die Vermarktung läuft. Der kalkulierte Verkaufserlös liegt 27 % über der Gesamtinvestition; das tatsächliche Ergebnis steht erst nach Abschluss fest."),
+         ],
+         bars=[("Gesamtinvestition", 3.3, "3,3 Mio. €"), ("Kalkulierter Verkaufserlös", 4.2, "4,2 Mio. €")],
+         tiles=[("+27 %", "kalkulierter Verkaufserlös über der Gesamtinvestition"), ("18", "Wohneinheiten"), ("läuft", "Vermarktung")],
+         result_kind="prognose",
+         gallery=[("projekt-pinneberg-aussen.jpg", "Außenansicht des Mehrfamilienhauses Im Bans, Pinneberg", 1245, 792),
+                  ("projekt-pinneberg.jpg", "Mehrfamilienhaus in Pinneberg", 1200, 763)],
+         before_after=None),
+]
+
+INTEREST = [
+    ("invest", "Beteiligung an der Hanseatischen Invest eG"),
+    ("wohnung", "Kauf einer Wohnung als Kapitalanlage"),
+    ("projekt", "Informationen zu einem bestimmten Immobilienprojekt"),
+    ("kooperation", "Geschäftliche Kooperation"),
+]
+Q_INVEST = ("betrag", "Welchen Investitionsbetrag planen Sie?",
+            ["10.000 € bis unter 25.000 €", "25.000 € bis unter 50.000 €", "50.000 € bis 100.000 €", "Über 100.000 €", "Noch unentschlossen"])
+Q_EQUITY = ("eigenkapital", "Wie viel Eigenkapital steht Ihnen aktuell zur Verfügung?",
+            ["Unter 10.000 €", "10.000 € bis unter 25.000 €", "Ab 25.000 €", "Noch unentschlossen"])
+Q_INCOME = ("einkommen", "Wie hoch ist Ihr monatliches Nettoeinkommen?",
+            ["Unter 3.000 €", "3.000 € bis unter 4.000 €", "4.000 € bis unter 5.000 €", "Ab 5.000 €"])
+Q_REACH = ("erreichbarkeit", "Wann können wir Sie am besten erreichen?", ["Vormittags", "Nachmittags", "Abends", "Flexibel"])
+
+
+def todo(text):
+    """Platzhalter für fehlende Projektdaten: nur in der Vorschau sichtbar."""
+    return f'<p class="todo">Wird ergänzt: {text}</p>' if PREVIEW else ""
+
+
+def p_cta(p):
+    label = STATUS[p["status"]][1]
+    s = p["slug"]
+    if p["status"] in CURRENT:
+        return (f'<a class="btn btn--navy pc-cta" href="#anfrage" data-interest="projekt" data-project="{s}" '
+                f'data-track="project_card_click">{label}</a>')
+    if p.get("case"):
+        return f'<a class="more pc-cta" href="#{p["case"]}" data-track="project_card_click" data-project="{s}">{label}</a>'
+    rows = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in p.get("more", []))
+    return (f'<details class="pc-more" data-project="{s}"><summary>{label}</summary>'
+            f'<dl class="pc-facts">{rows}</dl></details>')
+
+
+def p_card(p):
+    f, alt, w, h = p["img"]
+    label = STATUS[p["status"]][0]
+    kv = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in p.get("kv", []))
+    return f"""<article class="pc reveal" id="projekt-{p['slug']}" data-status="{p['status']}">
+        <div class="pc-img">{img(f, alt, w, h)}<span class="pc-badge pc-badge--{p['status']}">{label}</span></div>
+        <div class="pc-body">
+          <p class="pc-place">{p['place']}</p>
+          <h3>{p['name']}</h3>
+          <p class="pc-kind">{p['kind']}</p>
+          <p class="pc-desc">{p['desc']}</p>
+          <dl class="pc-kv">{kv}</dl>
+          {p_cta(p)}
         </div>
+      </article>"""
+
+
+def p_ref(p):
+    label = STATUS[p["status"]][0]
+    when = f" · {p['year']}" if p.get("year") else ""
+    if p["status"] in CURRENT:
+        act = (f'<a class="more" href="#anfrage" data-interest="projekt" data-project="{p["slug"]}" '
+               f'data-track="project_card_click">{STATUS[p["status"]][1]}</a>')
+    else:
+        act = ""
+    return f"""<li class="ref reveal" id="projekt-{p['slug']}" data-status="{p['status']}">
+          <span class="ref-status ref-status--{p['status']}">{label}{when}</span>
+          <h3>{p['name']}</h3>
+          <p>{p['desc']}</p>{act}
+        </li>"""
+
+
+def p_group(statuses, empty):
+    items = [p for p in PORTFOLIO if p["status"] in statuses]
+    cards = "\n      ".join(p_card(p) for p in items if p.get("img"))
+    refs = "\n        ".join(p_ref(p) for p in items if not p.get("img"))
+    extra = ""
+    if "entwicklung" in statuses:
+        # Platz für Projekte in Entwicklung: keine erfundenen Projekte, sondern eine Vormerk-Karte.
+        extra = """<article class="pc pc--soon reveal" data-status="entwicklung">
+        <div class="pc-body">
+          <span class="pc-badge pc-badge--entwicklung pc-badge--inline">In Entwicklung</span>
+          <h3>Neue Projekte in Vorbereitung</h3>
+          <p class="pc-desc">Die Gruppe prüft und entwickelt laufend weitere Wohnimmobilien in Norddeutschland und NRW. Lassen Sie sich vormerken, dann informieren wir Sie, sobald neue Projekte in die Vermarktung gehen.</p>
+          <a class="btn btn--line pc-cta" href="#anfrage" data-interest="projekt" data-project="neue-projekte" data-track="project_card_click">Projektinformationen anfordern</a>
+        </div>
+      </article>"""
+    ref_block = (f'\n    <h3 class="refs-title">Weitere Projekte</h3>\n    <ul class="refs">\n        {refs}\n    </ul>' if refs else "")
+    return f"""<div class="pc-grid" data-group>
+      {cards}
+      {extra}
+    </div>{ref_block}
+    <p class="pc-empty" hidden>{empty}</p>"""
+
+
+def filters():
+    opts = [("alle", "Alle Projekte"), ("aktuell", "Aktuelle Projekte"), ("entwicklung", "In Entwicklung"),
+            ("vermarktung", "In Vermarktung"), ("abgeschlossen", "Abgeschlossene Projekte")]
+    btns = "".join(f'<button type="button" data-filter="{v}" aria-pressed="{str(i == 0).lower()}">{t}</button>'
+                   for i, (v, t) in enumerate(opts))
+    return f'<div class="pfilter" role="group" aria-label="Projekte filtern">{btns}</div>'
+
+
+def case_study(c):
+    over = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in c["overview"])
+    secs = ""
+    for title, text in c["sections"]:
+        if text:
+            secs += f'<div class="cs-step"><h4>{title}</h4><p>{text}</p></div>'
+        elif PREVIEW:
+            secs += f'<div class="cs-step cs-step--todo"><h4>{title}</h4>{todo("Angaben aus den Projektunterlagen")}</div>'
+    top = max(v for _, v, _ in c["bars"])
+    bars = "".join(
+        f'<div class="cs-bar"><span>{k}</span><div class="cs-bar-track"><i style="width:{v / top * 100:.0f}%"></i></div><b>{shown}</b></div>'
+        for k, v, shown in c["bars"])
+    tiles = "".join(f'<div class="cs-tile"><b>{v}</b><span>{k}</span></div>' for v, k in c["tiles"])
+    kind = ("Tatsächlich erzielt", "cs-tag--ok") if c["result_kind"] == "ergebnis" else ("Prognose", "cs-tag--plan")
+    gallery = "".join(f'<figure class="cs-shot">{img(f, a, w, h)}</figure>' for f, a, w, h in c["gallery"])
+    ba = ""
+    if c["before_after"]:
+        f, a, w, h = c["before_after"]
+        ba = f'<h4 class="cs-sub">Vorher / Nachher</h4><div class="cs-ba">{img(f, a, w, h)}</div>'
+    elif PREVIEW:
+        ba = f'<h4 class="cs-sub">Vorher / Nachher</h4>{todo("Vorher-Nachher-Aufnahmen, sofern vorhanden")}'
+    return f"""<article class="cs reveal" id="{c['key']}" data-case="{c['slug']}">
+    <div class="cs-head">
+      <p class="kicker">{c['kicker']}</p>
+      <h3 class="cs-title">{c['title']}</h3>
+    </div>
+    <div class="cs-grid">
+      <div class="cs-main">
+        <h4 class="cs-sub">Projektübersicht</h4>
+        <dl class="cs-over">{over}</dl>
+        <div class="cs-steps">{secs}</div>
+      </div>
+      <aside class="cs-figs" aria-label="Kennzahlen {c['title']}">
+        <div class="cs-figs-head"><h4>Relevante Kennzahlen</h4><span class="cs-tag {kind[1]}">{kind[0]}</span></div>
+        <div class="cs-tiles">{tiles}</div>
+        <div class="cs-bars">{bars}</div>
+        <p class="cs-note">Projektbezogene Werte des Gesamtprojekts. Sie sind keine Rendite für Anleger. Vergangene Projektergebnisse sind kein verlässlicher Indikator für zukünftige Ergebnisse.</p>
+      </aside>
+    </div>
+    <h4 class="cs-sub">Bildergalerie</h4>
+    <div class="cs-gallery">{gallery}</div>
+    {ba}
+  </article>"""
+
+
+def invest_band():
+    invest = ["Beteiligung ab 10.000 €", "7 % p. a. vorgesehene Verzinsung*", "Vorgesehene quartalsweise Zinsauszahlung",
+              "Mindestlaufzeit von 12 Monaten", "Kein eigener Immobilienkauf", "Kein persönlicher Vermieteraufwand"]
+    hswg = ["Vermietete Eigentumswohnungen", "10 Jahre Mietausfallgarantie gemäß den vertraglichen Bedingungen",
+            "Renovierungsversprechen", "Unterstützung bei der Finanzierung", "Vermietung und Verwaltung", "Keine Maklerprovision"]
+    return f"""<section class="section section--navy inv" id="investieren">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="kicker">Investmentmöglichkeiten</p>
+      <h2>Sie möchten selbst in Immobilien investieren?</h2>
+      <p class="lead">Nutzen Sie die Immobilienexpertise der Gerlach Immobilien Gruppe für Ihren persönlichen Vermögensaufbau. Entdecken Sie zwei unterschiedliche Wege, in Wohnimmobilien zu investieren.</p>
+    </div>
+    <div class="inv-grid">
+      <article class="inv-card reveal">
+        <img class="inv-logo" src="{IMG}tu-invest.png" alt="Logo der Hanseatischen Invest eG" width="438" height="282" loading="lazy">
+        <p class="inv-label">Hanseatische Invest eG</p>
+        <h3>In Immobilien investieren, ohne selbst zu kaufen.</h3>
+        <p>Beteiligen Sie sich an einer Genossenschaft, die Kapital in reale Wohnimmobilienprojekte investiert. Profitieren Sie von der operativen Immobilienexpertise der Gerlach Immobilien Gruppe, ohne selbst eine Immobilie erwerben oder verwalten zu müssen.</p>
+        {ticks(invest)}
+        <div class="inv-actions">
+          <a class="btn btn--navy" href="#anfrage" data-interest="invest" data-track="investment_cta_click">Informationen zur Beteiligung anfordern</a>
+          <a class="more" href="{URL['invest']}" rel="noopener" target="_blank">Mehr über Hansea Invest erfahren</a>
+        </div>
+        <p class="inv-risk">*Die vorgesehene Verzinsung ist nicht garantiert. Es handelt sich um eine unternehmerische Beteiligung mit Totalverlustrisiko. Anleger beteiligen sich an der Genossenschaft und nicht unmittelbar an einzelnen Immobilienprojekten. Maßgeblich sind die jeweils aktuellen Konditionen und Risikohinweise auf <a href="{URL['invest']}" rel="noopener" target="_blank">hanseainvest.de</a>.</p>
+      </article>
+      <article class="inv-card reveal">
+        <img class="inv-logo" src="{IMG}tu-hswg.png" alt="Logo der Hanseatischen Wohnungsgenossenschaft eG" width="600" height="257" loading="lazy">
+        <p class="inv-label">Hanseatische Wohnungsgenossenschaft eG</p>
+        <h3>Ihre eigene Immobilie als Kapitalanlage.</h3>
+        <p>Erwerben Sie eine vermietete Eigentumswohnung als Kapitalanlage. Mit unserem Full-Service-Konzept begleiten wir Sie von der Auswahl der passenden Immobilie über die Finanzierung bis hin zur Vermietung und Verwaltung.</p>
+        {ticks(hswg)}
+        <div class="inv-actions">
+          <a class="btn btn--navy" href="#anfrage" data-interest="wohnung" data-track="investment_cta_click">Verfügbare Kapitalanlagewohnungen anfragen</a>
+          <a class="more" href="{URL['hswg']}" rel="noopener" target="_blank">Mehr über unser Full-Service-Konzept erfahren</a>
+        </div>
+        <p class="inv-risk">Die Mietausfallgarantie und das Renovierungsversprechen gelten gemäß den jeweiligen vertraglichen Bedingungen.</p>
       </article>
     </div>
   </div>
+</section>"""
+
+
+def radios(name, options, required=True):
+    return "\n".join(
+        f'<label class="choice"><input type="radio" name="{name}" value="{escape(o)}"{" required" if required and i == 0 else ""}><span>{o}</span></label>'
+        for i, o in enumerate(options))
+
+
+def project_form():
+    interest = "\n".join(
+        f'<label class="choice"><input type="radio" name="interesse" value="{v}"{" required" if i == 0 else ""}><span>{t}</span></label>'
+        for i, (v, t) in enumerate(INTEREST))
+    cur = [p for p in PORTFOLIO if p["status"] in CURRENT]
+    done = [p for p in PORTFOLIO if p["status"] not in CURRENT]
+    opt = lambda ps: "".join(f'<option value="{p["slug"]}">{p["name"]}</option>' for p in ps)
+    select = (f'<option value="">Bitte wählen</option><optgroup label="Aktuelle Projekte">{opt(cur)}'
+              f'<option value="neue-projekte">Neue Projekte in Vorbereitung</option></optgroup>'
+              f'<optgroup label="Abgeschlossene Projekte und Referenzen">{opt(done)}</optgroup>')
+
+    def q(name, legend, options, required=True, note=""):
+        return f"""<fieldset class="full q">
+            <legend>{legend}{"*" if required else ""}{note}</legend>
+            <div class="choices">{radios(name, options, required)}</div>
+          </fieldset>"""
+    return f"""<form class="form pform" data-form="projekte" data-mailto="{EMAIL}" data-hs-portal="{HUBSPOT_PORTAL_ID}" data-hs-form="{HUBSPOT_FORM_ID}" data-hs-subscription="{HUBSPOT_MARKETING_SUBSCRIPTION_ID}" data-leadsource="GIG Website – Projekte" novalidate>
+        <fieldset class="full">
+          <legend>Wofür interessieren Sie sich?*</legend>
+          <div class="choices">{interest}</div>
+        </fieldset>
+        <div class="full cond" data-when="invest" hidden>
+          {q(*Q_INVEST)}
+        </div>
+        <div class="full cond" data-when="wohnung" hidden>
+          {q(*Q_EQUITY)}
+          {q(*Q_INCOME, required=False, note=' <span class="opt">(freiwillig)</span>')}
+        </div>
+        <div class="full cond" data-when="projekt" hidden>
+          <div class="field"><label for="p-projekt">Für welches Projekt interessieren Sie sich?*</label>
+            <select id="p-projekt" name="projekt" required>{select}</select></div>
+        </div>
+        <div class="field"><label for="p-vorname">Vorname*</label><input id="p-vorname" name="firstname" autocomplete="given-name" required></div>
+        <div class="field"><label for="p-nachname">Nachname*</label><input id="p-nachname" name="lastname" autocomplete="family-name" required></div>
+        <div class="field"><label for="p-email">E-Mail-Adresse*</label><input id="p-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="p-telefon">Telefonnummer*</label><input id="p-telefon" name="phone" type="tel" autocomplete="tel" required></div>
+        {q(*Q_REACH, required=False)}
+        <div class="field full"><label for="p-nachricht">Ihre Nachricht <span class="opt">(optional)</span></label><textarea id="p-nachricht" name="message"></textarea></div>
+        <label class="consent full"><input type="checkbox" name="consent_processing" required>
+          <span>Ich bin einverstanden, dass die Gerlach Immobilien Gruppe meine Angaben zur Bearbeitung meiner Anfrage speichert und verarbeitet. Details in der <a href="{LEGAL['Datenschutz']}">Datenschutzerklärung</a>.*</span></label>
+        <label class="consent full"><input type="checkbox" name="consent_marketing">
+          <span>Optional: Ich möchte gelegentlich Informationen zu Immobilien, Projekten und Veranstaltungen der Gruppe per E-Mail erhalten. Die Einwilligung kann ich jederzeit widerrufen.</span></label>
+        <div class="full"><button class="btn btn--navy" type="submit">Informationen anfordern</button></div>
+        <p class="form-status full" role="status" hidden></p>
+      </form>
+      <div class="pform-thanks" tabindex="-1" hidden>
+        <h3>Vielen Dank für Ihr Interesse!</h3>
+        <p>Ihre Anfrage wurde erfolgreich übermittelt. Unser zuständiges Team wird sich zeitnah mit Ihnen in Verbindung setzen, um Ihre Fragen zu beantworten und Ihnen weitere Informationen zur Verfügung zu stellen.</p>
+      </div>"""
+
+
+def address_ld(place):
+    street, _, city = place.rpartition(", ")
+    a = {"@type": "PostalAddress", "addressLocality": city, "addressCountry": "DE"}
+    if street:
+        a["streetAddress"] = street
+    return a
+
+
+def projekte():
+    figs = "\n".join(
+        f'      <div class="figure"><b data-count="{n}" data-suffix="{escape(suf)}">{shown}{escape(suf)}</b>'
+        f"<span>{label}</span><small>{sub}</small></div>" for n, suf, shown, label, sub in FIGURES[:3])
+    hero = f"""<section class="page-hero page-hero--img phero" style="--img:url('{IMG}projekt-borgfelde-hof.jpg')">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Brotkrumen"><a href="{B}">Start</a><span>/</span>Projekte</nav>
+    <p class="kicker">Projekte</p>
+    <h1>Immobilienprojekte, die Werte schaffen.</h1>
+    <p>Vom Ankauf über die Modernisierung bis hin zur erfolgreichen Vermarktung – die Gerlach Immobilien Gruppe entwickelt Wohnimmobilien mit unternehmerischem Weitblick.</p>
+    <p class="phero-sub">Entdecken Sie unsere aktuellen und abgeschlossenen Immobilienprojekte und erfahren Sie, welche Möglichkeiten Ihnen offenstehen, selbst in Immobilien zu investieren.</p>
+    <div class="btn-row">
+      <a class="btn btn--gold" href="#projekte">Projekte entdecken</a>
+      <a class="btn btn--line-light" href="#investieren" data-track="investment_cta_click">Investmentmöglichkeiten entdecken</a>
+    </div>
+  </div>
+</section>"""
+    body = f"""{hero}
+
+<section class="section--tight ptrack" aria-labelledby="track-title">
+  <div class="wrap">
+    <h2 class="visually-hidden" id="track-title">Kennzahlen und Track Record</h2>
+    <div class="figures figures--3 reveal">
+{figs}
+    </div>
+    <p class="note" style="margin-top:18px">Angaben der Gerlach Immobilien Gruppe.</p>
+  </div>
 </section>
 
-{cta("Sie haben ein Objekt mit Potenzial?", "Wir prüfen Mehrfamilienhäuser und Wohnungspakete schnell und diskret.", "kontakt/?anliegen=verkauf", "Objekt anbieten")}"""
-    page("projekte/", "Projekte | Gerlach Immobilien Gruppe",
-         "Referenzprojekte der Gerlach Immobilien Gruppe: Hamburg-Borgfelde, Pinneberg, Kiel und Hamburg-Eilbek.", body)
+<section class="section pport" id="projekte">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="kicker">Immobilienportfolio</p>
+      <h2>Unsere Immobilienprojekte im Überblick</h2>
+      <p class="lead">Von der gezielten Bestandsentwicklung über die Modernisierung bis hin zur erfolgreichen Einzelvermarktung – entdecken Sie ausgewählte Projekte aus unserem Immobilienportfolio. Wie die Gruppe dabei arbeitet, zeigen die Geschäftsbereiche <a href="{B}geschaeftsbereiche/#ankauf">Immobilienankauf</a>, <a href="{B}geschaeftsbereiche/#entwicklung">Projektentwicklung</a> und <a href="{B}geschaeftsbereiche/#vertrieb">Vertrieb</a>.</p>
+    </div>
+    {filters()}
+    <div class="pgroup" data-groupwrap="aktuell" id="aktuell">
+      <h3 class="pgroup-title">Aktuelle Projekte</h3>
+      {p_group(CURRENT, "In dieser Projektphase sind derzeit keine Projekte veröffentlicht. Weitere Projekte werden laufend ergänzt.")}
+    </div>
+    <p class="pgroup-skip" data-skip hidden>Die abgeschlossenen Projekte finden Sie <a href="#abgeschlossen">weiter unten</a>.</p>
+  </div>
+</section>
+
+{invest_band()}
+
+<section class="section section--soft" id="abgeschlossen">
+  <div class="wrap">
+    <div class="pgroup" data-groupwrap="abgeschlossen">
+      <div class="head reveal">
+        <p class="kicker">Referenzen</p>
+        <h2>Abgeschlossene Projekte und Referenzen</h2>
+        <p class="lead">Diese Projekte sind abgeschlossen: Die Wohnungen sind verkauft, eine Beteiligung oder ein Kauf ist hier nicht mehr möglich.</p>
+      </div>
+      {p_group(("abgeschlossen", "referenz"), "Mit dem gewählten Filter werden hier keine abgeschlossenen Projekte angezeigt.")}
+    </div>
+  </div>
+</section>
+
+<section class="section" id="fallstudien">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="kicker">Projekte im Detail</p>
+      <h2>Vom Ankauf bis zur letzten verkauften Wohnung</h2>
+      <p class="lead">Zwei Projekte der Gerlach Immobilien Gruppe mit Maßnahmen, Vermarktung und Kennzahlen.</p>
+    </div>
+    {"".join(case_study(c) for c in CASES)}
+  </div>
+</section>
+
+<section class="section--tight">
+  <div class="wrap">
+    <div class="cta pcta reveal">
+      <div><h2>Unsere Projekte sind abgeschlossen. Ihre Investmentmöglichkeiten nicht.</h2>
+        <p class="muted" style="color:var(--on-navy-muted)">Erfahren Sie, wie Sie sich über die Hanseatische Invest eG an einer Genossenschaft beteiligen können, die in Wohnimmobilien investiert, oder entdecken Sie aktuell verfügbare Eigentumswohnungen als Kapitalanlage.</p></div>
+      <div class="pcta-actions">
+        <a class="btn btn--gold" href="#anfrage" data-interest="invest" data-track="investment_cta_click">Beteiligungsmöglichkeiten entdecken</a>
+        <a class="btn btn--line-light" href="#anfrage" data-interest="wohnung" data-track="investment_cta_click">Kapitalanlagewohnungen anfragen</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--soft" id="anfrage">
+  <div class="wrap contact">
+    <div class="reveal">
+      <p class="kicker">Anfrage</p>
+      <h2>Interesse an unseren Immobilienprojekten?</h2>
+      <p class="lead" style="margin-bottom:36px">Gerne informieren wir Sie über aktuelle Immobilienangebote, Beteiligungsmöglichkeiten und individuelle Investmentlösungen.</p>
+      {project_form()}
+    </div>
+    {contact_card()}
+  </div>
+</section>
+
+{cta("Sie haben ein Objekt mit Potenzial?", "Wir prüfen Mehrfamilienhäuser und Wohnungspakete schnell, professionell und diskret. Sprechen Sie mit unserem Ankaufsteam über Ihre Immobilie.", "kontakt/?anliegen=verkauf", "Objekt anbieten")}"""
+    url = f"{SITE_URL}/projekte/"
+    ld = [
+        {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Start", "item": SITE_URL + "/"},
+            {"@type": "ListItem", "position": 2, "name": "Projekte", "item": url}]},
+        {"@context": "https://schema.org", "@type": "ItemList", "name": "Immobilienprojekte der Gerlach Immobilien Gruppe",
+         "itemListElement": [
+             {"@type": "ListItem", "position": i + 1, "url": f"{url}#projekt-{p['slug']}",
+              "item": {"@type": "Place", "name": p["name"], "description": p["desc"],
+                       "address": address_ld(p["place"])}}
+             for i, p in enumerate(PORTFOLIO)]},
+    ]
+    page("projekte/", "Immobilienprojekte & Investmentmöglichkeiten | Gerlach Immobilien Gruppe",
+         "Entdecken Sie aktuelle und abgeschlossene Immobilienprojekte der Gerlach Immobilien Gruppe sowie Möglichkeiten, selbst in Wohnimmobilien zu investieren.",
+         body, jsonld=ld)
 
 
 PARTNERS = [

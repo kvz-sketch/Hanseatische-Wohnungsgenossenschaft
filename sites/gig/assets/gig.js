@@ -78,7 +78,7 @@ function getCookie(name) {
   return document.cookie.split("; ").find((c) => c.startsWith(name + "="))?.split("=")[1];
 }
 
-document.querySelectorAll("form[data-mailto]").forEach((form) => {
+document.querySelectorAll("form[data-mailto]:not([data-form])").forEach((form) => {
   const status = form.querySelector(".form-status");
   const show = (cls, text) => { status.className = `form-status full ${cls}`; status.textContent = text; status.hidden = false; };
 
@@ -299,4 +299,205 @@ document.querySelectorAll(".pod-player[data-spotify]").forEach((box) => {
   const choice = read();
   if (choice === "granted") loadGtm();
   else if (choice !== "denied") box.hidden = false;
+})();
+
+// ------------------------------------------------------------------ Tracking (nur mit Einwilligung)
+// Events gehen an den dataLayer, den Google Tag Manager nach "Akzeptieren" auswertet.
+const gigTrack = (event, params = {}) => {
+  let ok = false;
+  try { ok = localStorage.getItem("gig-consent") === "granted"; } catch { /* private mode */ }
+  if (!ok) return;
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({ event, ...params });
+};
+
+// UTM-Parameter und Herkunftsseite der Sitzung merken (für Anfragen).
+(() => {
+  try {
+    const q = new URLSearchParams(location.search);
+    const utm = {};
+    ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"].forEach((k) => { if (q.get(k)) utm[k] = q.get(k); });
+    if (Object.keys(utm).length) sessionStorage.setItem("gig-utm", JSON.stringify(utm));
+    if (!sessionStorage.getItem("gig-ref")) {
+      const ref = document.referrer && !document.referrer.startsWith(location.origin) ? document.referrer : "direkt";
+      sessionStorage.setItem("gig-ref", ref);
+    }
+  } catch { /* storage blocked */ }
+})();
+
+// Weiterleitungen zu den Genossenschaften
+document.addEventListener("click", (e) => {
+  const a = e.target.closest("a[href]");
+  if (!a) return;
+  if (a.hostname.endsWith("hanseainvest.de")) gigTrack("outbound_hansea_invest", { link_url: a.href });
+  else if (a.hostname.endsWith("hanseatische-wohnungsgenossenschaft.de")) gigTrack("outbound_hswg", { link_url: a.href });
+});
+
+// ------------------------------------------------------------------ Projektseite
+(() => {
+  const filterBar = document.querySelector(".pfilter");
+  const form = document.querySelector('form[data-form="projekte"]');
+  if (!filterBar && !form) return;
+
+  // Filter
+  const MATCH = {
+    alle: () => true,
+    aktuell: (s) => s === "entwicklung" || s === "vermarktung",
+    entwicklung: (s) => s === "entwicklung",
+    vermarktung: (s) => s === "vermarktung",
+    abgeschlossen: (s) => s === "abgeschlossen" || s === "referenz",
+  };
+  const applyFilter = (f) => {
+    const m = MATCH[f] || MATCH.alle;
+    document.querySelectorAll("[data-groupwrap]").forEach((g) => {
+      let n = 0;
+      g.querySelectorAll("[data-status]").forEach((el) => { const on = m(el.dataset.status); el.hidden = !on; if (on) n++; });
+      g.classList.toggle("is-empty", n === 0);
+      const empty = g.querySelector(".pc-empty");
+      if (empty) empty.hidden = n !== 0;
+      const refs = g.querySelector(".refs");
+      if (refs) {
+        const vis = [...refs.children].some((li) => !li.hidden);
+        refs.hidden = !vis;
+        const t = refs.previousElementSibling;
+        if (t && t.classList.contains("refs-title")) t.hidden = !vis;
+      }
+    });
+    const skip = document.querySelector("[data-skip]");
+    if (skip) skip.hidden = f !== "abgeschlossen";
+    if (f === "abgeschlossen") document.getElementById("abgeschlossen")?.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+  };
+  filterBar?.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
+    filterBar.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    applyFilter(b.dataset.filter);
+    gigTrack("project_filter", { filter: b.dataset.filter });
+  }));
+
+  // Projektkarten und Projektdetails
+  document.querySelectorAll('[data-track="project_card_click"]').forEach((a) => a.addEventListener("click", () => {
+    gigTrack("project_card_click", { project: a.dataset.project || "" });
+  }));
+  document.querySelectorAll(".pc-more").forEach((d) => d.addEventListener("toggle", () => {
+    if (d.open) gigTrack("project_details_view", { project: d.dataset.project });
+  }));
+  if ("IntersectionObserver" in window) {
+    const seen = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      gigTrack("project_details_view", { project: e.target.dataset.case });
+      seen.unobserve(e.target);
+    }), { threshold: 0.35 });
+    document.querySelectorAll("[data-case]").forEach((el) => seen.observe(el));
+  }
+  document.querySelectorAll('[data-track="investment_cta_click"]').forEach((a) => a.addEventListener("click", () => {
+    gigTrack("investment_cta_click", { target: a.dataset.interest || a.getAttribute("href") });
+  }));
+
+  if (!form) return;
+
+  // Formular: Qualifizierungsfragen je nach Interesse
+  const conds = [...form.querySelectorAll(".cond")];
+  const sync = () => {
+    const v = form.querySelector('input[name="interesse"]:checked')?.value;
+    conds.forEach((c) => {
+      const on = c.dataset.when === v;
+      c.hidden = !on;
+      c.querySelectorAll("input, select").forEach((i) => { i.disabled = !on; });
+    });
+  };
+  form.querySelectorAll('input[name="interesse"]').forEach((r) => r.addEventListener("change", sync));
+  const preselect = (interest, project) => {
+    const r = form.querySelector(`input[name="interesse"][value="${CSS.escape(interest || "")}"]`);
+    if (r) r.checked = true;
+    sync();
+    if (project) {
+      const sel = form.querySelector('select[name="projekt"]');
+      if (sel && [...sel.options].some((o) => o.value === project)) sel.value = project;
+    }
+  };
+  document.querySelectorAll('a[href="#anfrage"][data-interest]').forEach((a) => a.addEventListener("click", () => {
+    preselect(a.dataset.interest, a.dataset.project);
+  }));
+  const q = new URLSearchParams(location.search);
+  if (q.get("interesse")) preselect(q.get("interesse"), q.get("projekt"));
+  else sync();
+
+  let started = false;
+  form.addEventListener("focusin", () => {
+    if (started) return;
+    started = true;
+    gigTrack("form_start", { form: "projekte" });
+  });
+
+  const status = form.querySelector(".form-status");
+  const thanks = form.parentElement.querySelector(".pform-thanks");
+  const show = (cls, text) => { status.className = `form-status full ${cls}`; status.textContent = text; status.hidden = false; };
+  const labelOf = (name, d) => {
+    const v = d.get(name);
+    if (!v) return "";
+    const el = form.querySelector(`[name="${name}"][value="${CSS.escape(v)}"]`);
+    return el?.nextElementSibling?.textContent.trim() || v;
+  };
+
+  form.addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    if (!form.reportValidity()) return;
+    const d = new FormData(form);
+    const interest = d.get("interesse");
+    const sel = form.querySelector('select[name="projekt"]');
+    const project = !sel.disabled && sel.value ? sel.options[sel.selectedIndex].text : "";
+    let utm = {}, ref = "";
+    try { utm = JSON.parse(sessionStorage.getItem("gig-utm") || "{}"); ref = sessionStorage.getItem("gig-ref") || ""; } catch { /* ignore */ }
+    const lines = [
+      `Leadquelle: ${form.dataset.leadsource}`,
+      `Interesse: ${labelOf("interesse", d)}`,
+      project && `Projekt: ${project}`,
+      d.get("betrag") && `Investitionsbetrag: ${d.get("betrag")}`,
+      d.get("eigenkapital") && `Eigenkapital: ${d.get("eigenkapital")}`,
+      d.get("einkommen") && `Nettoeinkommen: ${d.get("einkommen")}`,
+      `Erreichbarkeit: ${d.get("erreichbarkeit") || "keine Angabe"}`,
+      `Marketing-Einwilligung: ${d.get("consent_marketing") ? "ja" : "nein"}`,
+      Object.keys(utm).length && `UTM: ${Object.entries(utm).map(([k, v]) => `${k}=${v}`).join(", ")}`,
+      ref && `Herkunft: ${ref}`,
+      `Seite: ${location.href}`,
+    ].filter(Boolean);
+    const summary = [lines.join("\n"), d.get("message") || ""].join("\n\n").trim();
+    const { hsPortal, hsForm, hsSubscription } = form.dataset;
+    const done = () => {
+      gigTrack("form_submit_success", { form: "projekte", interest, project });
+      form.hidden = true;
+      thanks.hidden = false;
+      thanks.focus();
+    };
+
+    if (hsPortal && hsForm) {
+      // Das bestehende HubSpot-Formular kennt die Qualifizierungsfelder (noch) nicht:
+      // sie stehen deshalb strukturiert in der Nachricht (siehe docs/gig-projektseite.md).
+      const fields = ["firstname", "lastname", "email", "phone"].filter((n) => d.get(n)).map((n) => ({ name: n, value: d.get(n) }));
+      fields.push({ name: "message", value: summary });
+      const consent = { consentToProcess: true, text: form.querySelector('[name="consent_processing"]').nextElementSibling.textContent.trim() };
+      if (hsSubscription && d.get("consent_marketing")) {
+        consent.communications = [{ value: true, subscriptionTypeId: Number(hsSubscription),
+          text: form.querySelector('[name="consent_marketing"]').nextElementSibling.textContent.trim() }];
+      }
+      const btn = form.querySelector('[type="submit"]');
+      btn.disabled = true;
+      try {
+        const res = await fetch(`https://api.hsforms.com/submissions/v3/integration/submit/${hsPortal}/${hsForm}`, {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ fields, context: { pageUri: location.href, pageName: document.title, hutk: getCookie("hubspotutk") }, legalConsentOptions: { consent } }),
+        });
+        if (!res.ok) throw new Error(res.status);
+        done();
+      } catch {
+        show("err", `Das hat leider nicht geklappt. Bitte schreiben Sie uns an ${form.dataset.mailto} oder rufen Sie uns an.`);
+      } finally {
+        btn.disabled = false;
+      }
+      return;
+    }
+    const subject = `Anfrage Projekte: ${labelOf("interesse", d)} (${d.get("firstname")} ${d.get("lastname")})`;
+    const body = `Name: ${d.get("firstname")} ${d.get("lastname")}\nE-Mail: ${d.get("email")}\nTelefon: ${d.get("phone")}\n${summary}`;
+    window.location.href = `mailto:${form.dataset.mailto}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    show("info", "Ihr E-Mail-Programm öffnet sich mit der vorbereiteten Nachricht. Bitte senden Sie sie dort ab.");
+  });
 })();
