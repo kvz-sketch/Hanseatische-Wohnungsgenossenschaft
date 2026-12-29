@@ -16,11 +16,18 @@ Cookies gesetzt.
 - Vorschau: `python3 -m http.server` in diesem Ordner
 - Tests: `node --test sites/immoaffiliate-partnerprogramm/logic.test.mjs`
 
-## Vor dem Livegang
+## Hosting
+
+Eigene Website `partner.immoaffiliate.de` im Hostinger-Konto der Gruppe,
+getrennt von immoaffiliate.de (netcup). DNS liegt bei netcup: A-Record
+`partner` auf die Hostinger-IP. Hochgeladen werden `index.html`, `danke.html`,
+`config.js` und `assets/` nach `public_html`.
+
+## Offene Punkte
 
 1. **HubSpot-Formular** im Portal 19607021 anlegen und die Formular-GUID in
-   `config.js` bei `hubspotFormId` eintragen. Bis dahin sendet das Formular
-   nichts und sagt das dem Besucher. Nicht das Formular der bestehenden Website
+   `config.js` bei `hubspotFormId` eintragen. Bis dahin zeigt die Seite
+   statt des Formulars E-Mail-Bewerbung und Terminbuchung. Nicht das Formular der bestehenden Website
    verwenden: dessen Felder passen nicht. reCAPTCHA muss im Formular aus sein.
    Felder (interne Namen):
 
@@ -39,5 +46,3 @@ Cookies gesetzt.
 4. **Kennzahlen** und die Listen „Das bekommst du“ / „Das bauen wir gerade auf“
    intern bestätigen.
 5. **Datenschutzerklärung** um diese Seite und das HubSpot-Formular ergänzen.
-6. Nach Festlegung der Adresse `canonical`, `og:url` und `og:image`
-   (`assets/img/og.jpg`) mit vollständiger URL im `<head>` ergänzen.

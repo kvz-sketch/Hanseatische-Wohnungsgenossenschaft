@@ -83,6 +83,9 @@ zeige(0, false)
 
 // Bewerbung
 const form = $('bewerbung')
+// Ohne HubSpot-Formular kann nichts gesendet werden: stattdessen E-Mail und Termin anbieten.
+form.hidden = !cfg.hubspotFormId
+$('bewerbung-kontakt').hidden = !!cfg.hubspotFormId
 const meldungen = {
   firstname: 'Bitte gib deinen Vornamen an.',
   lastname: 'Bitte gib deinen Nachnamen an.',
@@ -121,10 +124,6 @@ form.addEventListener('submit', async (e) => {
   if ($('fax').value) return void (location.href = 'danke.html') // Honeypot
 
   const mail = 'support@immoaffiliate.de'
-  if (!cfg.hubspotFormId) {
-    fehler.textContent = `Das Formular ist noch nicht freigeschaltet, deine Angaben wurden nicht gesendet. Bitte schreib uns an ${mail}.`
-    return
-  }
   const daten = Object.fromEntries([...new FormData(form)].filter(([k, v]) => k !== 'fax' && v.trim()))
   if (checkErgebnis) daten.affiliate_potenzial_check = checkErgebnis
   // Wortlaut und Zeitpunkt gehören zum Nachweis der Einwilligung.
