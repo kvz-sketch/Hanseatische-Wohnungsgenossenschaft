@@ -14,7 +14,7 @@ globalThis.IMMO = (() => {
       publisher: 'Am besten passt eine Publisher-Kooperation: Artikel, Newsletter oder ein fester Platz auf deiner Website.',
       netzwerk: 'Am besten passen persönliche Empfehlungen: Du stellst den Kontakt her, wir übernehmen das Gespräch.',
       beratung: 'Am besten passt eine Kooperation neben deiner Beratung. Dafür gelten gesonderte Bedingungen, die wir mit dir besprechen.',
-      ads: 'Am besten passt eine Performance-Kooperation. Kampagnen und Werbemittel stimmen wir vor dem Start mit dir ab.',
+      ads: 'Am besten passt eine Performance-Kooperation. Du nutzt eigene Anzeigen oder unsere Werbemittel und misst alles über deinen Affiliate-Link.',
     }
     const titel = {
       hoch: 'Das klingt nach einer sehr guten Grundlage.',

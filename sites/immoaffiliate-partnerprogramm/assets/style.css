@@ -176,6 +176,10 @@ h1 span+span{color:#7a5c0c}
 .no{font-weight:650;color:#7a5c0c}
 .pay.sep{border-color:var(--navy)}
 
+.ways{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:48px}
+.ways li{border-top:4px solid var(--gold);padding-top:20px;display:grid;gap:8px;align-content:start}
+.rules{background:var(--navy);color:#fff;border-radius:8px;padding:34px 40px;margin:48px 0 72px}.rules h3{color:#fff;margin-bottom:18px}.rules .ticks{row-gap:12px}
+#kampagnen .tt+.note{margin-top:10px}
 .camps{display:grid;grid-template-columns:1fr 1fr;gap:56px 32px;margin-top:56px}
 .camp{display:grid;grid-template-rows:auto 1fr;border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .stage{position:relative;height:380px;background:var(--mist)}
@@ -255,7 +259,7 @@ h1 span+span{color:#7a5c0c}
 @media(max-width:640px){
  body{font-size:16px;padding-bottom:76px}.sec{padding:68px 0}.wrap{padding:0 20px}
  .cards,.steps,.pair,.projects,.ticks{grid-template-columns:1fr}
- .camps,.models,.flow,.terms,.trust ul{grid-template-columns:1fr}.trust ul{gap:16px}.camps{gap:28px}
+ .camps,.ways,.models,.flow,.terms,.trust ul{grid-template-columns:1fr}.trust ul{gap:16px}.camps{gap:28px;margin-top:32px}.rules{padding:26px 22px;margin:36px 0 52px}
  .stage{height:300px}.zoom.a{top:22px}.zoom.b{bottom:20px}.cbody{padding:22px 20px 26px}.products .offer,.versus>div{padding:26px 22px}
  .lib{padding:18px}.lib ul{grid-template-columns:1fr 1fr;gap:10px}.libhead span{display:none}.vis{height:210px}.flow{gap:36px}
  .two{grid-template-columns:1fr}.offer,.form,.check,.calc{padding:26px 22px}

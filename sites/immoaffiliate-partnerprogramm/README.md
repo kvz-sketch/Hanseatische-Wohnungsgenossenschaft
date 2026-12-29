@@ -43,6 +43,8 @@ getrennt von immoaffiliate.de (netcup). DNS liegt bei netcup: A-Record
    Werbe-E-Mails erst nach bestätigtem Double-Opt-in versenden.
 2. **Partnerbedingungen** veröffentlichen und verlinken (`partnerbedingungenUrl`).
 3. **Partner-Login** (`partnerLoginUrl`): solange leer, fehlt der Menüpunkt.
+   Die Seite nennt Affiliate-Links und Fortschritt im Portal als verfügbar,
+   daher vor den ersten Partnern eintragen.
 4. **Kennzahlen** intern bestätigen, ebenso die Statusangaben im Abschnitt
    „Dein Marketing Hub“. Der Status der Kampagnenkarten ist bestätigt
    (29.12.2026).
