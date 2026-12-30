@@ -1,0 +1,28 @@
+{
+  "style": "reel",
+  "grade": {
+    "tint": "rgba(50,48,70,.35)"
+  },
+  "scenes": [
+    {
+      "type": "mythos",
+      "text": "Nur Selbstständige können ihre Steuerlast senken."
+    },
+    {
+      "type": "realitaet",
+      "text": "Schon ab **60.000 €** Gehalt stehen dir die stärksten Steuerhebel offen - über Sachwerte mit Abschreibung."
+    },
+    {
+      "type": "cta",
+      "variant": "link",
+      "text": "Hier mehr erfahren",
+      "length": 2.8
+    }
+  ],
+  "disclaimer": "keine Steuer- oder Anlageberatung. Konkrete Empfehlungen erfolgen im Einzelfall durch qualifizierte Berater.",
+  "background": [
+    {
+      "src": "../../wordpress/hansea-invest/elementor/images/hero-wohnung.jpg"
+    }
+  ]
+}

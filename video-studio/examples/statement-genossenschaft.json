@@ -1,0 +1,25 @@
+{
+  "style": "statement",
+  "text": "Viele träumen von der eigenen Immobilie. Doch du musst kein ganzes Haus kaufen, um dabei zu sein. In einer Genossenschaft investieren viele Menschen gemeinsam in echte Wohnhäuser.",
+  "background": [
+    {
+      "src": "../../wordpress/hansea-invest/elementor/images/brosch-stadt.jpg",
+      "length": 3.2
+    },
+    {
+      "src": "../../wordpress/hansea-invest/elementor/images/projekt-pinneberg-aussen.jpg",
+      "length": 3.2
+    },
+    {
+      "src": "../../wordpress/hansea-invest/elementor/images/hero-wohnung.jpg",
+      "length": 3.4,
+      "focus": [
+        0.35,
+        0.5
+      ]
+    },
+    {
+      "src": "../../wordpress/hansea-invest/elementor/images/brosch-wohnanlage.jpg"
+    }
+  ]
+}

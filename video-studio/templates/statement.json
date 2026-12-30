@@ -1,0 +1,22 @@
+{
+  "style": "statement",
+  "text": "Was wäre, wenn Immobilieninvestments nicht kompliziert, zeitaufwendig oder voller täglicher Verpflichtungen sein müssten? Sondern einfach darauf ausgelegt wären, langfristig Vermögen aufzubauen.",
+  "duration": 15,
+  "background": [
+    {
+      "src": "../../wordpress/hansea-invest/elementor/images/brosch-stadt.jpg",
+      "length": 3.5
+    },
+    {
+      "src": "../../wordpress/hansea-invest/elementor/images/brosch-modernisiert.jpg",
+      "length": 3.6
+    },
+    {
+      "src": "../../wordpress/hansea-invest/elementor/images/hero-wohnung.jpg",
+      "length": 2.5
+    },
+    {
+      "src": "../../wordpress/hansea-invest/elementor/images/kontakt-team.jpg"
+    }
+  ]
+}

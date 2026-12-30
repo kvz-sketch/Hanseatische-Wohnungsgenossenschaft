@@ -1,0 +1,35 @@
+{
+  "style": "cards",
+  "cards": [
+    {
+      "style": "title",
+      "text": "Was ist eigentlich\neine Genossenschaft?"
+    },
+    {
+      "style": "hook",
+      "text": "👉 Gemeinsam investieren statt alleine kaufen."
+    },
+    {
+      "style": "point",
+      "text": "Viele Menschen legen ihr Kapital zusammen.\nSie werden Mitglied, nicht Kunde. 🤝"
+    },
+    {
+      "style": "point",
+      "text": "In Deutschland gibt es dieses Modell\nseit über 150 Jahren. 🏛️"
+    },
+    {
+      "style": "point",
+      "text": "Ein Prüfungsverband prüft regelmäßig.\nDas schreibt das Gesetz vor. 🔍"
+    },
+    {
+      "style": "conclusion",
+      "text": "⚠︎ Das bedeutet:\nDu beteiligst dich gemeinsam mit anderen an echten Wohnhäusern. Mit Chancen, aber auch mit unternehmerischem Risiko."
+    }
+  ],
+  "duration": 7,
+  "background": [
+    {
+      "src": "../../wordpress/hansea-invest/elementor/images/brosch-modernisiert.jpg"
+    }
+  ]
+}

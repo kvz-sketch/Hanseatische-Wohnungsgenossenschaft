@@ -1,0 +1,33 @@
+{
+  "style": "reel",
+  "grade": {
+    "tint": "rgba(50,48,70,.25)"
+  },
+  "scenes": [
+    {
+      "type": "mythos",
+      "text": "Wer in Immobilien investiert, muss Vermieter werden."
+    },
+    {
+      "type": "realitaet",
+      "text": "Als Mitglied einer **Genossenschaft** bist du an echten Wohnhäusern beteiligt. Um den Alltag kümmern sich andere.",
+      "length": 4.4
+    },
+    {
+      "type": "cta",
+      "variant": "link",
+      "text": "Hier mehr erfahren",
+      "length": 3
+    }
+  ],
+  "disclaimer": "unternehmerische Beteiligung mit Risiken bis zum Totalverlust. Keine Anlageberatung.",
+  "background": [
+    {
+      "src": "../../src/assets/expose/oberbilker-aussen.jpg",
+      "focus": [
+        0.45,
+        0.5
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+/* Gerlach reel look. All sizes are in "reference pixels": the originals were
+   480 x 854, the stage is scaled 2.25x to 1080 x 1920. */
+@font-face { font-family: Inter; font-weight: 100; src: url(assets/fonts/Inter-Thin.woff2); }
+@font-face { font-family: Inter; font-weight: 200; src: url(assets/fonts/Inter-ExtraLight.woff2); }
+@font-face { font-family: Inter; font-weight: 300; src: url(assets/fonts/Inter-Light.woff2); }
+@font-face { font-family: Inter; font-weight: 400; src: url(assets/fonts/Inter-Regular.woff2); }
+@font-face { font-family: Inter; font-weight: 500; src: url(assets/fonts/Inter-Medium.woff2); }
+@font-face { font-family: Inter; font-weight: 600; src: url(assets/fonts/Inter-SemiBold.woff2); }
+@font-face { font-family: Inter; font-weight: 700; src: url(assets/fonts/Inter-Bold.woff2); }
+@font-face { font-family: Inter; font-weight: 800; src: url(assets/fonts/Inter-ExtraBold.woff2); }
+@font-face { font-family: Inter; font-weight: 900; src: url(assets/fonts/Inter-Black.woff2); }
+@font-face { font-family: Cormorant; font-weight: 500; font-style: italic; src: url(assets/fonts/cormorant-garamond-latin-500-italic.woff2); }
+@font-face { font-family: Cormorant; font-weight: 600; src: url(assets/fonts/cormorant-garamond-latin-600-normal.woff2); }
+
+:root {
+  --gold: #d9ad42;
+  --gold-dark: #a9812f;
+  --coral: #f86a5b;
+  --coral-dark: #d9534a;
+  --navy: #14173f;
+  --ink: #3a3a3c;
+}
+
+* { box-sizing: border-box; margin: 0; }
+html, body { background: transparent; overflow: hidden; }
+#stage {
+  position: absolute; left: 0; top: 0; width: 480px; height: 853.34px;
+  transform: scale(2.25); transform-origin: 0 0;
+  font-family: Inter, 'Noto Color Emoji', 'Apple Color Emoji', 'Segoe UI Emoji', sans-serif;
+  color: #fff; overflow: hidden;
+}
+.grade { position: absolute; inset: 0; }
+.scene { position: absolute; inset: 0; }
+.abs { position: absolute; }
+b { font-weight: inherit; color: var(--gold); }
+.row { white-space: nowrap; }
+
+/* word masks: words rise out of an invisible baseline */
+.w { display: inline-block; overflow: hidden; vertical-align: top; }
+.w > i { display: inline-block; font-style: normal; }
+
+/* --- statement --------------------------------------------------------- */
+.statement { left: 40px; width: 400px; overflow: hidden; text-align: center; }
+.statement > div {
+  font-weight: 700; font-size: 29px; line-height: 41px; white-space: pre-line; text-wrap: balance;
+  text-shadow: 0 0 1.5px rgba(30, 32, 70, .9), 0 0 3px rgba(30, 32, 70, .55), 0 1px 2px rgba(30, 32, 70, .5);
+}
+
+/* --- reel building blocks --------------------------------------------- */
+.disclaimer { left: 48px; top: 739px; width: 386px; font-size: 14px; line-height: 19px; letter-spacing: -.005em; }
+.disclaimer u { text-underline-offset: 2px; }
+
+.card { left: 48px; width: 384px; border-radius: 7px; }
+.card.white { background: rgba(255, 255, 255, .9); color: var(--ink); }
+.card.navy { background: linear-gradient(#12153f, #0a0d25); }
+.card.deep { background: linear-gradient(#13173f, #000); border-radius: 5px; }
+.icon { position: absolute; border-radius: 50%; display: grid; place-items: center; }
+.icon svg { display: block; }
+
+.hook-title { font-weight: 900; font-size: 30px; line-height: 41px; color: var(--coral); letter-spacing: -.015em; white-space: pre-line; }
+.hook-body { font-weight: 600; font-size: 24.6px; line-height: 34px; letter-spacing: -.01em; }
+
+.label { font-weight: 700; letter-spacing: .095em; white-space: nowrap; }
+.myth-body { font-weight: 500; font-size: 26px; line-height: 34px; letter-spacing: -.012em; }
+.real-body { font-weight: 500; font-size: 22.8px; line-height: 29px; letter-spacing: -.028em; }
+
+.pill {
+  border: 2px solid var(--gold); border-radius: 8px; padding: 0 20px; height: 49px; line-height: 45px;
+  font-weight: 600; font-size: 20.4px; white-space: nowrap; transform-origin: 50% 50%;
+  background: linear-gradient(rgba(20, 20, 20, .1), rgba(20, 20, 20, .45)); text-shadow: 0 1px 3px rgba(0, 0, 0, .5);
+}
+.box-body { font-size: 23.2px; line-height: 31.5px; letter-spacing: -.012em; }
+.box-body b { font-weight: 700; }
+
+.lead { white-space: pre-line; font-weight: 900; font-size: 23.4px; line-height: 32px; letter-spacing: -.015em; }
+.number { font-weight: 800; font-size: 61px; line-height: 72px; color: var(--gold); letter-spacing: -.02em; }
+.tail { font-weight: 900; font-size: 38.5px; line-height: 46px; letter-spacing: -.018em; }
+.factor { font-weight: 900; font-size: 47.5px; line-height: 56px; color: var(--coral); letter-spacing: -.02em; }
+.result { font-weight: 200; font-size: 47px; line-height: 60px; letter-spacing: -.02em; }
+.result-tail { font-weight: 600; font-size: 37px; line-height: 46px; letter-spacing: -.01em; }
+.shadow { text-shadow: 0 1px 8px rgba(0, 0, 0, .45); }
+
+.headline { left: 40px; width: 400px; text-align: center; font-weight: 700; font-size: 37px; line-height: 51px; white-space: pre-line; text-wrap: balance; text-shadow: 0 2px 6px rgba(0, 0, 0, .4); }
+.logo { left: 96px; width: 288px; filter: drop-shadow(0 1px 3px rgba(0, 0, 0, .35)); }
+
+.button { border-radius: 7px; display: flex; align-items: center; color: #171a35; white-space: nowrap; font-weight: 700; }
+.button.solid { background: var(--gold); height: 57px; padding: 0 13px 0 23px; gap: 13px; font-size: 21px; }
+.button.gradient { background: linear-gradient(90deg, #cc9b40, #dfb950); height: 61px; padding: 0 24px 0 28px; gap: 7px; font-size: 23.4px; letter-spacing: -.035em; }
+.button.gradient em { font: italic 500 26px/1 Cormorant; letter-spacing: 0; }
+.button .dot { width: 32px; height: 32px; border-radius: 50%; background: #14173f; display: grid; place-items: center; margin-left: 6px; }
+.offer { font-weight: 300; font-size: 24px; line-height: 33px; }
+.offer b { font-weight: 700; }
+
+/* --- cards -------------------------------------------------------------- */
+.stack { left: 0; width: 480px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+.stack > div { border-radius: 12px; white-space: pre-line; text-wrap: pretty; }
+.stack .title { width: 384px; background: #13163c; font-weight: 800; font-size: 25.5px; line-height: 34px; padding: 5px 20px 6px; }
+.stack .hook { max-width: 352px; background: #fb6a5b; color: #3a1418; font: 600 17px/20px Cormorant, 'Noto Color Emoji'; padding: 3px 9px 4px; }
+.stack .point { max-width: 344px; background: #fff; color: #23264a; font-weight: 400; font-size: 14.6px; line-height: 22px; padding: 3px 9px 4px; }
+.stack .conclusion { width: 384px; background: #13163c; font-weight: 600; font-size: 17.6px; line-height: 26px; padding: 4px 6px 5px; }
+
+/* --- kinetic ------------------------------------------------------------- */
+.kinetic-shade { background: linear-gradient(rgba(9, 11, 32, 0) 32%, rgba(9, 11, 32, .56) 48%, rgba(9, 11, 32, .62) 65%, rgba(9, 11, 32, .22)); }
+.logo-shade { background: radial-gradient(ellipse 60% 24% at 24% 17%, rgba(9, 11, 32, .62), rgba(9, 11, 32, 0)); }
+.kinetic { left: 48px; width: 340px; font-weight: 700; letter-spacing: -.028em; line-height: 1.22; }
+.kinetic .line { width: fit-content; }
+.kinetic-logo { left: 48px; top: 122px; width: 150px; }
+.kinetic-cta {
+  margin-top: 11px; width: 330px; padding: 6px 12px 6px 17px; border-radius: 7px; background: var(--gold); color: #14173f;
+  display: flex; align-items: center; justify-content: space-between; font-size: 18.5px; line-height: 22px; letter-spacing: -.015em; white-space: pre-line;
+}
+.kinetic-cta .dot { flex: none; width: 34px; height: 34px; border-radius: 50%; background: #14173f; display: grid; place-items: center; }

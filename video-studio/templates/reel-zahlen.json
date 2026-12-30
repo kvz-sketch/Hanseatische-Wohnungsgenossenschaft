@@ -1,0 +1,29 @@
+{
+  "style": "reel",
+  "scenes": [
+    {
+      "type": "zahl",
+      "lead": "So viel bringt dir die Abschreibung:",
+      "number": "7.370 €",
+      "tail": "zusätzlich pro Jahr."
+    },
+    {
+      "type": "rechnung",
+      "factor": "× 10 Jahre",
+      "result": "= 73.700 €",
+      "tail": "mehr für dich."
+    },
+    {
+      "type": "cta",
+      "variant": "angebot",
+      "text": "Lass uns das ändern\n**kostenloses** Gespräch.",
+      "length": 6
+    }
+  ],
+  "disclaimer": "keine Steuer- oder Anlageberatung. Konkrete Empfehlungen erfolgen im Einzelfall durch qualifizierte Berater.",
+  "background": [
+    {
+      "src": "../../wordpress/hansea-invest/elementor/images/brosch-wohnanlage.jpg"
+    }
+  ]
+}

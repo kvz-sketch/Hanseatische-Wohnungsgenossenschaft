@@ -1,0 +1,47 @@
+{
+  "style": "reel",
+  "scenes": [
+    {
+      "type": "zahl",
+      "lead": "So viel legst du\nzur Seite:",
+      "number": "250 €",
+      "tail": "jeden Monat."
+    },
+    {
+      "type": "rechnung",
+      "factor": "× 10 Jahre",
+      "result": "= 30.000 €",
+      "tail": "nur Einzahlung.",
+      "length": 4.5
+    },
+    {
+      "type": "ablauf",
+      "steps": [
+        "Geld liegt auf dem Konto",
+        "Inflation frisst Kaufkraft"
+      ],
+      "text": "Sparen allein reicht oft nicht. Entscheidend ist, wo dein Geld **arbeitet.**"
+    },
+    {
+      "type": "cta",
+      "variant": "angebot",
+      "text": "Lass uns darüber reden\n**kostenloses** Gespräch.",
+      "length": 4.5
+    }
+  ],
+  "disclaimer": "unternehmerische Beteiligung mit Risiken bis zum Totalverlust. Keine Anlageberatung.",
+  "background": [
+    {
+      "src": "../../wordpress/hansea-invest/elementor/images/hero-wohnung.jpg",
+      "focus": [
+        0.72,
+        0.5
+      ],
+      "length": 7.5
+    },
+    {
+      "src": "../../wordpress/hansea-invest/elementor/images/brosch-modernisiert.jpg",
+      "dim": 0.35
+    }
+  ]
+}

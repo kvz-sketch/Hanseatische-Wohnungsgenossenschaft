@@ -1,0 +1,42 @@
+{
+  "style": "cards",
+  "cards": [
+    {
+      "style": "title",
+      "text": "Warum Schulden nicht\nimmer schlecht sind."
+    },
+    {
+      "style": "hook",
+      "text": "👉 Wer Vermögen aufbauen will, muss verstehen, wie Fremdkapital funktioniert."
+    },
+    {
+      "style": "point",
+      "text": "Während du deinen Immobilienkredit Schritt für Schritt zurückzahlst, verliert Geld durch die Inflation langfristig an Kaufkraft."
+    },
+    {
+      "style": "point",
+      "text": "Du finanzierst heute eine\nImmobilie für 500.000 €. 🏡"
+    },
+    {
+      "style": "point",
+      "text": "20 Jahre später ist die Immobilie\nbeispielsweise rund 675.000 € wert. 📈"
+    },
+    {
+      "style": "point",
+      "text": "Gleichzeitig hat die Inflation den realen Wert deiner verbleibenden Schulden deutlich reduziert."
+    },
+    {
+      "style": "conclusion",
+      "text": "⚠︎ Das bedeutet:\nMit jeder Mieteinnahme wird dein Kredit weiter abbezahlt, während deine Immobilie langfristig an Wert gewinnen kann. So nutzt du Zeit, Inflation und Fremdkapital, um Vermögen aufzubauen."
+    }
+  ],
+  "background": [
+    {
+      "src": "../../wordpress/hansea-invest/elementor/images/brosch-wohnanlage.jpg",
+      "focus": [
+        0.6,
+        0.5
+      ]
+    }
+  ]
+}

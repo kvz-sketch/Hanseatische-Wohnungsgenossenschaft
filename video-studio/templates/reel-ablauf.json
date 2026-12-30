@@ -1,0 +1,30 @@
+{
+  "style": "reel",
+  "scenes": [
+    {
+      "type": "hook",
+      "title": "ETF-Sparplan ≠\nSteuerstrategie",
+      "text": "Gut investiert, trotzdem zu viel Steuern gezahlt."
+    },
+    {
+      "type": "ablauf",
+      "steps": [
+        "Netto-Geld rein",
+        "auf Erträge nochmal Steuer"
+      ],
+      "text": "Du zahlst schon beim Einzahlen Steuern und nochmal auf die Erträge. **Doppelt.**"
+    },
+    {
+      "type": "cta",
+      "variant": "button",
+      "headline": "Es gibt **Strukturen,**\ndie genau das\nvermeiden.",
+      "text": "Lass uns kostenlos reden"
+    }
+  ],
+  "disclaimer": "keine Steuer- oder Anlageberatung. Konkrete Empfehlungen erfolgen im Einzelfall durch qualifizierte Berater.",
+  "background": [
+    {
+      "src": "../../wordpress/hansea-invest/elementor/images/kontakt-team.jpg"
+    }
+  ]
+}
