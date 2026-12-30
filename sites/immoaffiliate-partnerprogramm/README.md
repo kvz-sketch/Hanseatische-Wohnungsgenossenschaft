@@ -58,8 +58,9 @@ partner.immoaffiliate.de/hswg/. Danach dort weiterleiten, die Kopie in
    Regeln erst nach Bestätigung eintragen. Bestätigt ist der Satz von 3 %
    (29.12.2026); der AGB-Entwurf vom 01.04.2026 nennt noch 1 % und muss
    angepasst werden, bevor Partner ihn erhalten.
-7. **Hansea Invest**: Vergütung bestätigen und klären, ob eigene Inhalte der
-   Partner vorab freigegeben werden müssen (so steht es im AGB-Entwurf).
+7. **Hansea Invest**: Vergütung bestätigen. Eigene Inhalte der Partner brauchen
+   keine vorherige Freigabe (bestätigt am 30.12.2026); der AGB-Entwurf vom
+   01.04.2026 verlangt sie noch und muss angepasst werden.
 
 Kampagnenvorschauen in `assets/img/kampagnen/` stammen aus den eigenen
 Werbemitteln (Meta-Anzeigen, Canva, Drive, Landingpages; Stand 12/2026).
