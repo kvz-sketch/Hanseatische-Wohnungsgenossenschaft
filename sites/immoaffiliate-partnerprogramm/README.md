@@ -1,13 +1,14 @@
 # ImmoAffiliate: Landingpages Partnerprogramm
 
-Zwei kurze, eigenständige Landingpages zur Gewinnung von Affiliate-Partnern:
+Einführung und zwei kurze Partnerseiten zur Gewinnung von Affiliate-Partnern:
 
 | Datei | Adresse | Inhalt |
 | --- | --- | --- |
-| `invest.html` | partner.immoaffiliate.de | Hanseatische Invest eG, gesonderte Vergütung |
-| `hswg.html` | hswgpartner.immoaffiliate.de | Hanseatische Wohnungsgenossenschaft eG, 3 % Provision |
+| `index.html` | partner.immoaffiliate.de | Einführung: beide Marken und Produkte, Vergleich |
+| `invest.html` | partner.immoaffiliate.de/hansea-invest/ | Hanseatische Invest eG, gesonderte Vergütung |
+| `hswg.html` | hswgpartner.immoaffiliate.de und partner.immoaffiliate.de/hswg/ | Hanseatische Wohnungsgenossenschaft eG, 3 % Provision |
 
-`assets/`, `config.js` und `danke.html` gelten für beide. Die Website
+`assets/`, `config.js` und `danke.html` gelten für alle. Die Website
 immoaffiliate.de gehört nicht zu diesem Repository und bleibt unverändert:
 nichts in deren Hauptverzeichnis hochladen.
 
@@ -23,13 +24,10 @@ Cookies gesetzt.
 ## Hosting
 
 Zwei Websites im Hostinger-Konto der Gruppe (72.60.86.52), DNS bei netcup.
-`./paket.sh <neuer-ordner>` baut `invest.zip` und `hswg.zip`; der Inhalt kommt
-jeweils nach `public_html`.
-
-Übergang: Bis der A-Record `hswgpartner` auf 72.60.86.52 zeigt und das
-Zertifikat da ist, liegt die HSWG-Seite auch unter
-partner.immoaffiliate.de/hswg/. Danach dort weiterleiten, die Kopie in
-`paket.sh` entfernen und den Link in `invest.html` umstellen.
+`./paket.sh <neuer-ordner>` baut `partner.zip` und `hswg.zip`; der Inhalt kommt
+jeweils nach `public_html`. `hswgpartner` braucht bei netcup einen A-Record mit
+Host `hswgpartner` (nicht der volle Name) auf 72.60.86.52. Sobald die Adresse
+mit Zertifikat läuft, die Links auf `hswg/` dorthin umstellen.
 
 ## Offene Punkte
 
