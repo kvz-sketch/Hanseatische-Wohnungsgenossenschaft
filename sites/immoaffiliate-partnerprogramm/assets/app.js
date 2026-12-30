@@ -31,7 +31,7 @@ const io = new IntersectionObserver((entries) => {
 io.observe($('start'))
 io.observe($('partner-werden'))
 
-// Provisionsrechner
+// Provisionsrechner (nur auf der HSWG-Seite)
 function rechne() {
   const preis = Number($('preis').value)
   const anzahl = Number($('anzahl').value)
@@ -40,46 +40,11 @@ function rechne() {
   $('summe').textContent = IMMO.euro(IMMO.provision(preis, anzahl))
   $('formel').textContent = `${anzahl} × ${IMMO.euro(preis)} × 3 %`
 }
-$('rechner').addEventListener('input', rechne)
-$('rechner').addEventListener('submit', (e) => e.preventDefault())
-rechne()
-
-// Partner-Potenzial-Check
-const check = $('check')
-const fragen = [...check.querySelectorAll('fieldset')]
-let schritt = 0
-let checkErgebnis = ''
-function zeige(n, focus) {
-  schritt = n
-  const fertig = n >= fragen.length
-  fragen.forEach((f, i) => (f.hidden = i !== n))
-  $('check-back').hidden = n === 0
-  $('check-result').hidden = !fertig
-  $('check-progress').textContent = fertig ? 'Dein Ergebnis' : `Frage ${n + 1} von ${fragen.length}`
-  if (fertig) {
-    const r = IMMO.auswerten(Object.fromEntries(new FormData(check)))
-    $('check-result').querySelector('h4').textContent = r.titel
-    $('check-result').querySelector('p').textContent = r.text
-    checkErgebnis = r.crm
-    $('check-result').focus()
-  } else {
-    checkErgebnis = ''
-    if (focus) (fragen[n].querySelector('input:checked') || fragen[n].querySelector('input')).focus()
-  }
+if ($('rechner')) {
+  $('rechner').addEventListener('input', rechne)
+  $('rechner').addEventListener('submit', (e) => e.preventDefault())
+  rechne()
 }
-// Klick und Enter/Leertaste gehen weiter; Pfeiltasten wechseln nur die Auswahl.
-check.addEventListener('click', (e) => {
-  if (e.target.matches('input[type=radio]') && e.detail > 0) zeige(schritt + 1, true)
-})
-check.addEventListener('keydown', (e) => {
-  if (!e.target.matches('input[type=radio]') || (e.key !== 'Enter' && e.key !== ' ')) return
-  e.preventDefault()
-  e.target.checked = true
-  zeige(schritt + 1, true)
-})
-check.addEventListener('submit', (e) => e.preventDefault())
-$('check-back').addEventListener('click', () => zeige(schritt - 1, true))
-zeige(0, false)
 
 // Bewerbung
 const form = $('bewerbung')
@@ -125,7 +90,6 @@ form.addEventListener('submit', async (e) => {
 
   const mail = 'support@immoaffiliate.de'
   const daten = Object.fromEntries([...new FormData(form)].filter(([k, v]) => k !== 'fax' && v.trim()))
-  if (checkErgebnis) daten.affiliate_potenzial_check = checkErgebnis
   // Wortlaut und Zeitpunkt gehören zum Nachweis der Einwilligung.
   if ($('werbung').checked) {
     daten.affiliate_werbeeinwilligung = `${new Date().toISOString()} | ${$('werbung-text').textContent.trim()}`
