@@ -113,6 +113,8 @@ h1 span+span{color:#7a5c0c}
 .marke .kopf{display:grid;gap:26px;justify-items:start}.kopf img{height:92px;width:auto}
 .kopf h2{font-size:clamp(1.7rem,3vw,2.3rem)}
 .marke .text{display:grid;gap:12px}.marke .text h3:not(:first-child){margin-top:16px}.marke .ticks{margin:6px 0}.tint .risk{background:#fff}
+.split h3.warum{margin-top:36px}
+.navy .note{color:#c3c8dc}
 .vergleich{width:100%;border-collapse:collapse;margin:36px 0 18px;line-height:1.45}
 .vergleich th,.vergleich td{text-align:left;vertical-align:top;padding:15px 20px 15px 0;border-top:1px solid var(--line)}
 .vergleich thead th{color:var(--navy);font-size:1.12rem;font-weight:650;hyphens:manual}.vergleich thead>tr>*{border:0}
